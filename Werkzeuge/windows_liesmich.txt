@@ -1,0 +1,18 @@
+﻿MIAM – DIE NACHTJAHRE (Windows)
+
+Starten
+1. Die Zip-Datei ganz entpacken (Rechtsklick, "Alle extrahieren"). Nicht aus dem Zip heraus starten.
+2. "Nachtjahre.exe" doppelklicken.
+3. Windows meldet beim ersten Mal vielleicht "Der Computer wurde durch Windows geschützt".
+   Das kommt, weil das Spiel keine gekaufte Signatur hat. "Weitere Informationen" und dann "Trotzdem ausführen" wählen.
+
+Braucht
+Windows 10 oder 11 mit 64 Bit und eine Grafikkarte mit DirectX 11 oder 12.
+Maus und Tastatur oder ein Controller. Alt+Enter wechselt zwischen Fenster und Vollbild.
+
+Falls das Spiel nicht startet
+Eine Verknüpfung zu Nachtjahre.exe anlegen und in ihren Eigenschaften hinter das Ziel schreiben:  -force-d3d11
+Hilft das nicht, bitte diese Datei schicken:
+%USERPROFILE%\AppData\LocalLow\Miam\Miam – Die Nachtjahre\Player.log
+
+Die Spielstände liegen im selben Ordner (held.json, held-2.json ...).

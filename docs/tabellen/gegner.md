@@ -1,0 +1,53 @@
+# Gegner der spielbaren Akte
+
+*Erzeugt von `Werkzeuge/daten.py`. Nicht von Hand ändern.*
+
+| Gebiet | Gegner | Verhalten | Leben | Schaden | Ab Halle | Beschreibung |
+|---|---|---|---|---|---|---|
+| Küste (Jahr 0) | **Klippenkrebs** | nah | 24 | 6 | 1 | Kommt mit der Brandung, immer im Dutzend. |
+| Küste (Jahr 0) | **Salzspeier** | fern | 42 | 10 | 1 | Verschanzt sich hinter seinem Schild und spuckt ätzende Lake. |
+| Küste (Jahr 0) | **Nebelschemen** | nah | 50 | 9 | 1 | Trägt das Gesicht eines Erschlagenen vom alten Hafen. Schweigt die Klagende, geht er in Frieden. |
+| Küste (Jahr 0) | **Der Ertrunkene** | sprung | 88 | 16 | 1 | Ein Schemen mit dem Schwert, das ihn getötet hat. Fährt aus dem Nebel. |
+| Küste (Jahr 0) | **Klagende** | zauber | 74 | 14 | 1 | Singt die Namen der Toten und hält sie damit fest. Zuerst zum Schweigen bringen. |
+| Küste (Jahr 0) | **Sturmkrebs** | sprung | 165 | 22 | 2 | So groß wie ein Boot. Rammt sich durch die Brandung. |
+| Calasír (Jahr 12–30) | **Reißerwelpe** | nah | 30 | 8 | 1 | Jagt im Rudel und lacht dabei fast. Einer beißt, die anderen warten auf den Rücken. |
+| Calasír (Jahr 12–30) | **Speerwerfer der Rotfänge** | fern | 50 | 13 | 1 | Hat gelernt, wie weit ein Elbenbogen trägt, und steht einen Schritt dahinter. |
+| Calasír (Jahr 12–30) | **Rotfang** | nah | 70 | 12 | 1 | Rot sind die Zähne vom Ocker, sagt Nólwen. Meistens vom Ocker. Verstummt die Trommel, laufen sie davon. |
+| Calasír (Jahr 12–30) | **Schlächter der Rotfänge** | sprung | 118 | 21 | 1 | Trägt die Axt, die für zwei gemacht ist. Springt. |
+| Calasír (Jahr 12–30) | **Trommlerin** | zauber | 90 | 16 | 1 | Ihre Trommel hält die Jungen im Kampf. Zuerst zum Schweigen bringen. |
+| Calasír (Jahr 12–30) | **Reißer** | sprung | 205 | 27 | 2 | Schulterhoch wie ein Pferd. Bricht Knochen, um an das Mark zu kommen. |
+| Hísilondë belagert (Jahr 72) | **Grubenläufer** | nah | 34 | 9 | 1 | Grubenvolk. Hat die Schanze an der Furt untergraben und kommt jetzt durch jedes Loch in der Mauer. |
+| Hísilondë belagert (Jahr 72) | **Brandwerfer** | fern | 62 | 15 | 1 | Wirft Töpfe voll brennendem Fett. Er zielt nicht auf dich. Er zielt auf alles aus Holz. |
+| Hísilondë belagert (Jahr 72) | **Aschhaut** | nah | 88 | 14 | 1 | Reibt sich mit der Asche verbrannter Dörfer ein. Schweigt die Rednerin, erinnert er sich, dass sein Nachbar gestern noch sein Feind war. |
+| Hísilondë belagert (Jahr 72) | **Mauerbrecher** | sprung | 146 | 24 | 1 | Der Erste durch jede Bresche. Meistens auch der Letzte. |
+| Hísilondë belagert (Jahr 72) | **Stammesrednerin** | zauber | 110 | 18 | 1 | Neun Stämme, neun Sprachen. Sie spricht alle und hält sie damit zusammen. Zuerst zum Schweigen bringen. |
+| Hísilondë belagert (Jahr 72) | **Kampfreißer** | sprung | 250 | 30 | 2 | Als Welpe gefangen, mit Knochen gefüttert. Die Orks reiten ihn nicht. Sie lassen ihn los. |
+| Lornoron (Jahr 98) | **Kobold** | nah | 34 | 10 | 1 | Halb Nebel, halb Spitzbube. Ihm gehört der Berg nicht. Er wohnt nur in allem, was der Berg vergessen hat. |
+| Lornoron (Jahr 98) | **Schuppenspeer** | fern | 72 | 17 | 1 | Seine Vorfahren haben hier schon gewacht, als die Berge noch wuchsen. Er wirft zuerst und fragt nicht. |
+| Lornoron (Jahr 98) | **Schuldknecht** | nah | 78 | 13 | 1 | Er bezahlt die Schuld seines Großvaters. Fällt die Vogtei, lässt er die Hacke los. |
+| Lornoron (Jahr 98) | **Hortklinge** | sprung | 160 | 26 | 1 | Hat geschworen, dass hier niemand etwas weckt. Springt mit dem Speer voran. |
+| Lornoron (Jahr 98) | **Grubenvögtin** | zauber | 126 | 20 | 1 | Führt die Listen für Morcáno. Sie gibt auf, bevor sie stirbt. Ihre Knechte durften das nie. |
+| Lornoron (Jahr 98) | **Blindreißer** | sprung | 290 | 32 | 1 | Seine Ahnen sind einem Schacht gefolgt und nie zurückgekommen. Er hört, wie dein Herz schlägt. |
+| Taurosto (Jahr 100) | **Kettenknecht** | nah | 46 | 12 | 1 | Hält die Ketten, an denen er selbst hängt. Gibt die Kettenmeisterin auf, läuft er. |
+| Taurosto (Jahr 100) | **Waldschütze Taurostos** | fern | 80 | 19 | 1 | Er trifft im Dunkeln. Er hat nur noch nie auf einen Elben gezielt. |
+| Taurosto (Jahr 100) | **Taurwacht** | nah | 124 | 17 | 1 | Nie wieder ein solcher Hafen, das hat auch er geschworen. Schlag ihn, bis er sich daran erinnert. |
+| Taurosto (Jahr 100) | **Bannerklinge** | sprung | 150 | 27 | 1 | Trägt Morcános Farben, seit er selbst welche trägt. Springt. |
+| Taurosto (Jahr 100) | **Kettenmeisterin** | zauber | 134 | 21 | 1 | Weiß von jedem Glied, wie viel es trägt. Zuerst zum Aufgeben bringen. |
+| Taurosto (Jahr 100) | **Kettenreißer** | sprung | 300 | 33 | 1 | Man hat ihn neben dem Drachen angebunden, damit er lernt, was Angst ist. |
+| Hísilondë, die Blutnacht (Jahr 1500) | **Hausloser** | ruecken | 50 | 13 | 1 | Kein Haus, kein Name, ein Messer. Kommt nie allein und nie von vorn. |
+| Hísilondë, die Blutnacht (Jahr 1500) | **Dachschütze** | dach | 84 | 21 | 1 | Steht auf der Traufe und zielt lange. Ein Treffer holt ihn herunter. |
+| Hísilondë, die Blutnacht (Jahr 1500) | **Bannerschwur** | nah | 134 | 19 | 1 | Hat auf das Banner geschworen, nicht auf Morcáno. Fällt das Banner, darf er gehen. |
+| Hísilondë, die Blutnacht (Jahr 1500) | **Blutklinge** | sprung | 168 | 29 | 1 | Gibt nicht auf. Hat geschworen, es nicht zu tun, und das ist der einzige Schwur, den sie noch hält. |
+| Hísilondë, die Blutnacht (Jahr 1500) | **Schattenklinge** | schatten | 122 | 32 | 1 | Du siehst sie, wenn sie hinter dir steht. Der Kreis kommt eine halbe Sekunde vor dem Messer. |
+| Hísilondë, die Blutnacht (Jahr 1500) | **Bannerträgerin** | zauber | 146 | 23 | 1 | Trägt ein Stück vom Blutbanner. Solange es steht, steht auch der Schwur. Zuerst zum Aufgeben bringen. |
+| Der Hof der Vierzehn (Jahr 1598) | **Stiller Diener** | ruecken | 56 | 14 | 1 | Hat dir eben noch die Tür aufgehalten. |
+| Der Hof der Vierzehn (Jahr 1598) | **Messertänzerin** | reigen | 118 | 20 | 1 | Fünf Messer fliegen hin. Fünf Messer kommen zurück. |
+| Der Hof der Vierzehn (Jahr 1598) | **Hofwache** | schild | 198 | 23 | 1 | Man hat ihr gesagt, du seist der Mörder. Von vorn kommst du nicht durch. Nach dem Stoß steht sie offen. |
+| Der Hof der Vierzehn (Jahr 1598) | **Duellant des Vetters** | sprung | 182 | 31 | 1 | Trägt Lómacils Farben unter dem Mantel. Gibt nicht auf, solange der Vetter zusieht. |
+| Der Hof der Vierzehn (Jahr 1598) | **Giftmischerin** | gift | 112 | 20 | 1 | Hat gelernt, was Drachenblut verträgt. Du hast keins. |
+| Tiefe Hallen (3000) | **Netzbrut** | nah | 26 | 6 | 1 | Schwarmtier. Einzeln harmlos, nie einzeln. |
+| Tiefe Hallen (3000) | **Giftspeier** | fern | 44 | 11 | 1 | Bleibt auf Abstand und spuckt Gift. |
+| Tiefe Hallen (3000) | **Verschleppter Gräber** | nah | 52 | 9 | 1 | Goblins in den Ketten der Nachtelben. Tötest du ihre Herrin, legen sie die Waffen nieder. |
+| Tiefe Hallen (3000) | **Nachtelbenklinge** | sprung | 92 | 17 | 1 | Springt an, wer allein steht. Meidet Flammen. |
+| Tiefe Hallen (3000) | **Fadenpriesterin** | zauber | 78 | 15 | 1 | Wirft Schatten und schützt die Ihren. Zuerst töten. |
+| Tiefe Hallen (3000) | **Netzjägerin** | sprung | 170 | 24 | 2 | Pferdegroß. Springt aus dem Dunkel. |

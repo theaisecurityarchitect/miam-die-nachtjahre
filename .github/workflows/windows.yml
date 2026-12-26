@@ -1,0 +1,51 @@
+# Baut den Windows-Installer aus der Zip-Datei der Veröffentlichung, installiert ihn auf echtem Windows, startet das Spiel und legt den Installer dazu.
+name: Windows-Installer
+on:
+  workflow_dispatch:
+    inputs:
+      fassung: { description: "Marke der Veröffentlichung, z. B. v0.1.0", required: true }
+      hochladen: { description: "Installer zur Veröffentlichung legen", type: boolean, default: true }
+permissions: { contents: write }
+jobs:
+  installer:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    env: { GH_TOKEN: "${{ github.token }}", MARKE: "${{ inputs.fassung }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Spiel holen
+        shell: pwsh
+        run: |
+          gh release download $env:MARKE -p Nachtjahre-Windows.zip -D .
+          Expand-Archive Nachtjahre-Windows.zip spiel
+          Get-ChildItem spiel/Nachtjahre
+      - name: Installer bauen
+        shell: pwsh
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DFassung=$($env:MARKE.TrimStart("v"))" Installer\Nachtjahre.iss; if ($LASTEXITCODE) { exit 1 }; Get-ChildItem ausgabe'
+      - name: Installieren und starten
+        shell: pwsh
+        run: |
+          Start-Process ausgabe\Nachtjahre-Windows-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Nachtjahre.exe | Select-Object -First 1
+          if (-not $exe) { Write-Error 'nicht installiert'; exit 1 }
+          New-Item -ItemType Directory -Force probe | Out-Null
+          # Der Rechner hat keine Grafikkarte: Windows rechnet DirectX 11 selbst (WARP), langsam, aber vollständig
+          $p = Start-Process $exe.FullName -PassThru -ArgumentList '-force-d3d11','-screen-fullscreen','0','-screen-width','960','-screen-height','600','-logFile',"$PWD\probe\spiel.log"
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          foreach ($i in 1..4) {
+            Start-Sleep 25
+            $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object System.Drawing.Bitmap $r.Width, $r.Height
+            [System.Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$PWD\probe\bild$i.png")
+          }
+          $lebt = -not $p.HasExited; if ($lebt) { Stop-Process $p }; Start-Sleep 2
+          Get-Content probe\spiel.log | Select-Object -First 60
+          $f = (Select-String -Path probe\spiel.log -Pattern 'Exception|Crash!!!|shader is not supported').Count
+          "Läuft nach 100 s: $lebt, Fehler im Protokoll: $f"
+          if (-not $lebt -or $f -gt 0) { Select-String -Path probe\spiel.log -Pattern 'Exception|Crash|not supported' | Select-Object -First 20; exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: probe, path: probe }
+      - name: Zur Veröffentlichung legen
+        if: ${{ inputs.hochladen }}
+        shell: pwsh
+        run: gh release upload $env:MARKE ausgabe\Nachtjahre-Windows-Setup.exe --clobber

@@ -1,0 +1,32 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Nachtjahre
+{
+    /// Gestalten von Akt V. Hat Figurenbau eine eigene Figur dieses Namens, wird sie genommen, sonst eine vorhandene in anderer Farbe.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] public static class Gestalten
+    {
+        static readonly Dictionary<string, (string figur, string farbe)> ersatz = new()
+        {
+            ["Hausloser"] = ("Klinge", "#6A563C"), ["Dachschuetze"] = ("Bogenschütze", "#262C40"), ["Blutschwur"] = ("Wache", "#9A1C14"), ["Blutklinge"] = ("Klinge", "#B4180E"), ["Schattenklinge"] = ("Klinge", "#16131F"), ["Bannertraegerin"] = ("Priesterin", "#9A1C14"),
+            ["Stiller"] = ("Heilerin", "#57524A"), ["Messertaenzerin"] = ("Klinge", "#74407C"), ["Hofwache"] = ("Wache", "#D0C090"), ["Duellant"] = ("Klinge", "#3A4C9A"), ["Giftmischerin"] = ("Heilerin", "#41602A"),
+            ["Sercandur"] = ("Taurklinge", ""), ["Lomacil"] = ("Narion", "#3C4488"), ["Ambarwen"] = ("Priesterin", "#D8B65C"), ["Trauernde"] = ("Heilerin", "#DAD6CE"), ["Bote"] = ("Klinge", "#16131F"), ["Sohn"] = ("Klinge", "#DAD6CE"),
+        };
+        public static bool Kennt(string n) => ersatz.ContainsKey(n);
+        public static GameObject Vorlage(string n, out string farbe) { farbe = ""; var f = Array.Find(Bestand.I.figuren, x => x && x.name == n); if (f || !ersatz.TryGetValue(n, out var e)) return f ? f : Bestand.I.Figur(n); farbe = e.farbe; return Bestand.I.Figur(e.figur); }
+    }
+
+    /// Umgefärbte Stoffe einer Halle. Zwanzig Hauslose tragen denselben Stoff, statt jeder seine eigene Textur.
+    public class Kleiderkammer : MonoBehaviour
+    {
+        readonly Dictionary<string, Material> stoffe = new();
+        public static Figur Zieh(string n, Transform eltern, bool gefaerbt = true)
+        {
+            var v = Gestalten.Vorlage(n, out var farbe); var f = Instantiate(v, eltern).GetComponent<Figur>(); if (!gefaerbt || farbe == "") return f;
+            var h = Spiel.I.hallen.gameObject; if (!h.TryGetComponent<Kleiderkammer>(out var k)) k = h.AddComponent<Kleiderkammer>();
+            if (!k.stoffe.TryGetValue(n, out var m)) { var puppe = Instantiate(v, h.transform).GetComponent<Figur>(); puppe.name = "Schnittpuppe " + n; puppe.Hausfarbe(Daten.Farbe(farbe)); foreach (var r in puppe.GetComponentsInChildren<Renderer>()) if (r.name == "Kleidung") m = r.sharedMaterial; puppe.gameObject.SetActive(false); k.stoffe[n] = m; }
+            if (m) foreach (var r in f.GetComponentsInChildren<Renderer>()) if (r.name == "Kleidung") r.sharedMaterial = m; return f;
+        }
+    }
+}

@@ -1,0 +1,93 @@
+# 12. Ton
+
+## Musik und Stimme: ElevenLabs
+
+| Datei | Wo |
+|---|---|
+| Musik Lange Nacht | An der Küste |
+| Musik Brandung | Endgegner der Küste |
+| Musik Fluss | Am Calasír |
+| Musik Furt | Der Knochenbeißer und Skarg |
+| Musik Neunstamm | Torviertel und Lager |
+| Musik Urgash | Bresche, der Torbrecher und Urgash |
+| Musik Lornoron | Im Berg und in Taurosto |
+| Musik Kettendrache | Der Hüter des Horts und der Drache |
+| Musik Nachtwache | Titel, Wahl, nach dem Sieg |
+| Musik Tiefe Hallen | In den Hallen |
+| Musik Webmutter | Endgegner |
+| Stimme Vorwort | Heldenwahl |
+| Stimme Tiefe | Erste Halle |
+| Stimme Mutter | Beginn des Endkampfs |
+| Stimme Sieg, Stimme Tod | Nach Sieg und Tod |
+| Stimmen Anfang, Strand, Klippen, Gesicht, Alte, Mond, Schwur, Zeit | Erzählung von Akt I und der Weg ins Jahr 3000 |
+| Stimmen Ufer, Beisser, Jaeger, Furt, Skarg, Speer, Zeit2 | Erzählung von Akt II. Zeit2 ist abgelöst und wird nicht mehr gespielt |
+| Stimmen Flusstor, Bresche, Troll, Verkeilt, Seetor, Urgash, Narion, Zeit3 | Erzählung von Akt III und der Weg ins Jahr 3000 |
+| Stimmen Stollen, Hueter, Hort, Taurosto, Ketten, Blutbanner | Erzählung von Akt IV |
+| Musik Messer | In den Gassen von Hísilondë |
+| Musik Blutnacht | Endkampf am Seetor |
+| Musik Hof | Am Hof der Vierzehn |
+| Musik Vetter | Duell mit Lómacil |
+| Stimmen Zeit4, Blutnacht, Trauernde1 und 2, Brief1 und 2, Sercandur, Seetor2 und 3 | Der Weg zu Akt V und die Blutnacht |
+| Stimmen Hof, Sohn1, Fackel1 bis 3, Vetter, Vetter2 und 3 | Der Hof der Vierzehn |
+| Stimmen Nachhall1 bis 3 | Was aus den Entscheidungen von Akt V wurde |
+
+Prompts, Einstellungen und Kosten stehen in `Assets/Nachtjahre/Ton/QUELLEN.txt`. Die Musik ist auf Schleifen von 100 bis 116 Sekunden geschnitten, das Ende läuft in den Anfang über.
+
+**Noch offen:** Kein Mensch hat die Aufnahmen bisher angehört. Bitte besonders auf die Aussprache von Tinwëril, Tirissë, Nólwen, Miam, Morcáno, Tirmindon, Lókendil, Lómacil, Hísilondë, Ambarwen, Ruinel, Úvanwë und Laurissë achten.
+
+## Geräusche: ElevenLabs
+
+204 Dateien in 98 Gruppen, erzeugt mit ElevenLabs. Das öffentliche Teilen im Konto ist ausgeschaltet. Je Klang gibt es bis zu vier Fassungen, das Spiel wechselt sie ab.
+
+Die Originale liegen in `~/Projekte/Audio-Nachtjahre`. Dieses Skript holt sie ins Spiel, kürzt Stille am Anfang, blendet Knackser weg und schneidet die Musikschleifen:
+
+```
+/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13 Werkzeuge/klang_einbau.py
+```
+
+Blenders Python, weil dort numpy dabei ist. Mit dem Zusatz `musik` werden auch vorhandene Schleifen neu geschnitten. `Werkzeuge/klang.py` rechnet die alten Ersatzklänge und **überschreibt dabei die Aufnahmen**. Danach also immer `klang_einbau.py` laufen lassen.
+
+`klang_einbau.py` löscht die `.meta`-Dateien der Geräusche. Wer sie behalten will, holt sie danach zurück: `git ls-files -d -z | xargs -0 git checkout --`
+
+## Akt V: Texte und Absicht
+
+Erzeugt am 26.12.2026, noch von niemandem angehört. Die Spalte Stimmung ist die Absicht. Sie wurde ElevenLabs nicht mitgegeben, beim Anhören also damit vergleichen. Texte wörtlich aus `daten_akt5.py` und `Akt5.cs`. Fehlt eine Aufnahme, spielt `Spiel.Klangname` verwandte Musik. Damit das Spiel die neuen Dateien findet, muss der Bestand im Unity-Editor einmal neu gebaut werden (`HallenBauer.Alles`).
+
+| Kennung | Text | Stimmung |
+|---|---|---|
+| `Stimme Zeit4` | Tausend Jahre Krieg. Um das Jahr 800 tötet zum ersten Mal ein Elb in Miam einen anderen. Dann findet einer aus dem Haus Valunas ein sterbendes Drachenkind und lässt es leben. Sie nennen ihn Lókendil, den Drachenfreund. Er bringt den Frieden, und zehnmal hat man versucht, ihn dafür zu töten. | Wie Zeit3: ruhig, weit weg, eine lange Zeit in einem Atem |
+| `Stimme Blutnacht` | Neumond. In den Gassen von Hísilondë ist jede Laterne gelöscht, und das Banner, das sie vor vierhundert Jahren verbrannt haben, weht über dem Hafen. Ambarwen hält das Seetor. Entzünde die Laternen. Wer noch in den Gassen ist, muss wissen, wohin. | Leise, gespannt, fast geflüstert |
+| `Stimme Trauernde1` | Sie pfeift, zweimal lang, einmal kurz. Auf den Dächern wird es still. Dann geht sie, und niemand hält sie auf. Du hast nicht gefragt, wie ihr Kind hieß. | Sanft, am Ende nachdenklich |
+| `Stimme Trauernde2` | Zwei von der Seetorwache nehmen sie mit. Sie nicken dir zu. Am Seetor werden sie neben dir stehen. Die Trauernde sieht zurück, aber nicht zu dir. | Nüchtern, etwas zu knapp |
+| `Stimme Brief1` | Ambarwen liest ihn zweimal. Dann verbrennt sie ihn nicht, sie faltet ihn. Von diesem Tag an steht vor jeder Tür des Hauses Valunas eine Wache, die nicht aus dem Haus Valunas ist. | Sachlich, wachsam |
+| `Stimme Brief2` | Du steckst ihn ein. Vielleicht irrst du dich. Vielleicht wartet jemand sein Leben lang darauf, dass du dich nicht irrst. | Leise, zu sich selbst |
+| `Stimme Sercandur` | Ambarwen hält das Tor nach vorn. Niemand hat daran gedacht, es nach hinten zu halten. Er trägt das Blutbanner, und er ist ein Elb wie du. | Schwer, ohne Hass |
+| `Stimme Seetor2` | Draußen auf der Felszunge ruft Ruinel einen Drachen beim Namen, und der ganze Himmel hört es. Jetzt weiß jeder, wer mit wem im Bund war. Elben haben in dieser Nacht Elben getötet. Es ist das zweite Mal. | Fest, dann erschüttert |
+| `Stimme Seetor3` | Sie führen Sercandur ab, und er geht aufrecht. Draußen auf der Felszunge ruft Ruinel einen Drachen beim Namen, und der ganze Himmel hört es. Elben haben in dieser Nacht Elben getötet. Es ist das zweite Mal. Aber nicht an diesem Tor. | Fest, am Ende ein wenig Wärme |
+| `Stimme Hof` | Vierzehn Häuser, vierzehn Stimmen, und jede hat ihren Preis. In zwei Jahren soll Lókendil eine Krone tragen. Heute Nacht sind die Feuer im Hof ausgegangen, alle auf einmal. Das tun Feuer nicht. | Kühl, trocken, misstrauisch |
+| `Stimme Sohn1` | Er sagt es dir. Du sprichst es ihm nach, damit er hört, dass du es behalten hast. Er lässt das Messer stecken. „Der Vetter hört auf Namen“, sagt er im Gehen. „Falls du mit ihm reden musst.“ | Sehr leise |
+| `Stimme Fackel1` | Zwei von der Passwache nehmen die Fackel, ohne ein Wort. In der Halle der Kiele werden sie neben dir stehen. Einer von ihnen fragt leise, wo der Vetter heute Nacht ist. | Ruhig, ein leiser Zweifel am Ende |
+| `Stimme Fackel2` | Úvanwë schickt eine Heilerin. Sie trägt die Fackel, als wäre sie ein krankes Kind. „Wir kämpfen nicht für dich“, sagt sie. „Wir stehen nur da, wo du sonst fallen würdest.“ | Warm, bestimmt |
+| `Stimme Fackel3` | Laurissë zahlt sofort und in Glut. Ein Diener zählt sie dir vor. Du siehst, wie er danach auch einem anderen etwas gibt, und der trägt eine Klinge unter dem Mantel. | Trocken, fast spöttisch |
+| `Stimme Vetter` | Über dem Dach schreit Ruinel, und im selben Augenblick ist Lókendil wach. Das Messer trifft nur das Kissen. Der es geführt hat, steht jetzt unter dem Schwanenbug. Er heißt Lómacil, und er ist ein Valunas. | Atemlos beginnend, dann still |
+| `Stimme Vetter2` | Lókendil lässt seinen Vetter nicht töten. Er lässt ihn gehen, und er bittet uns, den Namen nicht mehr zu sagen. Im Osten steht ein Tor offen für jeden, den Miam nicht mehr will. | Müde, gefasst |
+| `Stimme Vetter3` | Als die Wache kommt, ist der Platz unter dem Schwanenbug leer. Der Rat verbannt einen, der schon gegangen ist. Lókendil fragt dich nicht. Er sieht dich nur lange an und bittet uns dann, den Namen nicht mehr zu sagen. | Leise, ohne Urteil |
+| `Stimme Nachhall1` | Zwei Jahre später trägt Lókendil eine Krone aus Kettengliedern. Irgendwo im Osten lebt einer, der sein Messer weggelegt hat, weil du ihn darum gebeten hast. Er wird es wieder aufheben. Aber nicht in dieser Nacht. | Warm, traurig |
+| `Stimme Nachhall2` | Zwei Jahre später trägt Lókendil eine Krone aus Kettengliedern. Im Gedenken der Tausend Jahre verliest er selbst die Namen der Toten. Bei einigen davon siehst du auf deine Hände. | Schwer, langsam |
+| `Stimme Nachhall3` | Zwei Jahre später trägt Lókendil eine Krone aus Kettengliedern. Lómacil geht nach Osten, dorthin, wo Morcáno eine dunkle Feste baut. Man sagt den Namen nicht mehr. Deshalb fragt auch niemand, was aus ihm wird. | Kühl, ein leiser Vorwurf |
+
+| Kennung | Datei | Was es sein soll |
+|---|---|---|
+| `Musik Messer` | `musik_messer` | Gassen bei Neumond. Tiefe Streicher, gezupfte Saiten wie Schritte auf Dächern, lange Pausen. Schleife, etwa 110 s, kein Gesang |
+| `Musik Blutnacht` | `musik_blutnacht` | Endkampf am Seetor. Trommeln, eine einzelne Fidel, die sich nicht unterkriegen lässt, schneller Puls |
+| `Musik Hof` | `musik_hof` | Leerer Saal, Harfe und Glasklang, höflich und falsch, darunter ein Ton, der nicht weggeht |
+| `Musik Vetter` | `musik_vetter` | Duell. Dreiertakt wie ein Tanz, Streicher, Klingen im Rhythmus, in der Mitte fast Stille |
+| `Blutnacht` | `Blutnacht` | Umgebung, Schleife: ferne Rufe, Glocke vom Hafen, Feuer weit weg, einmal ein Flügelschlag |
+| `Hofnacht` | `Hofnacht` | Umgebung, Schleife: Saal bei Nacht, Kerzen, Wind an hohen Fenstern, Schritte im Stockwerk darüber |
+| `Schleier` | `Schleier_1` bis `_3` | Jemand vergeht im Rauch: weicher Stoffschlag, kurzer Atem, unter 0,6 s |
+
+## Regeln im Spiel
+
+- Höchstens 28 Klänge zugleich, jeder leicht anders in der Tonhöhe.
+- Die Musik wird leiser, wenn die Stimme spricht.
+- Musik, Klänge und Stimme sind getrennt regelbar.

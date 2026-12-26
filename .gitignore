@@ -1,0 +1,38 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+*.app
+crashlytics-build.properties
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.userprefs
+.DS_Store
+# Rohdownloads von Assets (nur die importierten Dateien gehören ins Repo)
+/_downloads/
+
+# Prüfbilder der Agenten
+/Screenshots/
+__pycache__/
+
+# Gerechnete Stofffelder der Ausrüstung (Ruestungsbau.Bauen erzeugt sie neu)
+/Assets/Nachtjahre/Ruestung/Stoffe/*.asset
+/Assets/Nachtjahre/Ruestung/Stoffe/*.asset.meta

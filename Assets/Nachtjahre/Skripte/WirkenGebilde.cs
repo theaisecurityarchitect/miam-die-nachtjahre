@@ -1,0 +1,71 @@
+using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
+using UnityEngine;
+
+namespace Nachtjahre
+{
+    /// Fallen: liegen, bis jemand darauf tritt. Hängen an der Halle und verschwinden mit ihr.
+    [NoAutoStaticsCleanup] public class Falle : MonoBehaviour
+    {
+        static readonly List<Falle> da = new(); const int Hoechstens = 9; Spieler sp; Faehigkeit f; float t, scharf, takt; int noch; Transform koerper;
+        /// Nächste eigene Falle, die schon scharf ist
+        public static bool Naechste(Spieler s, Vector3 p, float r, out Vector3 ort) { ort = p; float b = r * r; bool da_ = false; for (int i = 0; i < da.Count; i++) { var a = da[i]; if (!a || a.sp != s) continue; var d = a.transform.position - p; d.y = 0; if (d.sqrMagnitude < b) { b = d.sqrMagnitude; ort = a.transform.position; da_ = true; } } return da_; }
+        /// Löst eine Falle aus, durch die etwas fliegt.
+        public static bool Beruehre(Spieler s, Vector3 p, float r) { for (int i = 0; i < da.Count; i++) { var a = da[i]; if (!a || a.sp != s || a.scharf > 0) continue; var d = a.transform.position - p; d.y = 0; if (d.sqrMagnitude > (r + .8f) * (r + .8f)) continue; a.Schnapp(); return true; } return false; }
+        public static void Lege(Spieler sp, Vector3 p, Faehigkeit f)
+        {
+            for (int i = da.Count - 1; i >= 0; i--) if (!da[i]) da.RemoveAt(i); if (da.Count >= Hoechstens) da[0].Ende(); p.y = 0; var o = new GameObject("Falle"); o.transform.SetParent(Spiel.I.hallen.transform, false); o.transform.position = p; var a = o.AddComponent<Falle>(); a.sp = sp; a.f = f; a.t = f.dauer * (1 + sp.held.Regel("docht") + sp.held.Regel("nagelfest")); a.scharf = .45f; a.noch = 1 + Mathf.RoundToInt(f.R("waechst")); da.Add(a); a.koerper = new GameObject("Körper").transform; a.koerper.SetParent(o.transform, false);
+            if (f.form == "punze") { Koerper.Stelle(a.koerper, "punze", Vector3.up * .02f, Quaternion.Euler(0, Random.value * 360, 0), .72f, f.Farbe * .7f); Koerper.Stelle(a.koerper, "nagel", new Vector3(0, .06f, 0), Quaternion.Euler(-90, 0, 0), .30f, Color.white); } else if (f.form == "kerzen") { Koerper.Stelle(a.koerper, "holz", Vector3.zero, Quaternion.Euler(-90, 0, 0), .62f, Color.black).localScale = new Vector3(1.9f, 1.9f, .62f); Koerper.Stelle(a.koerper, "holz", new Vector3(.13f, 0, .05f), Quaternion.Euler(-90, 0, 0), .34f, Color.black).localScale = new Vector3(1.6f, 1.6f, .34f); } else if (f.form == "glutnest") for (int i = 0; i < 4; i++) Koerper.Stelle(a.koerper, "stein", Quaternion.Euler(0, i * 97, 0) * Vector3.forward * .3f, Quaternion.Euler(i * 40, i * 60, 0), .45f, f.Farbe).localScale = new Vector3(.5f, .5f, .22f); else if (f.form == "flasche") { Koerper.Stelle(a.koerper, "flasche", new Vector3(0, .18f, 0), Quaternion.Euler(-12, Random.value * 360, 0), .95f, new Color(.42f, .80f, .70f)); Koerper.Stelle(a.koerper, "holz", new Vector3(0, .2f, -.05f), Quaternion.Euler(-12, 0, 0), .3f, Color.white); } else if (f.form == "draht") foreach (int k in new[] { -1, 1 }) { var pf = Quaternion.LookRotation(sp.blick) * Vector3.right * k * .95f; Koerper.Stelle(a.koerper, "holz", pf, Quaternion.Euler(-90 + k * 5, 0, 0), .55f, Color.white); if (k > 0) foreach (float hoch in new[] { .22f, .40f }) { var faden = Koerper.Stelle(a.koerper, "holz", pf + Vector3.up * hoch, Quaternion.LookRotation(-pf), 1, f.Farbe); faden.localScale = new Vector3(.13f, .13f, 1.9f); Koerper.Faerbe(faden.GetComponent<MeshRenderer>(), "faden", f.Farbe); } } else if (f.form == "diele") { var lage = Quaternion.LookRotation(sp.blick); for (int k = -1; k <= 1; k++) Koerper.Stelle(a.koerper, "planke", lage * new Vector3(k * .34f, .05f + (k == 0 ? .06f : 0), 0), lage * Quaternion.Euler(k == 0 ? -5 : 0, k * 3, 0), 1.35f, Color.white).localScale = new Vector3(1.35f, .55f, 1.35f); } else if (f.form == "pilze") for (int i = 0; i < 4; i++) { var q = Quaternion.Euler(0, i * 97, 0) * Vector3.forward * (i == 0 ? 0 : .4f); Koerper.Stelle(a.koerper, "pilz", q, Quaternion.Euler(-90, i * 50, 0), i == 0 ? 1 : .55f, f.Farbe); } else { for (int i = 0; i < 9; i++) { var r = Quaternion.Euler(0, i * 40, 0); Koerper.Stelle(a.koerper, "dorn", r * Vector3.forward * .55f, r * Quaternion.Euler(-55, 0, 0), .5f, new Color(.42f, .62f, .30f)); } Koerper.Stelle(a.koerper, "rad", Vector3.up * .05f, Quaternion.identity, .9f, f.Farbe); } Wirkung.Zeichne(Zeichen.Welle, p, 1.4f, f.Farbe, .4f); Ton.Spiele("Glimmen", p, .5f);
+        }
+        void Update()
+        {
+            float dt = Time.deltaTime; if (dt <= 0 || Spiel.I.Pausiert) return; if (!sp || sp.tot) { Ende(); return; } if ((t -= dt) <= 0) { Ende(); return; } scharf -= dt; koerper.localScale = Vector3.one * Mathf.Clamp01(1 - Mathf.Max(0, scharf) * 1.6f); if (f.form is "kerzen" or "glutnest" && Random.value < dt * 11) Pracht.Teile(7, transform.position + Vector3.up * (f.form == "kerzen" ? .68f : .15f), f.Farbe, 1, .05f, .5f, .5f, Vector3.up * .7f, .1f); if (scharf > 0 || (takt -= dt) > 0) return; takt = .1f; if (sp.Naechster(transform.position, 1.2f)) Schnapp();
+        }
+        void Schnapp()
+        {
+            var p = transform.position; if (Random.value >= sp.held.Regel("fallenwieder")) noch--; scharf = 1.4f; float r = f.radius * (1 + sp.w["flaeche"]), sog = f.R("sog"); if (sog > 0) Spiel.I.Jeden(.28f, dt => { if (sp) sp.Zug(p, r * 1.7f, sog / .28f, dt); }); var s = sp; var fa = f; Spiel.I.Spaeter(sog > 0 ? .3f : .02f, () => { if (!s || s.tot) return; Zu(s, fa, p, r); }); if (noch <= 0) Ende();
+        }
+        static void Zu(Spieler s, Faehigkeit f, Vector3 p, float r)
+        {
+            var c = f.Farbe; Pracht.Wucht(p, r, Pracht.Von(f), c); if (s.BildFalle(f, p, r)) { } else if (f.form == "flasche") { for (int i = 0; i < 9; i++) Koerper.Wirf("kristall", p + Vector3.up * .3f, Random.onUnitSphere * 4 + Vector3.up * 3, new Color(.42f, .80f, .70f), .22f, .7f); Spieler.Schriftzug(p + Vector3.up * 1.6f, new Color(.85f, 1f, .95f) * 2, 1.8f); Wirkung.Rauch(p + Vector3.up * .8f, new Color(.62f, .78f, .88f, .45f), 12, r * .5f, 2, 1.6f); Nebelleute.Steht(p, s.transform.position - p, 1.6f); } else if (f.form == "pilze") { Wirkung.Rauch(p + Vector3.up * .6f, new Color(.45f, .75f, .22f, .5f), 18, r * .5f, 2.2f, 1.8f); for (int i = 0; i < 5; i++) Koerper.Wirf("pilz", p + Vector3.up * .3f, Random.onUnitSphere * 4 + Vector3.up * 4, c, .4f, .8f); } else if (f.form is "draht" or "diele") s.FallenBild(f, p, r); else if (f.form is "kerzen" or "glutnest") { Pracht.Saeule(f, p, .8f, c * 2, .5f, 0, 0, 6); Pracht.Teile(7, p + Vector3.up * .4f, c, 10, r * .4f, 1.4f, .8f, Vector3.up * 2.4f, 2); } else for (int i = 0; i < 16; i++) { var q = Quaternion.Euler(0, i * 137.5f, 0) * Vector3.forward * r * Mathf.Sqrt((i + 1) / 17f); Koerper.Wachse("dorn", p + q, new Color(.42f, .62f, .30f), Random.Range(1.1f, 1.9f), 1.1f, 34); }
+            var l = s.Hol(p, r); for (int i = 0; i < l.Count; i++) s.Triff(l[i], f, 1, Vector3.zero, .8f); s.Zugeschnappt(l, f); s.Gib(l); s.Einmal(f, p, r, true); Ton.Spiele("Einschlag_erde", p, .8f); Spiel.I.Wackle(.22f);
+        }
+        void Ende() { da.Remove(this); Destroy(gameObject); }
+        public static void AlleWeg() { for (int i = da.Count - 1; i >= 0; i--) if (da[i]) Destroy(da[i].gameObject); da.Clear(); }
+    }
+
+    /// Wand aus Fels: sperrt Zellen des Gitters auf Zeit. Eigene Geschosse fliegen hindurch, fremde nicht. Gibt nur frei, was sie selbst gesperrt hat.
+    [NoAutoStaticsCleanup] public class Wall : MonoBehaviour
+    {
+        static readonly List<Wall> da = new(); readonly List<Vector2Int> zellen = new(); readonly List<Transform> steine = new(); Gitter g; Spieler sp; Faehigkeit f; float t, alter, weite, oben = .55f; Vector3 mitte;
+        public static bool An(Vector3 p) { int x = Mathf.FloorToInt(p.x), y = Mathf.FloorToInt(p.z); for (int i = 0; i < da.Count; i++) { if (!da[i]) continue; var z = da[i].zellen; for (int k = 0; k < z.Count; k++) if (z[k].x == x && z[k].y == y) return true; } return false; }
+        public static void Baue(Spieler sp, Vector3 p, Vector3 r, Faehigkeit f)
+        {
+            for (int i = da.Count - 1; i >= 0; i--) if (!da[i]) da.RemoveAt(i); while (da.Count >= 2) da[0].Ende(false); p.y = 0; var o = new GameObject("Wand"); o.transform.SetParent(Spiel.I.hallen.transform, false); var w = o.AddComponent<Wall>(); w.sp = sp; w.f = f; w.g = Spiel.I.hallen.gitter; w.t = f.dauer * (1 + sp.held.Regel("docht") + sp.held.Regel("nagelfest")); w.mitte = p; float l = f.radius * (1 + sp.w["flaeche"]); w.weite = l; bool lose = f.form == "grenzsteine" && f.R("dicht") <= 0; bool ring = f.R("ringwand") > 0; var quer = Vector3.Cross(Vector3.up, r).normalized; float rr = l * .85f; int n = Mathf.CeilToInt((ring ? rr * 6.2832f : l * 2) / .5f);
+            for (int i = 0; i <= n; i++)
+            {
+                if (lose && i % Mathf.Max(2, Mathf.RoundToInt(n / 3f)) != 0) continue; float a = i / (float)n; var q = ring ? p + Quaternion.Euler(0, a * 360, 0) * Vector3.forward * rr : p + quer * Mathf.Lerp(-l, l, a) + r * (1 - Mathf.Pow(a * 2 - 1, 2)) * .5f; int x = Mathf.FloorToInt(q.x), y = Mathf.FloorToInt(q.z); if (!w.g.Frei(x, y)) continue; float dx = x + .5f - sp.transform.position.x, dy = y + .5f - sp.transform.position.z; if (dx * dx + dy * dy < 1.44f) continue; w.g.Setze(x, y, false); w.zellen.Add(new Vector2Int(x, y));
+                if (f.form == "reihe") { w.oben = 0; if (w.zellen.Count % 2 == 1 && w.steine.Count < 6) { var wer = Schatten.Zieh("Wache", o.transform, f.Farbe, false, true, 2); wer.transform.localPosition = new Vector3(q.x, -2, q.z); wer.transform.localRotation = Quaternion.LookRotation(ring ? (q - p).normalized : r); wer.Lauf("Bereit"); w.steine.Add(wer.transform); } continue; }
+                if (f.form == "bresche") { w.oben = 0; if (w.zellen.Count % 3 == 1 && w.steine.Count < 14) { var schau = ring ? (q - p).normalized : r; var s = Koerper.Stelle(o.transform, "torfluegel", new Vector3(q.x, -2, q.z), Quaternion.LookRotation(schau) * Quaternion.Euler(-90, 0, Random.Range(-3, 3)), 1, Color.white); s.localScale = new Vector3(1.62f, 1.5f, 2.35f); Koerper.Stelle(s, "torband", Vector3.zero, Quaternion.identity, 1, Color.white); var keil = Koerper.Stelle(s, "holz", new Vector3(.18f, .62f, 0), Quaternion.LookRotation(new Vector3(0, -.56f, .62f)), 1, Color.white); keil.localScale = new Vector3(1.4f, 1.4f, .82f); w.steine.Add(s); } continue; }
+                if (f.form == "haus") { w.oben = 0; if (w.zellen.Count % 2 == 1 && w.steine.Count < 16) { var s = Koerper.Stelle(o.transform, "tuer", new Vector3(q.x, -2, q.z), Quaternion.LookRotation((q - p).sqrMagnitude > .01f ? q - p : r) * Quaternion.Euler(-90, 0, 0), 2.3f, f.Farbe); s.localScale = new Vector3(2.6f, 2.3f, 2.3f); w.steine.Add(s); } continue; }
+                for (int k = 0; k < 2; k++) { var s = Koerper.Stelle(o.transform, "stein", new Vector3(x + .5f + Random.Range(-.25f, .25f), -2, y + .5f + Random.Range(-.25f, .25f)), Quaternion.Euler(-90 + Random.Range(-14, 14), Random.value * 360, 0), 1, f.Farbe); s.localScale = f.form == "grenzsteine" ? new Vector3(1.05f, .8f, Random.Range(3.6f, 4.6f)) * (k == 0 ? 1 : .55f) : new Vector3(1.15f, 1.15f, Random.Range(1.9f, 3.1f)); w.steine.Add(s); }
+            }
+            da.Add(w); float na = f.R("nattern"); if (na > 0) { var kn = f.Kopie(); kn.art = "zone"; kn.form = "nattern"; kn.schaden = na; kn.takt = .6f; kn.dauer = w.t; kn.nebenbei = false; kn.regeln = f.regeln.Kopie().Ohne("nattern").Ohne("sprengung").Plus("gift:.3 fessel:.35"); for (int i = -1; i <= 1; i++) Zone.Lege(sp, p + quer * i * l * .62f + r * (1 - Mathf.Abs(i)) * .4f, 1.5f, kn, new Color(.62f, .86f, .32f), i != 0); } for (int i = 0; i < w.zellen.Count; i += 2) { var zp = new Vector3(w.zellen[i].x + .5f, 0, w.zellen[i].y + .5f); Pracht.Rest(zp, 1.5f, Pracht.Von(f), f.Farbe, w.t); Pracht.Spritze(Pracht.Von(f), zp + Vector3.up * .4f, f.Farbe, .5f, .7f); } Ton.Spiele("Einschlag_erde", p); Spiel.I.Wackle(.4f); var li = sp.Hol(p, l + 1); for (int i = 0; i < li.Count; i++) { var e = li[i]; var ep = e.transform.position; bool nah = f.R("drinnen") > 0; foreach (var z in w.zellen) { float ax = z.x + .5f - ep.x, ay = z.y + .5f - ep.z; if (ax * ax + ay * ay < (1.1f + e.radius) * (1.1f + e.radius)) { nah = true; break; } } if (nah) sp.Triff(e, f, 1, r * 5, 1.2f); } sp.Gib(li);
+        }
+        void Update()
+        {
+            float dt = Time.deltaTime; if (dt <= 0 || Spiel.I.Pausiert) return; alter += dt; t -= dt; if (t <= 0 || !sp || sp.tot) { Ende(sp && !sp.tot); return; } if (f.form == "haus" && alter > .6f) Schliess_auf(); if (alter > .5f && t > .45f) return; for (int i = 0; i < steine.Count; i++) { var s = steine[i]; var q = s.localPosition; float h = Mathf.Clamp01(alter * 4 - i % 5 * .15f); if (t < .45f) h = Mathf.Min(h, t / .45f); q.y = Mathf.Lerp(-2, oben, h); s.localPosition = q; }
+        }
+        /// Nur der Held hat den Schlüssel: Wo er an eine Tür kommt, geht sie auf.
+        void Schliess_auf()
+        {
+            var p = sp.transform.position; bool auf = false; for (int i = zellen.Count - 1; i >= 0; i--) { float x = zellen[i].x + .5f - p.x, z = zellen[i].y + .5f - p.z; if (x * x + z * z > 1.7f) continue; g.Setze(zellen[i].x, zellen[i].y, true); zellen.RemoveAt(i); auf = true; } if (!auf) return;
+            Transform n = null; float b = 9; foreach (var s in steine) { var d = s.position - p; d.y = 0; if (d.sqrMagnitude < b) { b = d.sqrMagnitude; n = s; } } if (n) n.localRotation *= Quaternion.Euler(0, 0, 78); Ton.Spiele("Glimmen", p, .4f);
+        }
+        void Ende(bool wirkt)
+        {
+            da.Remove(this); foreach (var z in zellen) g.Setze(z.x, z.y, true); if (wirkt) { if (f.form == "bresche") for (int i = 0; i < zellen.Count; i += 2) Koerper.Wirf("planke", new Vector3(zellen[i].x + .5f, 1, zellen[i].y + .5f), Random.onUnitSphere * 3 + Vector3.up * 3, Color.white, .8f, .9f, 11); if (f.R("sprengung") > 0) for (int i = 0; i < zellen.Count; i += 2) Koerper.Wirf("stein", new Vector3(zellen[i].x + .5f, 1, zellen[i].y + .5f), Random.onUnitSphere * 5 + Vector3.up * 4, f.Farbe, .5f, .9f); sp.Einmal(f, mitte, weite * 1.2f); } Destroy(gameObject);
+        }
+        public static void AlleWeg() { for (int i = da.Count - 1; i >= 0; i--) if (da[i]) da[i].Ende(false); da.Clear(); }
+    }
+}
