@@ -519,12 +519,136 @@
    ]
   },
   {
+   "feinde": "mornosto",
+   "vorlauf": 0,
+   "id": "mornosto",
+   "akt": "Akt VI · Die Stillen",
+   "jahr": "Im Jahr 2152",
+   "von": 11,
+   "zahl": 1,
+   "orte": [
+    "Mornosto, die Dunkelfeste"
+   ],
+   "vorsilbe": "N_",
+   "ziel": "Entzünde drei Signalfeuer. Wo eines brennt, dreht der Drache ab.",
+   "zielkopf": "Signalfeuer",
+   "entzuenden": "Das Signalfeuer entzünden",
+   "rasten": "Am Signalfeuer rasten",
+   "erwachen": "Am letzten Signalfeuer erwachen",
+   "halten": "Halte die Stellung, bis man das Feuer von oben sieht",
+   "torOffen": "Das Tor der Dunkelfeste sinkt",
+   "torText": [
+    "Dahinter liegt der Hof, in dem sie die Namen neu geschrieben haben."
+   ],
+   "zweig": [
+    "Ein Signalfeuer brennt",
+    "Zwei Signalfeuer brennen"
+   ],
+   "rest": [
+    "Zwei Feuer fehlen noch. Der Drache wartet nicht.",
+    "Ein Feuer fehlt noch."
+   ],
+   "sieg": [
+    "Mornosto brennt"
+   ],
+   "siegText": [
+    "Dreimal ist Maltaruin darübergeflogen."
+   ],
+   "weiter": [
+    "Hinab, acht Jahre lang"
+   ],
+   "musik": "Musik Mornosto",
+   "musikBoss": "Musik Zweiundvierzig",
+   "klang": "Feuersturm",
+   "schritt": "Schritt",
+   "stimmeAnfang": [
+    "Stimme Mornosto"
+   ],
+   "textAnfang": [
+    "Mornosto, die Dunkelfeste. Zwölf Jahre Krieg, und heute Nacht soll er enden. Maltaruin fliegt voraus, und ihr Feuer fragt nicht, wer darunter steht. Entzünde die Signalfeuer. Wo eines brennt, dreht sie ab."
+   ],
+   "stimmeBoss": [
+    "Stimme Zweiundvierzig"
+   ],
+   "textBoss": [
+    "Vor fünf Jahren hat jemand von innen ein Flusstor geöffnet, und zweihundert sind in dieser Nacht gestorben. Auf der Liste standen einundvierzig Namen. Er ist der zweiundvierzigste."
+   ],
+   "stimmeSieg": [
+    "Stimme Mornosto2"
+   ],
+   "textSieg": [
+    "Dreimal fliegt Maltaruin über die Feste. Beim dritten Mal brennt nichts mehr, was brennen kann. Wer noch lebt, ist unter den Berg gegangen, in die Gänge, die Morcános Knechte seit Langem graben."
+   ]
+  },
+  {
+   "feinde": "schlund",
+   "vorlauf": 0,
+   "id": "schlund",
+   "akt": "Akt VI · Die Stillen",
+   "jahr": "Im Jahr 2160",
+   "von": 12,
+   "zahl": 1,
+   "orte": [
+    "Die Stollen unter dem Ostgebirge"
+   ],
+   "vorsilbe": "O_",
+   "ziel": "Entzünde drei Lampen für die, die umkehren wollen.",
+   "zielkopf": "Lampen",
+   "entzuenden": "Die Lampe entzünden",
+   "rasten": "An der Lampe rasten",
+   "erwachen": "An der letzten Lampe erwachen",
+   "halten": "Halte die Stellung, bis die Lampe trägt",
+   "torOffen": "Die Schlundpforte steht offen",
+   "torText": [
+    "Dahinter hört der Boden auf."
+   ],
+   "zweig": [
+    "Eine Lampe brennt",
+    "Zwei Lampen brennen"
+   ],
+   "rest": [
+    "Zwei Stollen liegen noch im Dunkeln.",
+    "Ein Stollen liegt noch im Dunkeln."
+   ],
+   "sieg": [
+    "Kein Haupt über uns"
+   ],
+   "siegText": [
+    "Niemand folgt ihnen."
+   ],
+   "weiter": [
+    "Der Zeit folgen"
+   ],
+   "musik": "Musik Stollenkrieg",
+   "musikBoss": "Musik Schlundpforte",
+   "klang": "Tiefenwind",
+   "schritt": "Schritt",
+   "stimmeAnfang": [
+    "Stimme Schlund"
+   ],
+   "textAnfang": [
+    "Ambarwen will ihnen das Leben lassen, wenn sie heraufkommen. Aber den Weg herauf findet keiner mehr. Zünde die Lampen an. Wer umkehren will, muss sehen können, wohin."
+   ],
+   "stimmeBoss": [
+    "Stimme Morcano"
+   ],
+   "textBoss": [
+    "Am Ende der Stollen fällt der Berg ins Nichts. Sie steigen hinab, einer hinter dem anderen, und keiner sieht sich um. Morcáno steht davor und hält das Banner, bis der Letzte durch ist."
+   ],
+   "stimmeSieg": [
+    "Stimme Schlund2"
+   ],
+   "textSieg": [
+    "Kein Haupt über uns, sagt Morcáno. Dann geht er als Letzter hinab, und niemand folgt ihm. Haus Ondion mauert die Zugänge zu, und Ambarúr brennt sein Siegel in den Stein. Wir haben dort unten schon einmal etwas eingeschlossen, sagt der Drache. Niemand fragt, was."
+   ]
+  },
+  {
    "feinde": "hallen",
    "vorlauf": 0,
    "id": "hallen",
    "akt": "Akt VIII · Die Nacht der Fäden",
    "jahr": "Im Jahr 3000",
-   "von": 11,
+   "von": 13,
    "zahl": 0,
    "orte": [
     "Die Tiefen Hallen"
@@ -38476,6 +38600,370 @@
    "tod": "ElbAufgabe"
   },
   {
+   "id": "mauerknecht",
+   "name": "Mauerknecht",
+   "figur": "Goblin",
+   "verhalten": "nah",
+   "leben": 46,
+   "schaden": 14,
+   "tempo": 4.8,
+   "reichweite": 1.6,
+   "takt": 1.1,
+   "ep": 14,
+   "groesse": 0.74,
+   "text": "Man hat ihm gesagt, die Drachen kämen seinetwegen. Fällt die Vögtin, läuft er.",
+   "element": "erde",
+   "abHalle": 1,
+   "gewicht": 22,
+   "rudel": 4,
+   "gebiet": "mornosto",
+   "herrin": "mauervoegtin",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#C9A060",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "GoblinAngriff",
+   "tod": "GoblinTod"
+  },
+  {
+   "id": "pechwerfer",
+   "name": "Pechwerfer",
+   "figur": "Pechwerfer",
+   "verhalten": "fern",
+   "leben": 92,
+   "schaden": 22,
+   "tempo": 3.6,
+   "reichweite": 11,
+   "takt": 2.5,
+   "ep": 24,
+   "groesse": 1,
+   "text": "Wirft brennendes Pech von der Mauer. Unten stehen auch seine eigenen Leute.",
+   "element": "feuer",
+   "abHalle": 1,
+   "gewicht": 13,
+   "rudel": 2,
+   "gebiet": "mornosto",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#FF9A48",
+   "schirm": false,
+   "schuss": "feuer",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "schwarzwacht",
+   "name": "Schwarze Wacht",
+   "figur": "Schwarzwacht",
+   "verhalten": "schild",
+   "leben": 214,
+   "schaden": 24,
+   "tempo": 3.5,
+   "reichweite": 2.2,
+   "takt": 2.3,
+   "ep": 38,
+   "groesse": 1,
+   "text": "Seit sechshundert Jahren steht immer einer an diesem Tor. Von vorn kommst du nicht durch.",
+   "element": "erde",
+   "abHalle": 1,
+   "gewicht": 16,
+   "rudel": 2,
+   "gebiet": "mornosto",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#B0A8C8",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "gestrichener",
+   "name": "Gestrichener",
+   "figur": "Gestrichener",
+   "verhalten": "sprung",
+   "leben": 192,
+   "schaden": 32,
+   "tempo": 4.8,
+   "reichweite": 2.5,
+   "takt": 1.65,
+   "ep": 44,
+   "groesse": 1,
+   "text": "Sein Name wurde verlesen. Seitdem trägt er keinen, und er gibt nicht auf.",
+   "element": "feuer",
+   "abHalle": 1,
+   "gewicht": 14,
+   "rudel": 1,
+   "gebiet": "mornosto",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#E05038",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "kettenwerfer",
+   "name": "Kettenwerfer",
+   "figur": "Kettenwerfer",
+   "verhalten": "kette",
+   "leben": 156,
+   "schaden": 22,
+   "tempo": 3.8,
+   "reichweite": 9,
+   "takt": 2.9,
+   "ep": 40,
+   "groesse": 1,
+   "text": "Die Kette kommt gerade, und dann kommst du. Weich zur Seite aus, nicht nach hinten.",
+   "element": "erde",
+   "abHalle": 1,
+   "gewicht": 12,
+   "rudel": 1,
+   "gebiet": "mornosto",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#D0B48A",
+   "schirm": false,
+   "schuss": "",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "mauervoegtin",
+   "name": "Mauervögtin",
+   "figur": "Mauervoegtin",
+   "verhalten": "zauber",
+   "leben": 158,
+   "schaden": 24,
+   "tempo": 3.2,
+   "reichweite": 11,
+   "takt": 2.4,
+   "ep": 46,
+   "groesse": 1,
+   "text": "Hält die Schlüssel der Knechte. Zuerst zum Aufgeben bringen.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 7,
+   "rudel": 1,
+   "gebiet": "mornosto",
+   "herrin": "",
+   "gang": "Gehen",
+   "gangTempo": 1.7,
+   "ruhe": "Bereit",
+   "farbe": "#A070FF",
+   "schirm": true,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "ausgehungerter",
+   "name": "Ausgehungerter",
+   "figur": "Ausgehungerter",
+   "verhalten": "ruecken",
+   "leben": 58,
+   "schaden": 16,
+   "tempo": 5.2,
+   "reichweite": 1.7,
+   "takt": 1.1,
+   "ep": 16,
+   "groesse": 1,
+   "text": "Hat seit Tagen nichts gegessen und seit Wochen niemanden gesehen. Er hört deine Schritte und geht dorthin, wo sie aufhören.",
+   "element": "erde",
+   "abHalle": 1,
+   "gewicht": 22,
+   "rudel": 4,
+   "gebiet": "schlund",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#A89C88",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "stollenschuetze",
+   "name": "Stollenschütze",
+   "figur": "Stollenschuetze",
+   "verhalten": "fern",
+   "leben": 98,
+   "schaden": 24,
+   "tempo": 3.8,
+   "reichweite": 12,
+   "takt": 2.3,
+   "ep": 26,
+   "groesse": 1,
+   "text": "Schießt auf das, was klingt. Meistens trifft er.",
+   "element": "erde",
+   "abHalle": 1,
+   "gewicht": 13,
+   "rudel": 2,
+   "gebiet": "schlund",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#C0B090",
+   "schirm": false,
+   "schuss": "",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "lauscher",
+   "name": "Lauscher",
+   "figur": "Lauscher",
+   "verhalten": "lausch",
+   "leben": 176,
+   "schaden": 34,
+   "tempo": 5.4,
+   "reichweite": 2.2,
+   "takt": 1.5,
+   "ep": 46,
+   "groesse": 1,
+   "text": "Trägt eine Binde, weil Augen hier nur stören. Steh still, und er weiß nicht, wo du bist.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 15,
+   "rudel": 1,
+   "gebiet": "schlund",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#8A9ACF",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "tiefenklinge",
+   "name": "Klinge der Tiefe",
+   "figur": "Tiefenklinge",
+   "verhalten": "sprung",
+   "leben": 204,
+   "schaden": 33,
+   "tempo": 4.9,
+   "reichweite": 2.5,
+   "takt": 1.6,
+   "ep": 48,
+   "groesse": 1,
+   "text": "Hat das Licht aufgegeben, bevor es ihr jemand nehmen konnte. Gibt sonst nichts auf.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 14,
+   "rudel": 1,
+   "gebiet": "schlund",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#7A5ACF",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "stuetzenbrecher",
+   "name": "Stützenbrecher",
+   "figur": "Stuetzenbrecher",
+   "verhalten": "stuetze",
+   "leben": 210,
+   "schaden": 28,
+   "tempo": 3.4,
+   "reichweite": 7,
+   "takt": 3.0,
+   "ep": 46,
+   "groesse": 1,
+   "text": "Schlägt nicht dich, sondern den Balken über dir.",
+   "element": "erde",
+   "abHalle": 1,
+   "gewicht": 11,
+   "rudel": 1,
+   "gebiet": "schlund",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#C8A070",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "schwurbruder",
+   "name": "Schwurbruder",
+   "figur": "Schwurbruder",
+   "verhalten": "nah",
+   "leben": 148,
+   "schaden": 21,
+   "tempo": 4.1,
+   "reichweite": 2.0,
+   "takt": 1.3,
+   "ep": 26,
+   "groesse": 1,
+   "text": "Kennt drei andere, mehr nicht. Fällt die Sprecherin, weiß er nicht mehr, auf wen er hört.",
+   "element": "erde",
+   "abHalle": 1,
+   "gewicht": 14,
+   "rudel": 3,
+   "gebiet": "schlund",
+   "herrin": "schwursprecherin",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#B84030",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "schwursprecherin",
+   "name": "Schwursprecherin",
+   "figur": "Schwursprecherin",
+   "verhalten": "zauber",
+   "leben": 164,
+   "schaden": 25,
+   "tempo": 3.2,
+   "reichweite": 11,
+   "takt": 2.4,
+   "ep": 48,
+   "groesse": 1,
+   "text": "Sagt den Schwur vor, damit ihn keiner vergisst. Solange sie spricht, steht jeder wieder auf.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 5,
+   "rudel": 1,
+   "gebiet": "schlund",
+   "herrin": "",
+   "gang": "Gehen",
+   "gangTempo": 1.7,
+   "ruhe": "Bereit",
+   "farbe": "#FF5A3C",
+   "schirm": true,
+   "schuss": "feuer",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
    "id": "brut",
    "name": "Netzbrut",
    "figur": "Spinne",
@@ -45511,6 +45999,190 @@
    "macht": "segeltuch",
    "text": "Jemand hat einen Harnisch damit gefüttert. Er hielt das für einen guten Witz und dann für ein gutes Futter.",
    "gebiet": "hof"
+  },
+  {
+   "name": "Fackel des Zweiundvierzigsten",
+   "id": "fackel_des_zweiundvierzigsten",
+   "platz": "Amulett",
+   "aussehen": "glut",
+   "werte": [
+    {
+     "wert": "feuer",
+     "zahl": 0.22
+    },
+    {
+     "wert": "dunkel",
+     "zahl": 0.14
+    },
+    {
+     "wert": "schaden",
+     "zahl": 0.06
+    }
+   ],
+   "macht": "gluthunger",
+   "text": "Er hat damit das Flusstor aufgeschlossen. Danach hat er sie sorgfältig gelöscht.",
+   "gebiet": "mornosto"
+  },
+  {
+   "name": "Drei Namen",
+   "id": "drei_namen",
+   "platz": "Handschuhe",
+   "aussehen": "leder",
+   "werte": [
+    {
+     "wert": "krit",
+     "zahl": 0.05
+    },
+    {
+     "wert": "abkling",
+     "zahl": 0.1
+    },
+    {
+     "wert": "kraft",
+     "zahl": 26
+    }
+   ],
+   "macht": "letzter_name",
+   "text": "Mehr kennt keiner von ihnen.",
+   "gebiet": "mornosto"
+  },
+  {
+   "name": "Sohlen aus dem Aschegrund",
+   "id": "sohlen_aus_dem_aschegrund",
+   "platz": "Stiefel",
+   "aussehen": "leder",
+   "werte": [
+    {
+     "wert": "lauf",
+     "zahl": 0.08
+    },
+    {
+     "wert": "widFeuer",
+     "zahl": 0.14
+    },
+    {
+     "wert": "ruestung",
+     "zahl": 20
+    }
+   ],
+   "macht": "glutspur",
+   "text": "Der Hof von Mornosto war noch nach Tagen zu heiß zum Stehen.",
+   "gebiet": "mornosto"
+  },
+  {
+   "name": "Zinne von Mornosto",
+   "id": "zinne_von_mornosto",
+   "platz": "Schultern",
+   "aussehen": "platte",
+   "werte": [
+    {
+     "wert": "ruestung",
+     "zahl": 46
+    },
+    {
+     "wert": "leben",
+     "zahl": 52
+    },
+    {
+     "wert": "widDunkel",
+     "zahl": 0.1
+    }
+   ],
+   "macht": "entfesselt",
+   "text": "Ein Stück Mauer. Der Rest ist geflogen.",
+   "gebiet": "mornosto"
+  },
+  {
+   "name": "Fetzen vom Blutbanner",
+   "id": "fetzen_vom_blutbanner",
+   "platz": "Umhang",
+   "aussehen": "segel",
+   "werte": [
+    {
+     "wert": "schaden",
+     "zahl": 0.14
+    },
+    {
+     "wert": "raub",
+     "zahl": 2
+    },
+    {
+     "wert": "lebenP",
+     "zahl": 0.05
+    }
+   ],
+   "macht": "wachwechsel",
+   "text": "Er hat es selbst hinuntergetragen. Ein Stück blieb am Tor hängen.",
+   "gebiet": "schlund"
+  },
+  {
+   "name": "Grubenlampe von Ondion",
+   "id": "grubenlampe_von_ondion",
+   "platz": "Amulett",
+   "aussehen": "phiole",
+   "werte": [
+    {
+     "wert": "licht",
+     "zahl": 0.24
+    },
+    {
+     "wert": "abkling",
+     "zahl": 0.08
+    },
+    {
+     "wert": "regen",
+     "zahl": 5
+    }
+   ],
+   "macht": "nachhall",
+   "text": "Sie ging zweimal aus. Beim zweiten Mal hat sie jemand anderes wieder angezündet.",
+   "gebiet": "schlund"
+  },
+  {
+   "name": "Steinbrecherfäuste",
+   "id": "steinbrecherfaeuste",
+   "platz": "Handschuhe",
+   "aussehen": "platte",
+   "werte": [
+    {
+     "wert": "erde",
+     "zahl": 0.22
+    },
+    {
+     "wert": "schaden",
+     "zahl": 0.1
+    },
+    {
+     "wert": "ruestung",
+     "zahl": 26
+    }
+   ],
+   "macht": "fausthieb",
+   "text": "Zweimal kurz, einmal lang. Wer das hört, gräbt.",
+   "gebiet": "schlund"
+  },
+  {
+   "name": "Ring ohne Haupt",
+   "id": "ring_ohne_haupt",
+   "platz": "Ring",
+   "aussehen": "stein",
+   "werte": [
+    {
+     "wert": "tempo",
+     "zahl": 0.08
+    },
+    {
+     "wert": "krit",
+     "zahl": 0.04
+    },
+    {
+     "wert": "dunkel",
+     "zahl": 0.18
+    }
+   ],
+   "macht": "kippkraft",
+   "text": "Innen steht ein Satz. Man muss den Ring abnehmen, um ihn zu lesen.",
+   "gebiet": "schlund"
   }
  ],
  "stufen": [
@@ -56327,6 +56999,16 @@
    "gegner": "stiller"
   },
   {
+   "rolle": "schwarm",
+   "gebiet": "mornosto",
+   "gegner": "mauerknecht"
+  },
+  {
+   "rolle": "schwarm",
+   "gebiet": "schlund",
+   "gegner": "ausgehungerter"
+  },
+  {
    "rolle": "fern",
    "gebiet": "kueste",
    "gegner": "salz"
@@ -56365,6 +57047,16 @@
    "rolle": "fern",
    "gebiet": "hof",
    "gegner": "messertaenzerin"
+  },
+  {
+   "rolle": "fern",
+   "gebiet": "mornosto",
+   "gegner": "pechwerfer"
+  },
+  {
+   "rolle": "fern",
+   "gebiet": "schlund",
+   "gegner": "stollenschuetze"
   },
   {
    "rolle": "schar",
@@ -56407,6 +57099,16 @@
    "gegner": "hofwache"
   },
   {
+   "rolle": "schar",
+   "gebiet": "mornosto",
+   "gegner": "schwarzwacht"
+  },
+  {
+   "rolle": "schar",
+   "gebiet": "schlund",
+   "gegner": "schwurbruder"
+  },
+  {
    "rolle": "springer",
    "gebiet": "kueste",
    "gegner": "ertrunkener"
@@ -56445,6 +57147,16 @@
    "rolle": "springer",
    "gebiet": "hof",
    "gegner": "duellant"
+  },
+  {
+   "rolle": "springer",
+   "gebiet": "mornosto",
+   "gegner": "gestrichener"
+  },
+  {
+   "rolle": "springer",
+   "gebiet": "schlund",
+   "gegner": "tiefenklinge"
   },
   {
    "rolle": "herrin",
@@ -56487,6 +57199,16 @@
    "gegner": "giftmischerin"
   },
   {
+   "rolle": "herrin",
+   "gebiet": "mornosto",
+   "gegner": "mauervoegtin"
+  },
+  {
+   "rolle": "herrin",
+   "gebiet": "schlund",
+   "gegner": "schwursprecherin"
+  },
+  {
    "rolle": "gross",
    "gebiet": "kueste",
    "gegner": "sturmkrebs"
@@ -56520,6 +57242,16 @@
    "rolle": "gross",
    "gebiet": "messer",
    "gegner": "schattenklinge"
+  },
+  {
+   "rolle": "gross",
+   "gebiet": "mornosto",
+   "gegner": "kettenwerfer"
+  },
+  {
+   "rolle": "gross",
+   "gebiet": "schlund",
+   "gegner": "stuetzenbrecher"
   }
  ],
  "buergen": {

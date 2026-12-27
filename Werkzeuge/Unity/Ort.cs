@@ -1,0 +1,10 @@
+using System.Linq; using UnityEngine; using Nachtjahre;
+/// Stellt den Editor-Helden in eine Halle: Ort.In(halle, klasse, raum) raum -1 = Anfang, -2 = Endgegner, sonst Nummer; Ort.Zu(x) Raumart
+public static class Ort {
+  public static string In(int halle, string klasse, int raum) { var s = Spiel.I; if (s.ui.Offen) s.ui.Schliesse(); s.NeuerHeld("Probe", "valunas", klasse); var h = s.held; h.erzaehlt = 99; h.nachtFrei = 13; h.nacht = 1; h.halle = halle; int st = Mathf.Min(35, 5 + halle * 2); while (h.stufe < st) h.Erfahrung(h.EpNoetig); foreach (var f in h.Klasse.Alle) if (f.reihe <= 3) { h.Vollbringe(f.id); if (h.Lernbar(f.id)) h.Lerne(f.id); }
+    for (int i = 0; i < 200; i++) { var b = Beute.Wuerfle(1 + (halle - 1) * 3, 1.5f, 0); var a = h.An(b.platz); if (a == null || b.Glutwert > a.Glutwert) { h.rucksack.Add(b); h.Anlegen(b); } } h.rucksack.Clear(); s.Betrete(); s.spieler.Neu(true); s.ui.Schliesse(); return Zu(raum); }
+  public static string Zu(int raum) { var s = Spiel.I; var r = s.hallen.raeume; if (raum == -2) { foreach (var c in s.hallen.schreine) c.brennt = true; s.hallen.tor.Oeffne(); foreach (var g in Gegner.Alle.ToArray()) Object.DestroyImmediate(g.gameObject); s.spieler.transform.position = r.First(x => x.art == Raumart.Mutter).Mitte - s.hallen.ringSeite * 6; } else if (raum >= 0) s.spieler.transform.position = r[raum].Mitte; s.spieler.Ruhe(); return string.Join(" ", r.Select((x, i) => i + ":" + x.art)); }
+  public static string Unsterblich() { UnityEditor.EditorApplication.CallbackFunction f = null; f = () => { if (!Application.isPlaying) { UnityEditor.EditorApplication.update -= f; return; } var p = Spiel.I ? Spiel.I.spieler : null; if (p && !p.tot) p.leben = p.maxLeben; }; UnityEditor.EditorApplication.update += f; return "ok"; }
+  public static string Phase(float anteil) { var b = Gegner.Alle.OfType<Endgegner>().First(); b.leben = b.maxLeben * anteil; return b.name + " " + b.leben; }
+  public static string Schlag() { var b = Gegner.Alle.OfType<Endgegner>().First(); b.Treffe(new Schlag { schaden = b.maxLeben * 2, element = "licht", von = Spiel.I.spieler }); return b.friedlich + ""; }
+}

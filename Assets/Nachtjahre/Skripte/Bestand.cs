@@ -12,7 +12,7 @@ namespace Nachtjahre
         [Serializable] public class Klang { public string name; public AudioClip[] clips; public float laut = 1; }
         public Teil[] teile; public GameObject[] figuren; public Klang[] klaenge; public GameObject[] deko;
         public Material halme, leuchten, flamme, rauch, geist; public Shader hausfarbe;
-        public Teil spinneLeib, spinneHinter, beinA, beinB, beinC, krebsLeib, krebsGross, krebsKlein, krebsA, krebsB, krebsC; public Material meer, sterne, fluss, furt, truemmer, lager, stollen, wald; public Teil[] tiere; public GameObject speer;
+        public Teil spinneLeib, spinneHinter, beinA, beinB, beinC, krebsLeib, krebsGross, krebsKlein, krebsA, krebsB, krebsC; public Material meer, sterne, fluss, furt, truemmer, lager, stollen, wald, aschegrund, tiefenboden; public Teil[] tiere; public GameObject speer;
         public Teil Tierteil(string n) => Array.Find(tiere, t => t.name == n) ?? throw new Exception("Tierteil fehlt: " + n);
 
         static Bestand _i;

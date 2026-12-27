@@ -15,7 +15,7 @@ namespace Nachtjahre
             (float boden, float hoch, float strahl, float hof, float grund, float hell) = ort switch
             {
                 "kueste" => (.10f, 1.3f, .55f, .30f, .010f, 1.6f), "fluss" => strecke == 0 ? (.045f, 1.5f, .16f, .25f, .006f, .55f) : (.085f, 1.7f, .16f, .25f, .009f, .60f), "feste" => (.085f, 1.6f, .55f, .26f, .014f, 1.2f), "heer" => (.075f, 1.2f, .42f, .30f, .009f, 1.4f),
-                "berg" => (.060f, 1.0f, .45f, .34f, .013f, 1.5f), "taurosto" => (.095f, 1.3f, .50f, .28f, .010f, 1.5f), "messer" => (.055f, 1.1f, .40f, .26f, .011f, 1.4f), "hof" => (.045f, .8f, .55f, .26f, .009f, 1.5f), _ => (.070f, .9f, .60f, .30f, .010f, 2.0f)
+                "berg" => (.060f, 1.0f, .45f, .34f, .013f, 1.5f), "taurosto" => (.095f, 1.3f, .50f, .28f, .010f, 1.5f), "messer" => (.055f, 1.1f, .40f, .26f, .011f, 1.4f), "hof" => (.045f, .8f, .55f, .26f, .009f, 1.5f), "mornosto" => (.060f, 1.4f, .50f, .26f, .014f, 1.2f), "schlund" => (.080f, .9f, .55f, .34f, .012f, 1.7f), _ => (.070f, .9f, .60f, .30f, .010f, 2.0f)
             };
             var f = nebel * hell; f.a = boden; Dunst.Farbe = f; Dunst.Mass = new Vector4(hoch, strahl, hof * .45f, grund * .6f); Spiegel(mond, tag); Farben(ort, strecke);
         }
@@ -43,7 +43,7 @@ namespace Nachtjahre
             Vector4 T(float r, float g, float b, float w = 0) => new(r, g, b, w); var (tief, licht, saett, hell) = ort switch
             {
                 "kueste" => (T(.84f, .97f, 1.16f), T(1.06f, 1.0f, .90f), 10f, .50f), "fluss" => strecke == 0 ? (T(.92f, .98f, 1.10f), T(1.10f, 1.0f, .84f), 14f, .95f) : (T(.94f, 1.0f, 1.08f), T(1.05f, 1.0f, .92f), 8f, .85f), "feste" => (T(.90f, .92f, 1.14f), T(1.10f, .98f, .84f), 10f, .45f), "heer" => (T(.86f, .95f, 1.16f), T(1.08f, 1.0f, .88f), 10f, .50f),
-                "berg" => (T(1.0f, .94f, 1.02f), T(1.10f, 1.0f, .82f), 8f, .50f), "taurosto" => (T(.86f, 1.0f, 1.08f), T(1.05f, 1.02f, .88f), 12f, .50f), "messer" => (T(.88f, .90f, 1.18f), T(1.08f, .98f, .86f), 8f, .50f), "hof" => (T(.94f, .92f, 1.12f), T(1.07f, 1.0f, .88f), 10f, .45f), _ => (T(.88f, .92f, 1.16f), T(1.07f, 1.0f, .88f), 10f, .55f)
+                "berg" => (T(1.0f, .94f, 1.02f), T(1.10f, 1.0f, .82f), 8f, .50f), "taurosto" => (T(.86f, 1.0f, 1.08f), T(1.05f, 1.02f, .88f), 12f, .50f), "messer" => (T(.88f, .90f, 1.18f), T(1.08f, .98f, .86f), 8f, .50f), "hof" => (T(.94f, .92f, 1.12f), T(1.07f, 1.0f, .88f), 10f, .45f), "mornosto" => (T(.90f, .92f, 1.14f), T(1.10f, .99f, .84f), 9f, .50f), "schlund" => (T(.84f, .94f, 1.18f), T(1.02f, 1.0f, .94f), 6f, .55f), _ => (T(.88f, .92f, 1.16f), T(1.07f, 1.0f, .88f), 10f, .55f)
             };
             if (eigen.TryGet<ShadowsMidtonesHighlights>(out var s)) { s.shadows.Override(tief); s.highlights.Override(licht); } if (eigen.TryGet<ColorAdjustments>(out var c)) { c.saturation.Override(saett); c.postExposure.Override(hell); }
         }

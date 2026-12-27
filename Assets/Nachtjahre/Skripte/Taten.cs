@@ -4,6 +4,7 @@ namespace Nachtjahre
 {
     /// Was der Held entschieden hat. Kennungen wie „sercandur_gnade“: vor dem Strich steht die Frage, dahinter die Antwort.
     /// trauernde_: verschont, ausgeliefert · brief_: gezeigt, verschwiegen · sercandur_: gnade, tot · sohn_: frieden, kampf · fackel_: valunas, uvanwe, laurisse · lomacil_: geredet oder gekaempft, dazu urteil_: gericht, gehen
+    /// Akt VI: name_: gelassen, gebracht · knechte_: befreit, gelassen · liste_: verlesen, verbrannt · neunzehn_: oben, fuehrt, kampf · angebot_: namen, leben · mauer_: stein, spalt
     public partial class Held
     {
         public List<string> taten = new(); public int elbenblut;

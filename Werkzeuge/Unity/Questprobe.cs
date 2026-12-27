@@ -1,6 +1,6 @@
 using System; using System.Collections.Generic; using System.IO; using System.Linq; using UnityEngine; using Nachtjahre;
 /// Spielt die Klassenreihen im laufenden Editor durch (Play-Modus, unity command script run), ohne auf Bilder zu warten: Der Quest-Takt wird von Hand gedreht, Feinde fallen durch Spieler.Triff, also über dieselben Haken wie im Spiel.
-/// Questprobe.Los("schildwacht") eine Klasse, Questprobe.Los() alle spielbaren. Gibt Zeilen mit OK oder FEHLER zurück. Der Editor-Spielstand wird vorher gesichert und danach zurückgelegt.
+/// Questprobe.Los("schildwacht") eine Klasse, Questprobe.Los() alle spielbaren (nur mit viel Speicher: je Klasse bis zu 7 GB, weil kein Bild dazwischenliegt; besser einzeln aufrufen). Gibt Zeilen mit OK oder FEHLER zurück. Der Editor-Spielstand wird vorher gesichert und danach zurückgelegt.
 public static class Questprobe
 {
     static readonly List<string> aus = new(); static Spiel S => Spiel.I; static Held H => Spiel.I.held; static Spieler Sp => Spiel.I.spieler; static Klassenquest Q => Spiel.I.quest; static string wo;

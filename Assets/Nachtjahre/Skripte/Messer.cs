@@ -10,7 +10,7 @@ namespace Nachtjahre
         /// Auf dem Dach zählt für die Sichtlinie der Fleck darunter.
         Vector3 Auge => dach ? unten : transform.position; bool Heimlich => getarnt; float Wachsicht => getarnt ? 8 : dach ? 14 : 11.5f;
         /// Wer auf das Banner oder den Vetter geschworen hat, gibt nicht auf. Seit dem Jahr 800 dürfen Elben fallen, und jeder davon wird gezählt.
-        protected virtual bool Schwoert => d.id is "blutklinge" or "schattenklinge" or "duellant";
+        protected virtual bool Schwoert => d.id is "blutklinge" or "schattenklinge" or "duellant" or "gestrichener" or "tiefenklinge" or "lauscher";
 
         void RichteMesser() { getarnt = d.verhalten == "schatten"; if (d.verhalten == "dach" && raum != null) Steige(); }
         bool Handelt => this && !tot && !friedlich; bool Kann => Handelt && !Handlungsunfaehig;

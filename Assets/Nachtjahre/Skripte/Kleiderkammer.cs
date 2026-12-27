@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Nachtjahre
 {
-    /// Gestalten von Akt V. Hat Figurenbau eine eigene Figur dieses Namens, wird sie genommen, sonst eine vorhandene in anderer Farbe.
+    /// Gestalten der Akte V und VI. Hat Figurenbau eine eigene Figur dieses Namens, wird sie genommen, sonst eine vorhandene in anderer Farbe.
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] public static class Gestalten
     {
         static readonly Dictionary<string, (string figur, string farbe)> ersatz = new()
@@ -12,6 +12,9 @@ namespace Nachtjahre
             ["Hausloser"] = ("Klinge", "#6A563C"), ["Dachschuetze"] = ("Bogenschütze", "#262C40"), ["Blutschwur"] = ("Wache", "#9A1C14"), ["Blutklinge"] = ("Klinge", "#B4180E"), ["Schattenklinge"] = ("Klinge", "#16131F"), ["Bannertraegerin"] = ("Priesterin", "#9A1C14"),
             ["Stiller"] = ("Heilerin", "#57524A"), ["Messertaenzerin"] = ("Klinge", "#74407C"), ["Hofwache"] = ("Wache", "#D0C090"), ["Duellant"] = ("Klinge", "#3A4C9A"), ["Giftmischerin"] = ("Heilerin", "#41602A"),
             ["Sercandur"] = ("Taurklinge", ""), ["Lomacil"] = ("Narion", "#3C4488"), ["Ambarwen"] = ("Priesterin", "#D8B65C"), ["Trauernde"] = ("Heilerin", "#DAD6CE"), ["Bote"] = ("Klinge", "#16131F"), ["Sohn"] = ("Klinge", "#DAD6CE"),
+            ["Pechwerfer"] = ("Klinge", "#3A2A20"), ["Schwarzwacht"] = ("Wache", "#1C1A24"), ["Gestrichener"] = ("Taurklinge", "#4A1410"), ["Kettenwerfer"] = ("Schwurhüter", "#3C3834"), ["Mauervoegtin"] = ("Grubenvoegtin", "#2A2038"),
+            ["Ausgehungerter"] = ("Klinge", "#4C463C"), ["Stollenschuetze"] = ("Bogenschütze", "#38362E"), ["Lauscher"] = ("Türschatten", "#1A2030"), ["Tiefenklinge"] = ("Klinge", "#241A3C"), ["Stuetzenbrecher"] = ("Breschenschmied", "#4A4038"), ["Schwurbruder"] = ("Wache", "#6A1A14"), ["Schwursprecherin"] = ("Priesterin", "#5A1612"),
+            ["Zweiundvierzigster"] = ("Türschatten", "#6A6660"), ["Neunzehnter"] = ("Klinge", "#6E6250"), ["Marschierer"] = ("Wache", "#14161E"), ["Hinabgehender"] = ("Heilerin", "#3A3630"),
         };
         public static bool Kennt(string n) => ersatz.ContainsKey(n);
         public static GameObject Vorlage(string n, out string farbe) { farbe = ""; var f = Array.Find(Bestand.I.figuren, x => x && x.name == n); if (f || !ersatz.TryGetValue(n, out var e)) return f ? f : Bestand.I.Figur(n); farbe = e.farbe; return Bestand.I.Figur(e.figur); }

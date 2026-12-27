@@ -1,12 +1,13 @@
 using UnityEditor; using UnityEditor.Build; using UnityEditor.Build.Reporting;
 /// Baut die Mac-App. Läuft sie gerade, landet der Bau in Builds/macOS-neu.
 public static class Bau {
+  const string Fassung = "0.2.0";
   /// Prüfbau, der auch im Hintergrund weiterläuft, damit man ihn ansehen kann, ohne jemanden zu stören
   public static string Probe() { PlayerSettings.runInBackground = true; try { return Baue("Builds/Probe/Nachtjahre.app"); } finally { PlayerSettings.runInBackground = false; } }
   public static string Mac() {
     using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("/usr/bin/pgrep", "-f Builds/macOS/Nachtjahre.app") { UseShellExecute = false, RedirectStandardOutput = true });
     bool offen = p.StandardOutput.ReadToEnd().Trim() != ""; p.WaitForExit();
-    PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone, "miam.nachtjahre"); PlayerSettings.bundleVersion = "0.1.0";
+    PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone, "miam.nachtjahre");
     PlayerSettings.fullScreenMode = UnityEngine.FullScreenMode.FullScreenWindow; PlayerSettings.resizableWindow = true; PlayerSettings.runInBackground = false;
     string ziel = offen ? "Builds/macOS-neu/Nachtjahre.app" : "Builds/macOS/Nachtjahre.app";
     return Baue(ziel);
@@ -33,7 +34,7 @@ public static class Bau {
   }
   static string Baue(string ziel, BuildTarget fuer = BuildTarget.StandaloneOSX) {
     if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, fuer)) return $"Modul für {fuer} fehlt, nichts gebaut";
-    Vorlagen(); var s = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { "Assets/Nachtjahre/Szenen/Nachtjahre.unity" }, locationPathName = ziel, target = fuer }).summary;
+    PlayerSettings.bundleVersion = Fassung; Vorlagen(); var s = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { "Assets/Nachtjahre/Szenen/Nachtjahre.unity" }, locationPathName = ziel, target = fuer }).summary;
     bool da = System.IO.File.Exists(ziel) || System.IO.Directory.Exists(ziel); if (!da || s.totalErrors > 0) return $"FEHLGESCHLAGEN: {ziel} {(da ? "geschrieben" : "fehlt")}, Unity meldet {s.result}, Fehler={s.totalErrors}. Modul erst nach dem Start des Editors installiert? Dann neu starten.";
     return $"{ziel} {s.result} {s.totalSize / (1024 * 1024)} MB {s.totalTime} Fehler={s.totalErrors} Warnungen={s.totalWarnings}";
   }

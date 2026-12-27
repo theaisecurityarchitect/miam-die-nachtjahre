@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 namespace Nachtjahre
 {
     /// Der junge Drache aus dem Lornoron: Hals und Schwanz aus Gliedern, vier Beine, zwei Flügel, die sich falten. Schläft, brüllt, speit, fliegt, legt den Kopf nieder.
-    public class Drache : Tier
+    public partial class Drache : Tier
     {
         public enum Lage { Steht, Schlaeft, Liegt, Fliegt }
         class Fluegel { public Transform arm, hand; public int seite; public float aussen; }

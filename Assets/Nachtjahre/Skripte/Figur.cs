@@ -66,7 +66,7 @@ namespace Nachtjahre
         [field: NonSerialized] public Vector4 Haustuch { get; private set; } = new(.05f, .09f, .25f, 1);
         [field: NonSerialized] public bool Gefaerbt { get; private set; }
         /// Die gemalte Kleidung ist durch einzelne Teile ersetzt: ihre Hausfarbentextur wird nicht mehr gebraucht
-        public void OhneKleidung() { if (haus) { haus.Release(); Destroy(haus); haus = null; } }
+        public void OhneKleidung() { if (haus) { if (RenderTexture.active == haus) RenderTexture.active = null; haus.Release(); Destroy(haus); haus = null; } }
         public void Hausfarbe(Color neu)
         {
             Haustuch = Gedeckt(neu); Gefaerbt = true; if (TryGetComponent<Garderobe>(out var ga)) { ga.Faerbe(); return; }

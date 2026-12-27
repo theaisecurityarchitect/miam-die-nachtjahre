@@ -7,13 +7,13 @@ namespace Nachtjahre
     public class Messlauf : MonoBehaviour
     {
         public static readonly bool An = !Application.isEditor && System.Environment.GetCommandLineArgs().Contains("-messlauf");
-        readonly List<float> bild = new(), karte = new(); readonly FrameTiming[] zeit = new FrameTiming[1]; readonly List<string> bericht = new();
+        readonly List<float> bild = new(), karte = new(), cpu = new(); readonly FrameTiming[] zeit = new FrameTiming[1]; readonly List<string> bericht = new();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] static void Beginne() { if (An) new GameObject("Messlauf").AddComponent<Messlauf>(); }
 
         void Update()
         {
-            bild.Add(Time.unscaledDeltaTime * 1000); FrameTimingManager.CaptureFrameTimings(); if (FrameTimingManager.GetLatestTimings(1, zeit) > 0 && zeit[0].gpuFrameTime > 0) karte.Add((float)zeit[0].gpuFrameTime);
+            bild.Add(Time.unscaledDeltaTime * 1000); FrameTimingManager.CaptureFrameTimings(); if (FrameTimingManager.GetLatestTimings(1, zeit) > 0 && zeit[0].gpuFrameTime > 0) { karte.Add((float)zeit[0].gpuFrameTime); cpu.Add((float)zeit[0].cpuMainThreadFrameTime); }
             var s = Spiel.I; if (s && s.InHalle && s.spieler) s.spieler.leben = s.spieler.maxLeben;
         }
         /// „-messlauf teile“: Was kostet welcher Baustein? Jeder wird für sich abgeschaltet, gemessen in Halle 4 und 8.
@@ -41,14 +41,25 @@ namespace Nachtjahre
                 }
             }
         }
+        /// „-messlauf kurz [Hallen]“: Startet der fertige Bau? Vier Hallen oder die genannten, je ein Bild und die Bildrate, unter einer Minute.
+        IEnumerator Kurz()
+        {
+            var s = Spiel.I; var wahl = System.Environment.GetCommandLineArgs().SkipWhile(a => a != "kurz").Skip(1).TakeWhile(a => int.TryParse(a, out _)).Select(int.Parse).ToArray(); foreach (int halle in wahl.Length > 0 ? wahl : new[] { 1, 11, 12, 13 })
+            {
+                if (s.held.halle != halle) { s.held.halle = halle; s.Betrete(4711); } Grafik.Setze(1, 0, 1, true, false); yield return new WaitForSecondsRealtime(5); bild.Clear(); karte.Clear(); cpu.Clear(); yield return new WaitForSecondsRealtime(3);
+                float M(List<float> l) => l.Count > 0 ? l.OrderBy(x => x).ElementAt(l.Count / 2) : 0;
+                bericht.Add($"Halle {halle} {1000 * bild.Count / bild.Sum():0} Bilder/s, Mitte {M(bild):0.0} ms, Prozessor {M(cpu):0.0} ms, Grafikkarte {M(karte):0.0} ms, Feinheit {Grafik.Feinheit:0.00}, Feinde {Gegner.Alle.Count}, Fassung {Application.version}"); File.WriteAllLines(Path.Combine(Application.persistentDataPath, "messlauf.txt"), bericht); ScreenCapture.CaptureScreenshot(Path.Combine(Application.persistentDataPath, $"messhalle{halle}.png")); yield return new WaitForSecondsRealtime(1);
+            }
+        }
         IEnumerator Start()
         {
             Application.runInBackground = true; yield return new WaitForSecondsRealtime(2); var s = Spiel.I; bericht.Add($"{SystemInfo.graphicsDeviceName}, {SystemInfo.graphicsDeviceType}, {Screen.width}x{Screen.height}, {Screen.currentResolution.refreshRateRatio.value:0} Hz"); s.NeuerHeld("Messlauf", "ondion", "schildwacht"); s.held.erzaehlt = 99; while (s.held.stufe < Held.Hoechststufe) s.held.Erfahrung(s.held.EpNoetig); // stark genug, um jeden Treffer zu überstehen
             if (System.Environment.GetCommandLineArgs().Contains("teile")) { yield return Teile(); Application.Quit(); yield break; }
             if (System.Environment.GetCommandLineArgs().Contains("tiere")) { yield return Tiere(); Application.Quit(); yield break; }
+            if (System.Environment.GetCommandLineArgs().Contains("kurz")) { yield return Kurz(); Application.Quit(); yield break; }
             // Der Alltag: Bildschirmtakt, die Automatik darf die Feinheit senken
             Grafik.Setze(1, 0, 1, true, false); for (int i = 0; i < 5; i++) { bild.Clear(); karte.Clear(); yield return new WaitForSecondsRealtime(3); var b = bild.OrderBy(x => x).ToArray(); var k = karte.OrderBy(x => x).ToArray(); bericht.Add($"Halle 1 im Takt {QualitySettings.vSyncCount}, nach {3 * i + 3,2} s: {1000 * b.Length / b.Sum():0} Bilder/s, 99 % unter {b[(int)(b.Length * .99f)]:0.0} ms, Grafikkarte {(k.Length > 0 ? k[k.Length / 2] : 0):0.0} ms, Feinheit {Grafik.Feinheit:0.00}"); }
-            foreach (var (halle, stufe) in new[] { (1, 0), (1, 1), (2, 1), (5, 1), (7, 1), (8, 0), (8, 1), (8, 2), (9, 1), (10, 1), (11, 1) })
+            foreach (var (halle, stufe) in new[] { (1, 0), (1, 1), (2, 1), (5, 1), (7, 1), (8, 0), (8, 1), (8, 2), (9, 1), (10, 1), (11, 1), (12, 1) })
             {
                 if (halle > 1 && s.held.halle != halle) { s.held.halle = halle; s.Betrete(4711); var h = s.hallen; foreach (var c in h.schreine) c.brennt = true; h.tor.Oeffne(); s.spieler.transform.position = h.gitter.Schiebe(h.raeume[^1].Mitte + new Vector3(0, 0, -6), .5f); }
                 Grafik.Setze(stufe, 0, 1, false, false); QualitySettings.vSyncCount = 0; Application.targetFrameRate = -1; yield return new WaitForSecondsRealtime(5); bild.Clear(); karte.Clear(); yield return new WaitForSecondsRealtime(8);

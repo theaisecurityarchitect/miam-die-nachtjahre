@@ -20,8 +20,8 @@ namespace Nachtjahre
         }
         /// Grundhärte der Nachtwache, gemessen mit Bossprobe.cs. Alles Weitere kommt aus Nacht.cs.
         const float Endleben = 1.45f, Endschaden = 1.55f, Feindschaden = 1.2f;
-        /// Feinabstimmung je Halle (1 bis 11): Leben und Schaden des Endgegners, damit keiner aus der Reihe fällt
-        static readonly float[] Gangleben = { 1, 1, 1, 1, .85f, 1, .97f, 1, 1.5f, 1, 1, 1.35f }, Gangschaden = { 1, 1, 1, 1.1f, .64f, 1.12f, .94f, 1, 1.2f, 1, 1, 1.3f }; static float Gang(float[] g) => g[Mathf.Clamp(Spiel.I.held.halle, 0, g.Length - 1)];
+        /// Feinabstimmung je Halle (1 bis 13): Leben und Schaden des Endgegners, damit keiner aus der Reihe fällt
+        static readonly float[] Gangleben = { 1, 1, 1, 1, .85f, 1, .97f, 1, 1.5f, 1, 1, 1, 1, 1.35f }, Gangschaden = { 1, 1, 1, 1.1f, .64f, 1.12f, .94f, 1, 1.2f, 1, 1, 1, 1, 1.3f }; static float Gang(float[] g) => g[Mathf.Clamp(Spiel.I.held.halle, 0, g.Length - 1)];
         public void Umrechnen(float l, float s) { maxLeben *= l; leben *= l; schaden *= s; }
         protected void Richte(GegnerD da, Raum r, EliteD e)
         {
@@ -63,12 +63,15 @@ namespace Nachtjahre
                 case "ruecken": if (ab <= reich && (ImRuecken || pause < -.7f)) { blick = r; if (pause <= 0) Hieb(r); } else v = Ruecken(p, r, sicht, ab); break;
                 case "schatten": if (Schatten(dt, r, ab, sicht)) { Dreh(dt); return; } goto default;
                 case "schild": if (Schildwache(dt, r, ab, sicht)) return; goto default;
+                case "kette": if (Kettenwurf(r, ab, sicht)) { blick = r; return; } if (sicht && ab < 6) { blick = r; v = ab < 3.5f ? -r * .6f : Vector3.Cross(Vector3.up, r) * seite * .5f; if (Random.value < dt * .4f) seite = -seite; } else v = Weg(p, r, sicht, ab); break;
+                case "stuetze": if (Balkenschlag(r, ab, sicht)) return; if (sicht && ab < 5) { blick = r; v = -r; } else v = sicht && ab < d.reichweite ? Vector3.Cross(Vector3.up, r) * seite * .4f : Weg(p, r, sicht, ab); break;
+                case "lausch": if (Lauscht(dt, r, ab)) { Dreh(dt); return; } goto default;
                 case "gift": if (Mischerin(r, ab, sicht)) return; if (sicht && ab < d.reichweite) { blick = r; v = ab < 5 ? -r : Vector3.Cross(Vector3.up, r) * seite * .5f; if (Random.value < dt * .4f) seite = -seite; } else v = Weg(p, r, sicht, ab); break;
                 case "reigen": if (Reigenwurf(r, ab, sicht)) { blick = r; return; } if (sicht && ab < 7) { blick = r; v = (Vector3.Cross(Vector3.up, r) * seite + r * Mathf.Clamp(ab - 5, -1, 1) * .8f).normalized; if (Random.value < dt * .5f) seite = -seite; } else v = Weg(p, r, sicht, ab); break;
                 case "dach": if (sicht && ab < 11) { blick = r; if (figur) figur.zielen = 1; if (pause <= 0) Schuss(r, ab); else v = ab < 4.5f ? -r : Vector3.Cross(Vector3.up, r) * seite * .35f; } else v = Weg(p, r, sicht, ab); break;
                 default: if (ab <= reich) { blick = r; if (pause <= 0) Hieb(r); } else v = Weg(p, r, sicht, ab); break;
             }
-            if (v.sqrMagnitude > .01f) { v = (v + Abstand(p) * 1.1f); v = v.normalized * Mathf.Min(1, v.magnitude) * tempo; if (d.verhalten is not ("fern" or "zauber" or "gift" or "reigen" or "dach") || !sicht) blick = Vector3.Slerp(blick, v.normalized, dt * 9); } else v = Abstand(p) * tempo * .5f;
+            if (v.sqrMagnitude > .01f) { v = (v + Abstand(p) * 1.1f); v = v.normalized * Mathf.Min(1, v.magnitude) * tempo; if (d.verhalten is not ("fern" or "zauber" or "gift" or "reigen" or "dach" or "kette" or "stuetze") || !sicht) blick = Vector3.Slerp(blick, v.normalized, dt * 9); } else v = Abstand(p) * tempo * .5f;
             transform.position = G.Bewege(p, v * dt + Rueckstoss(dt), radius * .8f); Dreh(dt); if (figur) { if (v.magnitude > .7f) figur.Lauf(d.gang, Mathf.Clamp(v.magnitude / d.gangTempo, .5f, 1.9f)); else Ruh(); }
         }
         /// Ohne Trommel hält sie nichts: weg vom Helden, an den Böschungen entlang.

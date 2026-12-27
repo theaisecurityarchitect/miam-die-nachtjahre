@@ -27,7 +27,7 @@ namespace Nachtjahre
         }
 
         // ------------------------------------------------------------ Klang: bis die neuen Stücke da sind, spielen verwandte
-        static string Klangname(string n) => Array.Exists(Bestand.I.klaenge, k => k.name == n) ? n : n switch { "Musik Messer" => "Musik Neunstamm", "Musik Blutnacht" => "Musik Urgash", "Musik Hof" => "Musik Nachtwache", "Musik Vetter" => "Musik Kettendrache", "Blutnacht" => "Belagerung", "Hofnacht" => "Meer", _ => n };
+        public static string Klangname(string n) => Array.Exists(Bestand.I.klaenge, k => k.name == n) ? n : n switch { "Musik Messer" => "Musik Neunstamm", "Musik Blutnacht" => "Musik Urgash", "Musik Hof" => "Musik Nachtwache", "Musik Vetter" => "Musik Kettendrache", "Blutnacht" => "Belagerung", "Hofnacht" => "Meer", "Musik Mornosto" => "Musik Messer", "Musik Zweiundvierzig" => "Musik Blutnacht", "Musik Stollenkrieg" => "Musik Lornoron", "Musik Schlundpforte" => "Musik Vetter", "Feuersturm" => "Belagerung", "Tiefenwind" => "Stollen", "Marschtritt" => "Schritt", "Bannerschlag" => "Fluegel", "Kluftsog" => "Bergatem", "Kettenwurf" => "Kettenzug", "Balkenbruch" => "Einsturz", "Lauschen" => "Schleier", "Klopfen" => "Hammer", _ => n };
 
         // ------------------------------------------------------------ Begegnungen
         Vector3 Neben(Schrein s) { foreach (var o in new[] { new Vector3(2.9f, 0, -1.6f), new Vector3(-2.9f, 0, -1.6f), new Vector3(2.9f, 0, 1.6f), new Vector3(-2.9f, 0, 1.6f) }) if (hallen.gitter.Frei(s.transform.position + o)) return s.transform.position + o; return s.transform.position + new Vector3(0, 0, -2.8f); }
@@ -35,6 +35,7 @@ namespace Nachtjahre
         void Laternenlicht(Schrein s, int flammen)
         {
             if (Ge.id == "messer") { if (flammen == 1 && !held.Entschieden("trauernde")) Trauernde(s); else if (flammen == 2 && !held.Entschieden("brief")) Bote(s); }
+            else if (Akt6) Stillenlicht(s, flammen);
             else if (Ge.id == "hof") { if (flammen == 1 && held.Tat("trauernde_ausgeliefert") && !held.Entschieden("sohn")) Sohn(s); else if (flammen == 1 && held.Tat("trauernde_verschont")) Wiedersehen(s); else if (flammen == 2 && !held.Entschieden("fackel")) Fackel(s); }
         }
         /// Vierzig Jahre vorher wollten die Trauernden Ambarwen entführen. Lókendil hat niemanden bestraft.
@@ -80,24 +81,25 @@ namespace Nachtjahre
         /// Wer dem Helden etwas schuldet, steht am Ende neben ihm.
         public void Verbuendete(Raum r)
         {
-            if (Gefaehrte.Alle.Count > 0 || hallen.GetComponentInChildren<Fuersprecherin>()) return; var seite = hallen.ringSeite; var quer = Vector3.Cross(Vector3.up, seite); var blau = Daten.Farbe(Daten.I.HausVon("valunas").farbe); bool stadt = Ge.id == "messer"; int n = stadt ? held.Tat("trauernde_ausgeliefert") ? 2 : 0 : (held.Tat("fackel_valunas") ? 2 : 0) + (held.Tat("brief_gezeigt") ? 1 : 0);
+            if (Akt6) { Mitstreiter(r); return; } if (Gefaehrte.Alle.Count > 0 || hallen.GetComponentInChildren<Fuersprecherin>()) return; var seite = hallen.ringSeite; var quer = Vector3.Cross(Vector3.up, seite); var blau = Daten.Farbe(Daten.I.HausVon("valunas").farbe); bool stadt = Ge.id == "messer"; int n = stadt ? held.Tat("trauernde_ausgeliefert") ? 2 : 0 : (held.Tat("fackel_valunas") ? 2 : 0) + (held.Tat("brief_gezeigt") ? 1 : 0);
             for (int i = 0; i < n; i++) Gefaehrte.Stelle("Wache", hallen.gitter.Schiebe(r.Mitte - seite * 5 + quer * ((i - (n - 1) / 2f) * 5), .5f), seite, blau); if (!stadt && held.Tat("fackel_uvanwe")) Fuersprecherin.Stelle(hallen.gitter.Schiebe(r.Mitte - seite * 7.5f + quer * 3, .5f), seite);
             if (n > 0) ui.Hinweis(n == 1 ? "Eine Wache steht neben dir" : "Die Wache des Hauses Valunas steht neben dir");
         }
         /// Text nach dem Sieg, je nachdem, wie es ausging.
         (string gross, string klein, string ton, string text) Ausgang()
         {
-            int s = held.Strecke; var g = (Gebiet.W(Ge.sieg, s), Gebiet.W(Ge.siegText, s), Gebiet.W(Ge.stimmeSieg, s), Gebiet.W(Ge.textSieg, s)); if (Ge.id == "messer") return held.Tat("sercandur_gnade") ? (g.Item1, "Einer mehr, der den Morgen sieht.", "Stimme Seetor3", "Sie führen Sercandur ab, und er geht aufrecht. Draußen auf der Felszunge ruft Ruinel einen Drachen beim Namen, und der ganze Himmel hört es. Elben haben in dieser Nacht Elben getötet. Es ist das zweite Mal. Aber nicht an diesem Tor.") : g;
+            if (Akt6) return Stillenende(); int s = held.Strecke; var g = (Gebiet.W(Ge.sieg, s), Gebiet.W(Ge.siegText, s), Gebiet.W(Ge.stimmeSieg, s), Gebiet.W(Ge.textSieg, s)); if (Ge.id == "messer") return held.Tat("sercandur_gnade") ? (g.Item1, "Einer mehr, der den Morgen sieht.", "Stimme Seetor3", "Sie führen Sercandur ab, und er geht aufrecht. Draußen auf der Felszunge ruft Ruinel einen Drachen beim Namen, und der ganze Himmel hört es. Elben haben in dieser Nacht Elben getötet. Es ist das zweite Mal. Aber nicht an diesem Tor.") : g;
             if (Ge.id != "hof") return g; bool rede = held.Tat("lomacil_geredet"); if (held.Tat("urteil_gehen")) return (g.Item1, rede ? "Es ist kein Blut geflossen." : "Die Tür stand offen.", "Stimme Vetter3", "Als die Wache kommt, ist der Platz unter dem Schwanenbug leer. Der Rat verbannt einen, der schon gegangen ist. Lókendil fragt dich nicht. Er sieht dich nur lange an und bittet uns dann, den Namen nicht mehr zu sagen.");
             return (g.Item1, rede ? "Es ist kein Blut geflossen." : g.Item2, g.Item3, g.Item4);
         }
-        /// Vierzehnhundert Jahre in vier Sätzen, und am Ende des Aktes ein Satz über das, was der Held getan hat.
-        (string ton, string text)? Vorspann() => Ge.id switch
+        /// Vierzehnhundert Jahre in vier Sätzen, und am Ende des Aktes ein Satz über das, was der Held getan hat. Akt VI erzählt hier weiter.
+        (string ton, string text)[] Vorspann() => Ge.id switch
         {
-            "messer" => ("Stimme Zeit4", "Tausend Jahre Krieg. Um das Jahr 800 tötet zum ersten Mal ein Elb in Miam einen anderen. Dann findet einer aus dem Haus Valunas ein sterbendes Drachenkind und lässt es leben. Sie nennen ihn Lókendil, den Drachenfreund. Er bringt den Frieden, und zehnmal hat man versucht, ihn dafür zu töten."),
-            "hallen" when held.Entschieden("lomacil") || held.Entschieden("sercandur") => held.Tat("lomacil_geredet") ? ("Stimme Nachhall1", "Zwei Jahre später trägt Lókendil eine Krone aus Kettengliedern. Irgendwo im Osten lebt einer, der sein Messer weggelegt hat, weil du ihn darum gebeten hast. Er wird es wieder aufheben. Aber nicht in dieser Nacht.") : held.Tat("sercandur_tot") ? ("Stimme Nachhall2", "Zwei Jahre später trägt Lókendil eine Krone aus Kettengliedern. Im Gedenken der Tausend Jahre verliest er selbst die Namen der Toten. Bei einigen davon siehst du auf deine Hände.") : ("Stimme Nachhall3", "Zwei Jahre später trägt Lókendil eine Krone aus Kettengliedern. Lómacil geht nach Osten, dorthin, wo Morcáno eine dunkle Feste baut. Man sagt den Namen nicht mehr. Deshalb fragt auch niemand, was aus ihm wird."),
-            _ => null
+            "messer" => new[] { ("Stimme Zeit4", "Tausend Jahre Krieg. Um das Jahr 800 tötet zum ersten Mal ein Elb in Miam einen anderen. Dann findet einer aus dem Haus Valunas ein sterbendes Drachenkind und lässt es leben. Sie nennen ihn Lókendil, den Drachenfreund. Er bringt den Frieden, und zehnmal hat man versucht, ihn dafür zu töten.") },
+            "mornosto" => held.Entschieden("lomacil") || held.Entschieden("sercandur") ? new[] { Kettenkrone(), Tagdernamen } : new[] { Tagdernamen }, "schlund" => new[] { Hinab }, "hallen" when held.Entschieden("mauer") => new[] { Letzterstein() },
+            "hallen" when held.Entschieden("lomacil") || held.Entschieden("sercandur") => new[] { Kettenkrone() }, _ => Array.Empty<(string, string)>()
         };
+        (string ton, string text) Kettenkrone() => held.Tat("lomacil_geredet") ? ("Stimme Nachhall1", "Zwei Jahre später trägt Lókendil eine Krone aus Kettengliedern. Irgendwo im Osten lebt einer, der sein Messer weggelegt hat, weil du ihn darum gebeten hast. Er wird es wieder aufheben. Aber nicht in dieser Nacht.") : held.Tat("sercandur_tot") ? ("Stimme Nachhall2", "Zwei Jahre später trägt Lókendil eine Krone aus Kettengliedern. Im Gedenken der Tausend Jahre verliest er selbst die Namen der Toten. Bei einigen davon siehst du auf deine Hände.") : ("Stimme Nachhall3", "Zwei Jahre später trägt Lókendil eine Krone aus Kettengliedern. Lómacil geht nach Osten, dorthin, wo Morcáno eine dunkle Feste baut. Man sagt den Namen nicht mehr. Deshalb fragt auch niemand, was aus ihm wird.");
     }
 
     /// Eine aus dem Haus Úvanwë. Sie schlägt niemanden, sie steht dazwischen: Alle neun Sekunden fängt sie auf, was den Helden sonst gekostet hätte.

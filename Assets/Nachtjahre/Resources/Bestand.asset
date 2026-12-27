@@ -1043,11 +1043,468 @@ MonoBehaviour:
     - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
     - {fileID: 2100000, guid: d2b6ac61cc81c46c58bd9fb638312a24, type: 2}
     - {fileID: 2100000, guid: 6521d3d1172034b06be2738dfaff88ed, type: 2}
+  - name: N_Banner
+    mesh: {fileID: -6250032822607949751, guid: b66da2771336043f2a0d4176a0c56d8e, type: 3}
+    schatten: {fileID: 5780090674484465410, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: d4cf5066d385c40dfa16b2ac828d7079, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: cbd88a2e5e3cd4474984d72c169b95c2, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+  - name: N_BodenA
+    mesh: {fileID: 718718176138295572, guid: a8e5d4fbfb75a47c98c9cd983f5b0c70, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: cdd0657d8cc7d4b59b90d26286421b98, type: 2}
+  - name: N_BodenB
+    mesh: {fileID: 7093541100595048844, guid: f7efb1c578b284485aaaf2ca909e83db, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: cdd0657d8cc7d4b59b90d26286421b98, type: 2}
+  - name: N_BodenC
+    mesh: {fileID: 3857489262424176968, guid: b20fe06a3dad74323a82101fb4d4b1b7, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: cdd0657d8cc7d4b59b90d26286421b98, type: 2}
+  - name: N_BodenD
+    mesh: {fileID: -8457395578053656662, guid: c617b8fee9f874925835732562baba1c, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: cdd0657d8cc7d4b59b90d26286421b98, type: 2}
+    - {fileID: 2100000, guid: e32c3f844ce984a908c86a0722dd26a1, type: 2}
+    - {fileID: 2100000, guid: ec8a736948bca4a28be1dc76c8d4cec6, type: 2}
+  - name: N_BodenSiegel
+    mesh: {fileID: -5247541805565578226, guid: 5c4379514f5e849efa1608f6a2a81e83, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: e32c3f844ce984a908c86a0722dd26a1, type: 2}
+    - {fileID: 2100000, guid: ec8a736948bca4a28be1dc76c8d4cec6, type: 2}
+  - name: N_Bogentor
+    mesh: {fileID: -7392963930382679723, guid: ffd19cfac940d4f10b343a4dadb060f0, type: 3}
+    schatten: {fileID: 8018647873284950182, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: e32c3f844ce984a908c86a0722dd26a1, type: 2}
+    - {fileID: 2100000, guid: d2b6ac61cc81c46c58bd9fb638312a24, type: 2}
+  - name: N_Feuerbecken
+    mesh: {fileID: 4110770666868430479, guid: e5306fb3fb5f048a28917377158e0810, type: 3}
+    schatten: {fileID: 3444542397420079690, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: d4cf5066d385c40dfa16b2ac828d7079, type: 2}
+    - {fileID: 2100000, guid: ec8a736948bca4a28be1dc76c8d4cec6, type: 2}
+  - name: N_Glutschrein
+    mesh: {fileID: -6122948143141404459, guid: c8d48cf8b644a4ea88e312188e433076, type: 3}
+    schatten: {fileID: -6960314309908602844, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: 567832ddc086e40cc9daddb5b01f98b5, type: 2}
+    - {fileID: 2100000, guid: d4cf5066d385c40dfa16b2ac828d7079, type: 2}
+  - name: N_Grab
+    mesh: {fileID: -372745469262440739, guid: 7f57d38a2fa864acfb2c24326a96029d, type: 3}
+    schatten: {fileID: -6111077935202582531, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: 814e453538aae4fa99588a685f1744f5, type: 2}
+    - {fileID: 2100000, guid: 735ee534a6d474333ad5b56446782e50, type: 2}
+    - {fileID: 2100000, guid: 6521d3d1172034b06be2738dfaff88ed, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+    - {fileID: 2100000, guid: d2b6ac61cc81c46c58bd9fb638312a24, type: 2}
+    - {fileID: 2100000, guid: cdd0657d8cc7d4b59b90d26286421b98, type: 2}
+  - name: N_Gras
+    mesh: {fileID: 2527328894836342827, guid: b1d2da2c6405b4167ade1237962f45ab, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: cdd0657d8cc7d4b59b90d26286421b98, type: 2}
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: ec8a736948bca4a28be1dc76c8d4cec6, type: 2}
+  - name: N_Haus
+    mesh: {fileID: -4731632936031805860, guid: 60c35dc9502154e85b0d7fa827cc75c4, type: 3}
+    schatten: {fileID: 296178568083564047, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: 6521d3d1172034b06be2738dfaff88ed, type: 2}
+    - {fileID: 2100000, guid: d2b6ac61cc81c46c58bd9fb638312a24, type: 2}
+    - {fileID: 2100000, guid: 96dfe481864af49199789a647810cda7, type: 2}
+    - {fileID: 2100000, guid: e32c3f844ce984a908c86a0722dd26a1, type: 2}
+    - {fileID: 2100000, guid: ec8a736948bca4a28be1dc76c8d4cec6, type: 2}
+  - name: N_HausB
+    mesh: {fileID: 89599386060840598, guid: 9a396ea08d4cf42d3b2dac72d13e037e, type: 3}
+    schatten: {fileID: 1123964186335754378, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: e32c3f844ce984a908c86a0722dd26a1, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: ec8a736948bca4a28be1dc76c8d4cec6, type: 2}
+    - {fileID: 2100000, guid: d4cf5066d385c40dfa16b2ac828d7079, type: 2}
+  - name: N_Kokon
+    mesh: {fileID: 6004598917881366146, guid: 170f2e6d22f124e738f96f5df2fef0aa, type: 3}
+    schatten: {fileID: 3959519312200809358, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: d4cf5066d385c40dfa16b2ac828d7079, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: cbd88a2e5e3cd4474984d72c169b95c2, type: 2}
+    - {fileID: 2100000, guid: cdd0657d8cc7d4b59b90d26286421b98, type: 2}
+  - name: N_Netz
+    mesh: {fileID: -2934211347975467492, guid: 2e5d89eb4b7824c93a1fd41c97decdc2, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+  - name: N_Pfeiler
+    mesh: {fileID: 6268487552550523559, guid: bf8cb76686af6417db035df6ff8f777e, type: 3}
+    schatten: {fileID: 6022432868771595462, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: cbd88a2e5e3cd4474984d72c169b95c2, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+  - name: N_PfeilerBruch
+    mesh: {fileID: 4308150400778766841, guid: f295a8e09304048b3adb07304f9581e7, type: 3}
+    schatten: {fileID: -9096720280001593811, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: e32c3f844ce984a908c86a0722dd26a1, type: 2}
+    - {fileID: 2100000, guid: ec8a736948bca4a28be1dc76c8d4cec6, type: 2}
+    - {fileID: 2100000, guid: cdd0657d8cc7d4b59b90d26286421b98, type: 2}
+  - name: N_Saeule
+    mesh: {fileID: 974561782473047107, guid: 4ce60486f1b554f7c8bbc94db9cd9dea, type: 3}
+    schatten: {fileID: -6813959186421291269, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: d2b6ac61cc81c46c58bd9fb638312a24, type: 2}
+  - name: N_Schutt
+    mesh: {fileID: -8148834892142695835, guid: 4e4df5fa8fb5845469f613457b1899af, type: 3}
+    schatten: {fileID: 3676543640471215221, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: e32c3f844ce984a908c86a0722dd26a1, type: 2}
+    - {fileID: 2100000, guid: d4cf5066d385c40dfa16b2ac828d7079, type: 2}
+    - {fileID: 2100000, guid: ec8a736948bca4a28be1dc76c8d4cec6, type: 2}
+    - {fileID: 2100000, guid: cdd0657d8cc7d4b59b90d26286421b98, type: 2}
+  - name: N_Siegelring
+    mesh: {fileID: -3729663408094919164, guid: 74d5cf688b9a347c8b923c87499397d0, type: 3}
+    schatten: {fileID: -1768271689364935425, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: e32c3f844ce984a908c86a0722dd26a1, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: 735ee534a6d474333ad5b56446782e50, type: 2}
+    - {fileID: 2100000, guid: 6521d3d1172034b06be2738dfaff88ed, type: 2}
+    - {fileID: 2100000, guid: c70e85d6287304975b88b5246e99dc9b, type: 2}
+    - {fileID: 2100000, guid: d4cf5066d385c40dfa16b2ac828d7079, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: ec8a736948bca4a28be1dc76c8d4cec6, type: 2}
+    - {fileID: 2100000, guid: cbd88a2e5e3cd4474984d72c169b95c2, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+    - {fileID: 2100000, guid: cdd0657d8cc7d4b59b90d26286421b98, type: 2}
+  - name: N_Siegeltuer
+    mesh: {fileID: -2668327521179428329, guid: 17c9fb9f5270d480daa390b06379fd0f, type: 3}
+    schatten: {fileID: -9072209701389780935, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: ec8a736948bca4a28be1dc76c8d4cec6, type: 2}
+  - name: N_WandA
+    mesh: {fileID: -2703368314893524672, guid: 71169badb5d604691848c50a55cb4816, type: 3}
+    schatten: {fileID: 2254869991554821905, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 6521d3d1172034b06be2738dfaff88ed, type: 2}
+    - {fileID: 2100000, guid: d2b6ac61cc81c46c58bd9fb638312a24, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+  - name: N_WandB
+    mesh: {fileID: -6338750602079423540, guid: 98d68ec8aa3dd4ae2ac46fa4daedee5d, type: 3}
+    schatten: {fileID: 5828975560209349062, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: cbd88a2e5e3cd4474984d72c169b95c2, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+    - {fileID: 2100000, guid: d4cf5066d385c40dfa16b2ac828d7079, type: 2}
+    - {fileID: 2100000, guid: ec8a736948bca4a28be1dc76c8d4cec6, type: 2}
+  - name: N_WandBruch
+    mesh: {fileID: 5599564228647062047, guid: 145b91437e103444296f9d0fe91c856b, type: 3}
+    schatten: {fileID: 1989958428376900968, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: e32c3f844ce984a908c86a0722dd26a1, type: 2}
+    - {fileID: 2100000, guid: ec8a736948bca4a28be1dc76c8d4cec6, type: 2}
+    - {fileID: 2100000, guid: cdd0657d8cc7d4b59b90d26286421b98, type: 2}
+  - name: N_WandNiedrig
+    mesh: {fileID: 8657739712222711513, guid: dd95e452b4c49441e838d55586ab4b47, type: 3}
+    schatten: {fileID: -4905809564923292991, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+  - name: N_WandNische
+    mesh: {fileID: -4711755396262494705, guid: 8f61fe3cf0cfc458cb588777f6200f68, type: 3}
+    schatten: {fileID: 325188353402214854, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 385c50968f86844b297566b987d90358, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: 735ee534a6d474333ad5b56446782e50, type: 2}
+    - {fileID: 2100000, guid: 6521d3d1172034b06be2738dfaff88ed, type: 2}
+    - {fileID: 2100000, guid: cdd0657d8cc7d4b59b90d26286421b98, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+    - {fileID: 2100000, guid: d2b6ac61cc81c46c58bd9fb638312a24, type: 2}
   - name: Netz
     mesh: {fileID: -2861585823929233653, guid: a090d83f415444774a5c1d80a3520b4d, type: 3}
     schatten: {fileID: 0}
     stoffe:
     - {fileID: 2100000, guid: 581b55e94338d40e6b5e0208b69bf510, type: 2}
+  - name: O_Banner
+    mesh: {fileID: -2148858271937217851, guid: dc5c07dbec26a45a2b78d631d684eb63, type: 3}
+    schatten: {fileID: -3154070174525437083, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 5e320e97742d64c489bbc7c6ff174b58, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: 4f4b501a0f2994bc0bc8648c60897fe6, type: 2}
+    - {fileID: 2100000, guid: cbd88a2e5e3cd4474984d72c169b95c2, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+  - name: O_BodenA
+    mesh: {fileID: 4164500828784349678, guid: c4190a501d8844349a607a8bf8fdb0ce, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: 237af277653104c1b9c11aa2dbdb93d7, type: 2}
+  - name: O_BodenB
+    mesh: {fileID: -5977488362065898841, guid: 62b81496729464360baeb41451bd6287, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: 237af277653104c1b9c11aa2dbdb93d7, type: 2}
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+  - name: O_BodenC
+    mesh: {fileID: -4522595439673130532, guid: 8ac01abf57915426193421510d9f3aed, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: 237af277653104c1b9c11aa2dbdb93d7, type: 2}
+  - name: O_BodenD
+    mesh: {fileID: -4397037656422206874, guid: 0fd4119577c6f4373b2cae3931f68dea, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: 237af277653104c1b9c11aa2dbdb93d7, type: 2}
+    - {fileID: 2100000, guid: c1ee116a6860c45ee81b9f0b1089b4c4, type: 2}
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+  - name: O_BodenSiegel
+    mesh: {fileID: -8687258765857536198, guid: 819d4dd11483643bbb128f94b1987269, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+  - name: O_Bogentor
+    mesh: {fileID: 7216914999064081038, guid: 32c332e12073b4f78a1de796863cdafc, type: 3}
+    schatten: {fileID: -7801695845375923939, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: 567832ddc086e40cc9daddb5b01f98b5, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+  - name: O_Feuerbecken
+    mesh: {fileID: 8031868626503425760, guid: e54c442863d2b45879f9ba97517c52f0, type: 3}
+    schatten: {fileID: 2987799396110045580, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: ec8a736948bca4a28be1dc76c8d4cec6, type: 2}
+  - name: O_Glutschrein
+    mesh: {fileID: -2454122320736529857, guid: 3130c10cac2d249098d161d0d2638ef8, type: 3}
+    schatten: {fileID: -564956999021157721, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: 567832ddc086e40cc9daddb5b01f98b5, type: 2}
+    - {fileID: 2100000, guid: a9c8d667bb55f472186517674aafebad, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+  - name: O_Grab
+    mesh: {fileID: 4488678327127616844, guid: 0669736bc545f4e5ebd1cd9502e7b900, type: 3}
+    schatten: {fileID: -2955044886284992067, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: b8d65d42da99d45e29e2f732880f9edc, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+    - {fileID: 2100000, guid: cbd88a2e5e3cd4474984d72c169b95c2, type: 2}
+    - {fileID: 2100000, guid: 5e320e97742d64c489bbc7c6ff174b58, type: 2}
+    - {fileID: 2100000, guid: d2b6ac61cc81c46c58bd9fb638312a24, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: 567832ddc086e40cc9daddb5b01f98b5, type: 2}
+    - {fileID: 2100000, guid: 74598ddaae0bb4248b8abd63730aa5ae, type: 2}
+    - {fileID: 2100000, guid: 814e453538aae4fa99588a685f1744f5, type: 2}
+  - name: O_Gras
+    mesh: {fileID: -5727073606617937137, guid: fe0ff4f174493454699b13cd6bf7b5c4, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: 5e320e97742d64c489bbc7c6ff174b58, type: 2}
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 814e453538aae4fa99588a685f1744f5, type: 2}
+  - name: O_Haus
+    mesh: {fileID: 1074808144812531298, guid: 5718c7213897e435fb1a4f4c4225f970, type: 3}
+    schatten: {fileID: 4745997549248164505, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 6521d3d1172034b06be2738dfaff88ed, type: 2}
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 4f4b501a0f2994bc0bc8648c60897fe6, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: 567832ddc086e40cc9daddb5b01f98b5, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+  - name: O_HausB
+    mesh: {fileID: -5530984467358425803, guid: 8fb6eeff7b1e34faaabdb0bc087b926d, type: 3}
+    schatten: {fileID: 5416709166799886175, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 6521d3d1172034b06be2738dfaff88ed, type: 2}
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 4f4b501a0f2994bc0bc8648c60897fe6, type: 2}
+    - {fileID: 2100000, guid: 5e320e97742d64c489bbc7c6ff174b58, type: 2}
+  - name: O_Kokon
+    mesh: {fileID: 3289778466094508837, guid: 6450ece836c0f491fa279912b63026cf, type: 3}
+    schatten: {fileID: 2862710936889196817, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+    - {fileID: 2100000, guid: 74598ddaae0bb4248b8abd63730aa5ae, type: 2}
+    - {fileID: 2100000, guid: 814e453538aae4fa99588a685f1744f5, type: 2}
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: b8d65d42da99d45e29e2f732880f9edc, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: 5e320e97742d64c489bbc7c6ff174b58, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+  - name: O_Netz
+    mesh: {fileID: 4855316769161609843, guid: f0f7a8c92f26649efa82363aace248df, type: 3}
+    schatten: {fileID: 0}
+    stoffe:
+    - {fileID: 2100000, guid: 4f4b501a0f2994bc0bc8648c60897fe6, type: 2}
+    - {fileID: 2100000, guid: 208a94035193e465bb365609af86c864, type: 2}
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+  - name: O_Pfeiler
+    mesh: {fileID: -1233047033927020248, guid: 45ff754d10e7d4f6ebaf398e376e65ce, type: 3}
+    schatten: {fileID: 8366004015934062039, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 4f4b501a0f2994bc0bc8648c60897fe6, type: 2}
+  - name: O_PfeilerBruch
+    mesh: {fileID: -204840794217804620, guid: 4a6d3d880f835464897f83f89d2a06fb, type: 3}
+    schatten: {fileID: 3170898614211163300, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 4f4b501a0f2994bc0bc8648c60897fe6, type: 2}
+  - name: O_Saeule
+    mesh: {fileID: -2110973114916689899, guid: fbb0975a2128645d088aec50c9852f0b, type: 3}
+    schatten: {fileID: 4030700454301772966, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: 567832ddc086e40cc9daddb5b01f98b5, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+    - {fileID: 2100000, guid: 208a94035193e465bb365609af86c864, type: 2}
+  - name: O_Schutt
+    mesh: {fileID: -3904669619777526122, guid: 53594483c32b0469ab3e921fa4047dd8, type: 3}
+    schatten: {fileID: -1899077120199333689, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 4f4b501a0f2994bc0bc8648c60897fe6, type: 2}
+  - name: O_Siegelring
+    mesh: {fileID: -1552080294269107465, guid: 30469126a169a4cd28c01b9a786c0598, type: 3}
+    schatten: {fileID: 4138218544241162385, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 6521d3d1172034b06be2738dfaff88ed, type: 2}
+    - {fileID: 2100000, guid: 735ee534a6d474333ad5b56446782e50, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 208a94035193e465bb365609af86c864, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: 567832ddc086e40cc9daddb5b01f98b5, type: 2}
+  - name: O_Siegeltuer
+    mesh: {fileID: 4153789070560167393, guid: e99f1c3e11b2f4d5ab21058e4945ba06, type: 3}
+    schatten: {fileID: 5899184709869066897, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 6521d3d1172034b06be2738dfaff88ed, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: 567832ddc086e40cc9daddb5b01f98b5, type: 2}
+  - name: O_Stuetze
+    mesh: {fileID: -6304336154198318918, guid: b8a36176ec00641879ee6b768d484559, type: 3}
+    schatten: {fileID: 2468811512867678549, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+    - {fileID: 2100000, guid: 4f4b501a0f2994bc0bc8648c60897fe6, type: 2}
+  - name: O_WandA
+    mesh: {fileID: 5040844327780066954, guid: a3f62916ebd00467aa9430d6ff4b1e89, type: 3}
+    schatten: {fileID: 6438153130973674508, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+  - name: O_WandB
+    mesh: {fileID: -5207791346097334015, guid: 87929e2687c434ba88e52362b6e73e75, type: 3}
+    schatten: {fileID: 8705633465019713010, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+    - {fileID: 2100000, guid: 208a94035193e465bb365609af86c864, type: 2}
+  - name: O_WandBruch
+    mesh: {fileID: -9212133415852156070, guid: 8aee6718d72ee4bceb6cc51611457b39, type: 3}
+    schatten: {fileID: 6468556043614755292, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 6521d3d1172034b06be2738dfaff88ed, type: 2}
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 208a94035193e465bb365609af86c864, type: 2}
+  - name: O_WandNiedrig
+    mesh: {fileID: -8847095804234848439, guid: c03a6331f3b434725964095b3950cd9c, type: 3}
+    schatten: {fileID: -6539065081076402705, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 4f4b501a0f2994bc0bc8648c60897fe6, type: 2}
+  - name: O_WandNische
+    mesh: {fileID: 2056527825408355564, guid: 6a54f582e457e4c1bba614ac25df51d7, type: 3}
+    schatten: {fileID: -7671406736331578020, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
+    stoffe:
+    - {fileID: 2100000, guid: 34b545f7ee374496b8aca7a19a0d9b44, type: 2}
+    - {fileID: 2100000, guid: 7e2d2949ef7bf469ba4ebcd3d99de8e3, type: 2}
+    - {fileID: 2100000, guid: 74598ddaae0bb4248b8abd63730aa5ae, type: 2}
+    - {fileID: 2100000, guid: 02450cc0dcb014db0bf3f8e1ba188ae6, type: 2}
+    - {fileID: 2100000, guid: 814e453538aae4fa99588a685f1744f5, type: 2}
+    - {fileID: 2100000, guid: b8d65d42da99d45e29e2f732880f9edc, type: 2}
+    - {fileID: 2100000, guid: 1faa74ce4b1a24bd18646c8cf4938bcc, type: 2}
+    - {fileID: 2100000, guid: 12cff0407a6a24294be7eb9c720084ec, type: 2}
+    - {fileID: 2100000, guid: d2b6ac61cc81c46c58bd9fb638312a24, type: 2}
   - name: Pfeiler
     mesh: {fileID: -2902236846202341756, guid: 1926e4083c0f54ecdb640d84b6d9e369, type: 3}
     schatten: {fileID: -3872401992764277249, guid: b97dc99d5214343559fabb073d3081bb, type: 2}
@@ -1732,6 +2189,16 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 052b3800d001d4dd2811a44714123c60, type: 3}
     laut: 0.8
+  - name: Balkenbruch
+    clips:
+    - {fileID: 8300000, guid: df38bb7a9ac8043afad81ecc389abada, type: 3}
+    - {fileID: 8300000, guid: 0b6a8728ad8264136a0acd51dcf9256f, type: 3}
+    laut: 0.8
+  - name: Bannerschlag
+    clips:
+    - {fileID: 8300000, guid: cd76a062a24fa43cdae896373c4bb789, type: 3}
+    - {fileID: 8300000, guid: 203d20a410fe84b119545314965b2887, type: 3}
+    laut: 0.8
   - name: Belagerung
     clips:
     - {fileID: 8300000, guid: bd82ffab5e479467dba3d31c45804b12, type: 3}
@@ -1828,6 +2295,10 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 3243a02122d084eb798f0619aa2c2d72, type: 3}
     laut: 0.8
+  - name: Feuersturm
+    clips:
+    - {fileID: 8300000, guid: e7168f9b1b0ee455fa224f5cf2b1dbe5, type: 3}
+    laut: 0.8
   - name: Flamme
     clips:
     - {fileID: 8300000, guid: 057a75a9d61bd439fa56ebb4c91ba9eb, type: 3}
@@ -1917,6 +2388,12 @@ MonoBehaviour:
     - {fileID: 8300000, guid: d1e686b33a42f43979937b476b561255, type: 3}
     - {fileID: 8300000, guid: e58887d69cb1c4758a9a17b589df2d6c, type: 3}
     laut: 0.8
+  - name: Kettenwurf
+    clips:
+    - {fileID: 8300000, guid: ee50525512bc04211a963873035bf506, type: 3}
+    - {fileID: 8300000, guid: cda87126064c14895a52b6c20355d864, type: 3}
+    - {fileID: 8300000, guid: da911b368e1a74dc7974730dddb4edb4, type: 3}
+    laut: 0.8
   - name: Kettenzug
     clips:
     - {fileID: 8300000, guid: 07606ac7739854ca0a70afb2dbb7b976, type: 3}
@@ -1930,6 +2407,15 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 123569ef98d6c4d75b1461486c15ea89, type: 3}
     laut: 0.5
+  - name: Klopfen
+    clips:
+    - {fileID: 8300000, guid: d58b4488fed4a45ceac10987c6fb8312, type: 3}
+    laut: 0.8
+  - name: Kluftsog
+    clips:
+    - {fileID: 8300000, guid: 2c18428c741724ec19bf58421dc532a6, type: 3}
+    - {fileID: 8300000, guid: 388f48e1c2668483a8bdbc77025e4979, type: 3}
+    laut: 0.8
   - name: KoboldAngriff
     clips:
     - {fileID: 8300000, guid: 691a44ffbd1cc457ea9e4661305b30a8, type: 3}
@@ -1967,6 +2453,16 @@ MonoBehaviour:
   - name: Lampe
     clips:
     - {fileID: 8300000, guid: 9ab5504c7b39a468db4343aabeda5a94, type: 3}
+    laut: 0.8
+  - name: Lauschen
+    clips:
+    - {fileID: 8300000, guid: 2a32e8fea818e4ab1b44582a99f5b2e0, type: 3}
+    - {fileID: 8300000, guid: 1223ba1030bf84f1f91c0ef9d0cdb875, type: 3}
+    laut: 0.8
+  - name: Marschtritt
+    clips:
+    - {fileID: 8300000, guid: 118f237b1ff42493280599fbee71ec82, type: 3}
+    - {fileID: 8300000, guid: 0cd89814da682428bb855a2e822aba17, type: 3}
     laut: 0.8
   - name: Meer
     clips:
@@ -2105,6 +2601,10 @@ MonoBehaviour:
   - name: Stufe
     clips:
     - {fileID: 8300000, guid: c14961f6d713645fb875d0aa86166328, type: 3}
+    laut: 0.8
+  - name: Tiefenwind
+    clips:
+    - {fileID: 8300000, guid: 0ad792993b92d4f62b899e72815a8e80, type: 3}
     laut: 0.8
   - name: Tod
     clips:
@@ -2258,6 +2758,10 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 0be909b135aa74c9b88a4d1b8602f6b0, type: 3}
     laut: 0.8
+  - name: Musik Mornosto
+    clips:
+    - {fileID: 8300000, guid: 23fb94b599baa403e88ff1598aad79ff, type: 3}
+    laut: 0.8
   - name: Musik Nachtwache
     clips:
     - {fileID: 8300000, guid: 52e1183466b0d422ab672132f7eb8b68, type: 3}
@@ -2265,6 +2769,14 @@ MonoBehaviour:
   - name: Musik Neunstamm
     clips:
     - {fileID: 8300000, guid: cd3a3406386834181a15abb4bb637fe7, type: 3}
+    laut: 0.8
+  - name: Musik Schlundpforte
+    clips:
+    - {fileID: 8300000, guid: 4367a7ee2acd7406e90a22ca04262661, type: 3}
+    laut: 0.75
+  - name: Musik Stollenkrieg
+    clips:
+    - {fileID: 8300000, guid: f6e48fdb48c564891a0ab20d454dd653, type: 3}
     laut: 0.8
   - name: Musik Tiefe Hallen
     clips:
@@ -2282,6 +2794,10 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: dd6f9f8d791fe4ada8fc52cbe32561d6, type: 3}
     laut: 0.75
+  - name: Musik Zweiundvierzig
+    clips:
+    - {fileID: 8300000, guid: f0f74db84471e40b6944a1a0246adffe, type: 3}
+    laut: 0.75
   - name: Stimme Alte
     clips:
     - {fileID: 8300000, guid: b1255d92b855d4bfba7f927710282ff5, type: 3}
@@ -2289,6 +2805,14 @@ MonoBehaviour:
   - name: Stimme Anfang
     clips:
     - {fileID: 8300000, guid: 3bd6d4b2221b64734934b23161746d4f, type: 3}
+    laut: 0.8
+  - name: Stimme Angebot1
+    clips:
+    - {fileID: 8300000, guid: 05a088e00b98f4173842abf089bf78d0, type: 3}
+    laut: 0.8
+  - name: Stimme Angebot2
+    clips:
+    - {fileID: 8300000, guid: 5bc19654fa1ec4dd692cbf123c1e139b, type: 3}
     laut: 0.8
   - name: Stimme Beisser
     clips:
@@ -2366,9 +2890,45 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 180ab734e95e44d98bd4dc7ba5cda175, type: 3}
     laut: 0.8
+  - name: Stimme Knechte1
+    clips:
+    - {fileID: 8300000, guid: 8a419e148fb3b4be3b05d4657ccff2c0, type: 3}
+    laut: 0.8
+  - name: Stimme Knechte2
+    clips:
+    - {fileID: 8300000, guid: c2b32d34f657a4f53b3d77f585f05dc2, type: 3}
+    laut: 0.8
+  - name: Stimme Liste1
+    clips:
+    - {fileID: 8300000, guid: 01a4a27e7c7204e30a67fffd7236db86, type: 3}
+    laut: 0.8
+  - name: Stimme Liste2
+    clips:
+    - {fileID: 8300000, guid: 1d51d8932ddd74b6fb6107ba66875069, type: 3}
+    laut: 0.8
+  - name: Stimme Mauer1
+    clips:
+    - {fileID: 8300000, guid: ff07cd129043744bbb017a9f82f1aebd, type: 3}
+    laut: 0.8
+  - name: Stimme Mauer2
+    clips:
+    - {fileID: 8300000, guid: e18c70760cae04c748a52cbcc68c65cb, type: 3}
+    laut: 0.8
   - name: Stimme Mond
     clips:
     - {fileID: 8300000, guid: 4c65fa6fc1b774b17b81e54d460af377, type: 3}
+    laut: 0.8
+  - name: Stimme Morcano
+    clips:
+    - {fileID: 8300000, guid: 9b6b3c3a43fa643c882fd835245c5e36, type: 3}
+    laut: 0.8
+  - name: Stimme Mornosto
+    clips:
+    - {fileID: 8300000, guid: bba90d14920a84492b5c568e4a107038, type: 3}
+    laut: 0.8
+  - name: Stimme Mornosto2
+    clips:
+    - {fileID: 8300000, guid: 352ffd87ba07d458985bb63000b3101f, type: 3}
     laut: 0.8
   - name: Stimme Nachhall1
     clips:
@@ -2382,9 +2942,45 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 9bfa03e0d78ef4701bd1596a74e8359c, type: 3}
     laut: 0.8
+  - name: Stimme Nachhall4
+    clips:
+    - {fileID: 8300000, guid: 7a7fe343400964775bad15a9de0788ab, type: 3}
+    laut: 0.8
+  - name: Stimme Nachhall5
+    clips:
+    - {fileID: 8300000, guid: 0e5218ef412124e82b288470207866a8, type: 3}
+    laut: 0.8
+  - name: Stimme Name1
+    clips:
+    - {fileID: 8300000, guid: bfffa4bacf070439795a9ebca7113d6f, type: 3}
+    laut: 0.8
+  - name: Stimme Name2
+    clips:
+    - {fileID: 8300000, guid: 9fd5aa6bd8ba4452091287eed07e0f84, type: 3}
+    laut: 0.8
   - name: Stimme Narion
     clips:
     - {fileID: 8300000, guid: 65b9fbfb0410b4befa02fd6d0ade48f2, type: 3}
+    laut: 0.8
+  - name: Stimme Neunzehn1
+    clips:
+    - {fileID: 8300000, guid: 7b5da34f4560b47fb991ca97c81be8f7, type: 3}
+    laut: 0.8
+  - name: Stimme Neunzehn2
+    clips:
+    - {fileID: 8300000, guid: 11af06877aef24cc4a7f467e36ea0ad9, type: 3}
+    laut: 0.8
+  - name: Stimme Neunzehn3
+    clips:
+    - {fileID: 8300000, guid: adf188fa6cbf9459693ffd89797dcc25, type: 3}
+    laut: 0.8
+  - name: Stimme Schlund
+    clips:
+    - {fileID: 8300000, guid: bc52aa0d3d42c4220b7f136453b7c605, type: 3}
+    laut: 0.8
+  - name: Stimme Schlund2
+    clips:
+    - {fileID: 8300000, guid: ba7ba1444f8784b558da3d105bad3e66, type: 3}
     laut: 0.8
   - name: Stimme Schwur
     clips:
@@ -2498,6 +3094,18 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 1bf88083efdbc49d5885bfa38791dc39, type: 3}
     laut: 0.8
+  - name: Stimme Zeit5
+    clips:
+    - {fileID: 8300000, guid: 7c1c6d1a347c144cab662b9e418702da, type: 3}
+    laut: 0.8
+  - name: Stimme Zeit6
+    clips:
+    - {fileID: 8300000, guid: 46c211feebed14f5e9856c722b236122, type: 3}
+    laut: 0.8
+  - name: Stimme Zweiundvierzig
+    clips:
+    - {fileID: 8300000, guid: 4ae5e719e6532442e990cc6b783eaa9b, type: 3}
+    laut: 0.8
   deko:
   - {fileID: 4441007859724441144, guid: 7c41aca73ed9c4a92a1aba2bf0526ec9, type: 3}
   - {fileID: 1892698841640153589, guid: 3d848c7d9203e4d1d996da23524bafcb, type: 3}
@@ -2603,6 +3211,8 @@ MonoBehaviour:
   lager: {fileID: 2100000, guid: 9d85c89e054494d5ab6372626ba789f7, type: 2}
   stollen: {fileID: 2100000, guid: 72dfe50c1bdcc47ce961c29dc5dc40de, type: 2}
   wald: {fileID: 2100000, guid: e527efbb2ae4748f2b74471195ab176a, type: 2}
+  aschegrund: {fileID: 2100000, guid: cdd0657d8cc7d4b59b90d26286421b98, type: 2}
+  tiefenboden: {fileID: 2100000, guid: 237af277653104c1b9c11aa2dbdb93d7, type: 2}
   tiere:
   - name: DracheFluegelArm
     mesh: {fileID: -6823993619802398478, guid: 3a2ee4fbe2b224279a5bfc8292853ab3, type: 3}

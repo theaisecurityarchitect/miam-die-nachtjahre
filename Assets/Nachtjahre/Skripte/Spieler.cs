@@ -33,6 +33,8 @@ namespace Nachtjahre
         }
         float S(string k) { float v = w[k]; for (int i = 0; i < segen.Count; i++) if (segen[i].wert == k) v += segen[i].zahl; return v; }
         public float Mitte => 22 + w["schwelle"]; public bool ImGleichgewicht => Mathf.Abs(waage) <= Mitte; public bool Ueberstrahlt => waage > 60; public bool Verdunkelt => waage < (held.Regel("nachtkind") > 0 ? -20 : -60);
+        /// Wer still steht und nichts tut, ist im Dunkeln nicht zu hören.
+        public bool Lautlos => stehT > .35f && lastTat > .6f && tatT <= 0;
         public float Grundschaden => 11 + 2.7f * (held.stufe - 1);
         float Tempo => (1 + S("tempo") + rausch + TaktTempo + (leben < maxLeben * .5f ? R("erfroren") : 0)) * (frostT > 0 ? .8f : 1); float LaufTempo => 6.1f * (1 + S("lauf") + rausch * .6f + jagd + GestaltTempo + (Verborgen ? R("barfuss") : 0) + (segen.Count > 0 ? R("sohlen") : 0) + (eileT > 0 ? .35f : 0) + Sohlen) * TempoFaktor;
 
@@ -41,7 +43,7 @@ namespace Nachtjahre
         {
             float dt = Time.deltaTime; if (Spiel.I.Pausiert || Spiel.I.ui.EbenZu || dt <= 0) return;
             if (tot) return; Zustaende(dt); Maechte.Takt(this, dt); Uhren(dt); Maus();
-            Eingabe(); Bewege(dt); ruestung = S("ruestung");
+            Eingabe(); if (!this) return; /* die Taste hat aus der Halle geführt */ Bewege(dt); ruestung = S("ruestung");
         }
         void Uhren(float dt)
         {

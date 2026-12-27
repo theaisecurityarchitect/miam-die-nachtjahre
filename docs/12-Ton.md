@@ -30,6 +30,11 @@
 | Stimmen Zeit4, Blutnacht, Trauernde1 und 2, Brief1 und 2, Sercandur, Seetor2 und 3 | Der Weg zu Akt V und die Blutnacht |
 | Stimmen Hof, Sohn1, Fackel1 bis 3, Vetter, Vetter2 und 3 | Der Hof der Vierzehn |
 | Stimmen Nachhall1 bis 3 | Was aus den Entscheidungen von Akt V wurde |
+| Musik Mornosto, Musik Zweiundvierzig | Die brennende Feste und ihr Endkampf |
+| Musik Stollenkrieg, Musik Schlundpforte | Der Krieg im Dunkeln und der Kampf gegen Morcáno |
+| Stimmen Zeit5, Mornosto, Mornosto2, Zweiundvierzig, Name1 und 2, Knechte1 und 2, Liste1 und 2 | Mornosto |
+| Stimmen Zeit6, Schlund, Schlund2, Neunzehn1 bis 3, Angebot1 und 2, Morcano, Mauer1 und 2 | Die Stollen und die Schlundpforte |
+| Stimmen Nachhall4 und 5 | Der letzte Stein, erzählt im Jahr 3000 |
 
 Prompts, Einstellungen und Kosten stehen in `Assets/Nachtjahre/Ton/QUELLEN.txt`. Die Musik ist auf Schleifen von 100 bis 116 Sekunden geschnitten, das Ende läuft in den Anfang über.
 
@@ -91,3 +96,33 @@ Erzeugt am 26.12.2026, noch von niemandem angehört. Die Spalte Stimmung ist die
 - Höchstens 28 Klänge zugleich, jeder leicht anders in der Tonhöhe.
 - Die Musik wird leiser, wenn die Stimme spricht.
 - Musik, Klänge und Stimme sind getrennt regelbar.
+
+## Akt VI: Texte
+
+Erzeugt am 27.12.2026, noch von niemandem angehört. Texte wörtlich aus `daten_akt6.py`, `Akt6.cs` und `Stillenherr.cs`.
+
+| Kennung | Text |
+|---|---|
+| `Stimme Zeit5` | Lókendil legt die Krone ab, und Ambarwen setzt sie auf. Sie vergisst nichts. Eines Morgens liegt eine Liste auf ihrem Thron, einundvierzig Namen aus sechs Häusern. Sie liest sie alle vor, in der Halle der Kiele, bei geschlossenen Türen. Wer fliehen kann, flieht nach Osten. Dort hat Morcáno gewartet. |
+| `Stimme Mornosto` | Mornosto, die Dunkelfeste. Zwölf Jahre Krieg, und heute Nacht soll er enden. Maltaruin fliegt voraus, und ihr Feuer fragt nicht, wer darunter steht. Entzünde die Signalfeuer. Wo eines brennt, dreht sie ab. |
+| `Stimme Zweiundvierzig` | Vor fünf Jahren hat jemand von innen ein Flusstor geöffnet, und zweihundert sind in dieser Nacht gestorben. Auf der Liste standen einundvierzig Namen. Er ist der zweiundvierzigste. |
+| `Stimme Mornosto2` | Dreimal fliegt Maltaruin über die Feste. Beim dritten Mal brennt nichts mehr, was brennen kann. Wer noch lebt, ist unter den Berg gegangen, in die Gänge, die Morcános Knechte seit Langem graben. |
+| `Stimme Name1` | Du siehst zur anderen Seite, so lange, wie einer mit einer Wunde braucht. Er geht nicht nach Westen. Er geht hinunter, dorthin, wo die anderen sind. |
+| `Stimme Name2` | Zwei Wachen nehmen ihn mit. Ambarwen fragt ihn nach den dreien, die er kennt, und er nennt sie. Danach schickt sie auch ihn nach Osten, zu denen, die er verraten hat. |
+| `Stimme Knechte1` | Die Kette fällt, und es klingt wie eine Glocke. Vierzig laufen los, und jeder trägt jemanden. „Unter dem Berg kennen wir jeden Balken“, sagt die Frau. „Falls du einmal dorthin musst.“ |
+| `Stimme Knechte2` | Sie nickt, als hätte sie nichts anderes erwartet. Als du später zurücksiehst, ist die Kette leer und die Mauer schwarz. Vielleicht hat ein anderer den Schlüssel gefunden. |
+| `Stimme Liste1` | Ambarwen liest drei Namen, so ruhig wie die einundvierzig davor. Am Morgen sind zwei Stühle leer. Auf dem dritten sitzt jemand, der dich von nun an sehr genau ansieht. |
+| `Stimme Liste2` | Das Papier brennt schnell. Er sieht zu, bis nichts mehr übrig ist. Drei Stühle an Ambarwens Tisch bleiben besetzt. Du wirst nie wissen, welche. |
+| `Stimme Zeit6` | Acht Jahre dauert der Krieg unter dem Berg. Drachen passen nicht in die Gänge. Dort unten gibt es keine Farben und keine Häuser, nur Schritte. Elben töten Elben, und niemand sieht, wen. |
+| `Stimme Schlund` | Ambarwen will ihnen das Leben lassen, wenn sie heraufkommen. Aber den Weg herauf findet keiner mehr. Zünde die Lampen an. Wer umkehren will, muss sehen können, wohin. |
+| `Stimme Neunzehn1` | Zwölf gehen an dir vorbei, einer hinter dem anderen, jeder mit der Hand auf der Schulter des Nächsten. Keiner sagt seinen Namen. Oben wird man sie danach fragen. |
+| `Stimme Neunzehn2` | Er dreht sich zu den anderen um und sagt etwas Leises. Dann nimmt er die Lampe und geht vor dir her. Elf Paar Schritte entfernen sich, nach unten. |
+| `Stimme Neunzehn3` | Er lacht, und dann merkt er, dass du es ernst meinst. Er gibt dir das Messer. Oben fragt ihn die Wache nach seinem Namen, und er muss lange nachdenken. |
+| `Stimme Angebot1` | Sie sieht dich lange an. Dann spricht sie es in den Stollen hinein, und der Stollen trägt es weiter, Gang um Gang. Nach einer Weile hörst du, wie unten jemand etwas fallen lässt, das aus Eisen ist. |
+| `Stimme Angebot2` | „Gut“, sagt sie, und es klingt nicht gut. Sie lässt dir zwei Wachen da und eine Rüstung, die jemandem gehört hat. Das Angebot geht hinunter, so kurz, wie es ist. |
+| `Stimme Morcano` | Am Ende der Stollen fällt der Berg ins Nichts. Sie steigen hinab, einer hinter dem anderen, und keiner sieht sich um. Morcáno steht davor und hält das Banner, bis der Letzte durch ist. |
+| `Stimme Schlund2` | Kein Haupt über uns, sagt Morcáno. Dann geht er als Letzter hinab, und niemand folgt ihm. Haus Ondion mauert die Zugänge zu, und Ambarúr brennt sein Siegel in den Stein. Wir haben dort unten schon einmal etwas eingeschlossen, sagt der Drache. Niemand fragt, was. |
+| `Stimme Mauer1` | Der Stein passt genau. Das Klopfen wird leiser, und dann ist es nur noch in deinem Kopf. |
+| `Stimme Mauer2` | Der Maurer sieht auf deine Hand und dann auf dich. Er sagt nichts. In der Nacht legt jemand Brot vor den Spalt. |
+| `Stimme Nachhall4` | Achthundert Jahre hält die Mauer. Einmal im Jahr legt jemand aus dem Haus Ondion das Ohr daran und schreibt auf, was er hört. Es steht immer dasselbe Wort da: nichts. Im letzten Buch ist die Schrift zittrig. |
+| `Stimme Nachhall5` | Fünfzig Jahre lang lag Brot vor dem Spalt, den du offen gelassen hast, und am Morgen war es fort. Dann hat ihn jemand zugemauert. Von innen. |

@@ -45,6 +45,19 @@
 | Der Hof der Vierzehn (Jahr 1598) | **Hofwache** | schild | 198 | 23 | 1 | Man hat ihr gesagt, du seist der Mörder. Von vorn kommst du nicht durch. Nach dem Stoß steht sie offen. |
 | Der Hof der Vierzehn (Jahr 1598) | **Duellant des Vetters** | sprung | 182 | 31 | 1 | Trägt Lómacils Farben unter dem Mantel. Gibt nicht auf, solange der Vetter zusieht. |
 | Der Hof der Vierzehn (Jahr 1598) | **Giftmischerin** | gift | 112 | 20 | 1 | Hat gelernt, was Drachenblut verträgt. Du hast keins. |
+| Mornosto, die Dunkelfeste (Jahr 2152) | **Mauerknecht** | nah | 46 | 14 | 1 | Man hat ihm gesagt, die Drachen kämen seinetwegen. Fällt die Vögtin, läuft er. |
+| Mornosto, die Dunkelfeste (Jahr 2152) | **Pechwerfer** | fern | 92 | 22 | 1 | Wirft brennendes Pech von der Mauer. Unten stehen auch seine eigenen Leute. |
+| Mornosto, die Dunkelfeste (Jahr 2152) | **Schwarze Wacht** | schild | 214 | 24 | 1 | Seit sechshundert Jahren steht immer einer an diesem Tor. Von vorn kommst du nicht durch. |
+| Mornosto, die Dunkelfeste (Jahr 2152) | **Gestrichener** | sprung | 192 | 32 | 1 | Sein Name wurde verlesen. Seitdem trägt er keinen, und er gibt nicht auf. |
+| Mornosto, die Dunkelfeste (Jahr 2152) | **Kettenwerfer** | kette | 156 | 22 | 1 | Die Kette kommt gerade, und dann kommst du. Weich zur Seite aus, nicht nach hinten. |
+| Mornosto, die Dunkelfeste (Jahr 2152) | **Mauervögtin** | zauber | 158 | 24 | 1 | Hält die Schlüssel der Knechte. Zuerst zum Aufgeben bringen. |
+| Die Stollen und die Schlundpforte (Jahr 2160) | **Ausgehungerter** | ruecken | 58 | 16 | 1 | Hat seit Tagen nichts gegessen und seit Wochen niemanden gesehen. Er hört deine Schritte und geht dorthin, wo sie aufhören. |
+| Die Stollen und die Schlundpforte (Jahr 2160) | **Stollenschütze** | fern | 98 | 24 | 1 | Schießt auf das, was klingt. Meistens trifft er. |
+| Die Stollen und die Schlundpforte (Jahr 2160) | **Lauscher** | lausch | 176 | 34 | 1 | Trägt eine Binde, weil Augen hier nur stören. Steh still, und er weiß nicht, wo du bist. |
+| Die Stollen und die Schlundpforte (Jahr 2160) | **Klinge der Tiefe** | sprung | 204 | 33 | 1 | Hat das Licht aufgegeben, bevor es ihr jemand nehmen konnte. Gibt sonst nichts auf. |
+| Die Stollen und die Schlundpforte (Jahr 2160) | **Stützenbrecher** | stuetze | 210 | 28 | 1 | Schlägt nicht dich, sondern den Balken über dir. |
+| Die Stollen und die Schlundpforte (Jahr 2160) | **Schwurbruder** | nah | 148 | 21 | 1 | Kennt drei andere, mehr nicht. Fällt die Sprecherin, weiß er nicht mehr, auf wen er hört. |
+| Die Stollen und die Schlundpforte (Jahr 2160) | **Schwursprecherin** | zauber | 164 | 25 | 1 | Sagt den Schwur vor, damit ihn keiner vergisst. Solange sie spricht, steht jeder wieder auf. |
 | Tiefe Hallen (3000) | **Netzbrut** | nah | 26 | 6 | 1 | Schwarmtier. Einzeln harmlos, nie einzeln. |
 | Tiefe Hallen (3000) | **Giftspeier** | fern | 44 | 11 | 1 | Bleibt auf Abstand und spuckt Gift. |
 | Tiefe Hallen (3000) | **Verschleppter Gräber** | nah | 52 | 9 | 1 | Goblins in den Ketten der Nachtelben. Tötest du ihre Herrin, legen sie die Waffen nieder. |

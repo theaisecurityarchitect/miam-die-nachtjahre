@@ -9,8 +9,8 @@ namespace Nachtjahre
     /// Beide knien am Ende, und was dann geschieht, entscheidet der Held. Lómacil stirbt hier nie, er fällt erst 3066.
     public class Klingenherr : Endgegner
     {
-        bool vetter, aus, erklaertBanner, erklaertParade; int abschnitt = 1, vorher = -1; float bannerT, pariertT, bannerRuhe = 6; Vector3 bannerOrt; GameObject bannerBild; object bannerKreis; readonly List<Transform> bilder = new(); readonly List<Figur> bildfiguren = new();
-        int Teil => leben > maxLeben * .66f ? 1 : leben > maxLeben * .33f ? 2 : 3; bool Geht => this && !tot && !friedlich && !aus; string El5 => vetter ? "dunkel" : "feuer"; protected override bool Schwoert => !vetter;
+        protected bool aus; protected int vorher = -1; bool vetter, erklaertBanner, erklaertParade; int abschnitt = 1; float bannerT, pariertT, bannerRuhe = 6; Vector3 bannerOrt; GameObject bannerBild; object bannerKreis; readonly List<Transform> bilder = new(); readonly List<Figur> bildfiguren = new();
+        protected int Teil => leben > maxLeben * .66f ? 1 : leben > maxLeben * .33f ? 2 : 3; protected bool Geht => this && !tot && !friedlich && !aus; protected virtual string El5 => vetter ? "dunkel" : "feuer"; protected override bool Schwoert => !vetter;
         static readonly Color Daemmer = new(.42f, .46f, 1f), Blut = new(1f, .26f, .14f);
 
         public static Klingenherr Stelle(Raum r)
@@ -75,22 +75,25 @@ namespace Nachtjahre
         // ------------------------------------------------------------ Kampf
         protected override void Denke(float dt, Vector3 zu, float ab)
         {
-            if (weg > 0) return; int t = Teil; tatT -= dt; pause -= dt * Spiel.I.N.takt * (t == 3 ? 1.5f : t == 2 ? 1.2f : 1); fesselT = wankT = 0; var r = ab > .1f ? zu / ab : blick; Halten(dt);
-            if (t > abschnitt) { abschnitt = t; pause = .4f; vorher = -1; Spiel.I.ui.Hinweis(vetter ? t == 2 ? "Er wechselt die Hand" : "Er sagt einen Namen. Es ist der seines Hauses" : t == 2 ? "Er ruft das Banner, und das Banner antwortet" : "Er kämpft jetzt für niemanden mehr"); Spieler.Welle(transform.position, 8, zauber, El5); Spiel.I.Wackle(.7f); Ton.Spiele(ruf, transform.position); Hole(t + 1); }
+            if (weg > 0) return; int t = Teil; tatT -= dt; pause -= dt * Spiel.I.N.takt * (t == 3 ? 1.5f : t == 2 ? 1.2f : 1); fesselT = wankT = 0; var r = ab > .1f ? zu / ab : blick; Halten(dt); Eigen(dt, t); if (tot || aus) return;
+            if (t > abschnitt) { abschnitt = t; pause = .4f; vorher = -1; Spiel.I.ui.Hinweis(Wechsel(t)); Spieler.Welle(transform.position, 8, zauber, El5); Spiel.I.Wackle(.7f); Ton.Spiele(ruf, transform.position); Hole(t + 1); }
             if (pariertT > 0) { pariertT -= dt; blick = Vector3.Slerp(blick, r, dt * 8); Dreh(dt); if (pariertT <= 0) { schockT = 2.2f; tatT = 2.2f; figur.Lauf("Lauern"); Spiel.I.ui.Zahl(Brust + Vector3.up, "offen", new Color(1, .85f, .5f), true); } return; }
             if (tatT > 0 || Sp.tot) { Dreh(dt); return; } blick = Vector3.Slerp(blick, r, dt * 5); if (pause <= 0) { Waehle(r, ab, t); return; }
             if (ab > 3) { var v = (G.Bahn(transform.position, Sp.transform.position, .8f) ? r : G.Richtung(transform.position)) * d.tempo * (frostT > 0 ? .75f : 1) * (t == 3 ? 1.35f : 1); transform.position = G.Bewege(transform.position, v * dt, .7f); figur.Lauf("Gehen", Mathf.Clamp(v.magnitude / 2.2f, .7f, 1.8f)); } else figur.Lauf("Bereit"); Dreh(dt);
         }
-        void Waehle(Vector3 r, float ab, int t)
+        protected virtual string Wechsel(int t) => vetter ? t == 2 ? "Er wechselt die Hand" : "Er sagt einen Namen. Es ist der seines Hauses" : t == 2 ? "Er ruft das Banner, und das Banner antwortet" : "Er kämpft jetzt für niemanden mehr";
+        /// Was ein Nachfolger in jedem Augenblick zusätzlich tut.
+        protected virtual void Eigen(float dt, int t) { }
+        protected virtual void Waehle(Vector3 r, float ab, int t)
         {
             int n; do n = Random.Range(0, 6); while (n == vorher || n == 5 && t == 1 || !vetter && (n == 3 && (bannerT > 0 || bannerRuhe > 0) || n == 4 && Spiel.I.DaecherLeer)); vorher = n; pause = d.takt; Nachsetzen();
             if (vetter) switch (n) { case 0: Vorstoss(t + 1, .55f); break; case 1: Halbmond(t); break; case 2: Daemmerung(t); break; case 3: Parade(); break; case 4: Klingenkranz(t); break; default: Abbilder(t); break; }
             else switch (n) { case 0: Vorstoss(t + 1, .62f); break; case 1: Messerstern(t); break; case 2: Schattentritt(t); break; case 3: Banner(); break; case 4: Dachsalve(t); break; default: Hole(t); Messerstern(1); break; }
         }
-        void Zu() { var v = Sp.transform.position - transform.position; v.y = 0; if (v.sqrMagnitude > .1f) blick = v.normalized; }
+        protected void Zu() { var v = Sp.transform.position - transform.position; v.y = 0; if (v.sqrMagnitude > .1f) blick = v.normalized; }
 
         /// Vorstoß um Vorstoß, jeder etwas schneller als der letzte.
-        void Vorstoss(int k, float vor)
+        protected void Vorstoss(int k, float vor)
         {
             float ab0 = 0; for (int i = 0; i < k; i++)
             {
@@ -109,7 +112,7 @@ namespace Nachtjahre
         }
         void Schnitt(Vector3 m, Vector3 r, float lang) { Ton.Spiele("Hieb", m); Spiel.I.Wackle(.18f); for (int i = -4; i <= 4; i++) Wirkung.Funken(m + r * (i * lang / 4.5f) + Vector3.up * .5f, zauber * 1.6f, 2, 5); }
         /// Er vergeht, und drei Kreise erscheinen. In jedem steht einmal jemand, im letzten er.
-        void Schattentritt(int t)
+        protected void Schattentritt(int t)
         {
             tatT = 3.0f; Ton.Spiele("Schleier", transform.position); Wirkung.Rauch(Brust, new Color(.10f, .02f, .02f, .8f), 14, .7f, 1.8f); weg = 1; figur.gameObject.SetActive(false); Vector3 letzter = transform.position; int k = 2 + t;
             for (int i = 0; i < k; i++) { bool ende = i == k - 1; Spiel.I.Spaeter(.35f + i * .42f, () => { if (!Geht) return; var p = G.Schiebe(Sp.transform.position + (ende ? Vector3.zero : Sp.blick * Random.Range(-1f, 2.4f)), .7f); Kreis(p, 2.3f, .85f, ende ? 1.5f : 1.0f, ende); Spiel.I.Spaeter(.85f, () => { if (!this || aus && !ende) return; if (!ende) { Wirkung.Rauch(p + Vector3.up, new Color(.12f, .02f, .02f, .7f), 7, .4f, 1.5f); return; } weg = 0; figur.gameObject.SetActive(true); if (aus || tot) return; transform.position = p; Zu(); figur.Tat("Schnitt3", .6f); tatT = 1.1f; }); }); }
@@ -133,7 +136,7 @@ namespace Nachtjahre
             tatT = 1.5f; figur.Tat("Rufen", 1); Ton.Spiele("Horn", transform.position, .7f); var vor = Spiel.I.hallen.ringSeite; var quer = new Vector3(Mathf.Abs(vor.z), 0, Mathf.Abs(vor.x)); const int N = 9; const float B = 2.9f; int frei = Random.Range(1, N - 1); bool herum = Random.value < .5f;
             for (int i = 0; i < N; i++) { if (i == frei || t == 1 && i == (frei + 4) % N) continue; var m = heim + quer * ((i - N / 2) * B); float ab0 = .2f + (herum ? N - 1 - i : i) * .14f; Spiel.I.Spaeter(ab0, () => { if (Geht) Schneise(m, vor, B * .46f, 13, 1.15f, 1.1f, () => { Ton.Spiele("Bogen", m, .7f); for (int q = 0; q < 9; q++) { var o = m + vor * Random.Range(-11f, 8f) + quer * Random.Range(-1.1f, 1.1f); Wirkung.Funken(o + Vector3.up * .1f, new Color(1f, .8f, .55f), 1, 4); Wirkung.Splitter(o, new Color(.35f, .33f, .32f), 2, 4); } }); }); }
         }
-        void Hole(int n)
+        protected virtual void Hole(int n)
         {
             int da = 0; foreach (var g in Alle) if (g != this && !g.tot && g.wach) da++; n = Mathf.Min(n + (vetter && Spiel.I.held.Tat("fackel_laurisse") ? 1 : 0), 8 - da); for (int i = 0; i < n; i++)
             {
@@ -143,7 +146,7 @@ namespace Nachtjahre
 
         // ------------------------------------------------------------ Lómacils Fechtkunst
         /// Ein halber Kreis vor ihm. In den späteren Abschnitten folgt die andere Hälfte.
-        void Halbmond(int t)
+        protected void Halbmond(int t)
         {
             const float Vor = .85f, Weit = 7.2f; tatT = Vor + .5f + (t >= 2 ? .75f : 0); Zu(); figur.Lauf("Lauern"); Haelfte(blick, 0); if (t >= 2) Haelfte(-blick, .75f);
             void Haelfte(Vector3 r, float ab0) => Spiel.I.Spaeter(ab0, () =>
@@ -191,6 +194,6 @@ namespace Nachtjahre
                 });
             }
         }
-        void OnDestroy() { Wirkung.Ende(bannerKreis); if (bannerBild) Destroy(bannerBild); foreach (var b in bilder) if (b) Destroy(b.gameObject); }
+        protected virtual void OnDestroy() { Wirkung.Ende(bannerKreis); if (bannerBild) Destroy(bannerBild); foreach (var b in bilder) if (b) Destroy(b.gameObject); }
     }
 }
