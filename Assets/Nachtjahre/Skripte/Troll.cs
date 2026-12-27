@@ -21,9 +21,10 @@ namespace Nachtjahre
         void OnEnable() => vorher = transform.position;
 
         /// Die Ramme fällt ihm aus den Händen und bleibt liegen.
+        public override void Hoere(int was, float t) { if (was == 3) Lass(); else base.Hoere(was, t); }
         public void Lass()
         {
-            if (!traegt) return; traegt = false; var r = ramme; r.SetParent(Spiel.I.hallen.transform, true); var von = r.position; var rv = r.rotation; var nach = new Vector3(von.x, .30f * g, von.z); var rn = Quaternion.Euler(0, rv.eulerAngles.y + 14, 0); float t = 0;
+            if (!traegt) return; Sage(3); using var _still = Funk.Still(); traegt = false; var r = ramme; r.SetParent(Spiel.I.hallen.transform, true); var von = r.position; var rv = r.rotation; var nach = new Vector3(von.x, .30f * g, von.z); var rn = Quaternion.Euler(0, rv.eulerAngles.y + 14, 0); float t = 0;
             Spiel.I.Jeden(.6f, dt => { if (!r) return; t = Mathf.Min(1, t + dt / .5f); r.SetPositionAndRotation(Vector3.Lerp(von, nach, t * t), Quaternion.Slerp(rv, rn, t)); }); Spiel.I.Spaeter(.5f, () => { if (!r) return; Ton.Spiele("Ramme", nach); Spiel.I.Wackle(.7f); Wirkung.Rauch(nach, new Color(.40f, .36f, .33f, .5f), 9, 1.2f, 1.8f); });
         }
 

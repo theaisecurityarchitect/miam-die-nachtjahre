@@ -160,7 +160,7 @@ namespace Nachtjahre
         void Knall(Vector3 p, float r, Faehigkeit f, float mal) => Spiel.I.Spaeter(.09f, () => { if (this && !tot) Sprenge(p, r, f, mal); });
 
         // ------------------------------------------------------------ Schutz
-        public bool Verborgen => verborgenT > 0; float verborgenT, festT; Gegner antwort;
+        public override bool Verborgen => verborgenT > 0; float verborgenT, festT; Gegner antwort;
         public void Verbirg(float t) { if (!Verborgen) Verschwunden(); verborgenT = Mathf.Max(verborgenT, t); Wirkung.Rauch(transform.position + Vector3.up, new Color(.55f, .58f, .68f, .5f), 9, .7f, 1.8f, 1.2f); figur.Tonung(new Color(.35f, .4f, .55f)); if (tier) tier.Tonung(new Color(.35f, .4f, .55f)); }
         void Zeigen() { if (verborgenT <= -90) return; verborgenT = -99; figur.Tonung(Color.white); if (tier) tier.Tonung(Color.white); }
         /// Neuer Schild ersetzt einen schwächeren.

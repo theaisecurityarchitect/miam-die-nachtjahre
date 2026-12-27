@@ -49,7 +49,7 @@ namespace Nachtjahre
         /// Gegenstandsstufe und Fundglück, mit der Nacht verrechnet
         public int Beutestufe => Gefahr + N.stufe; public float Fundglueck => spieler.w["fund"] + N.fund;
         /// Solange ein Endgegner lebt, bleibt die Nacht, wie sie ist. Wer gefallen ist, darf wechseln: Der Endgegner beginnt dann ohnehin von vorn.
-        public bool NachtFest => mutterDa && !sieg && spieler && !spieler.tot;
+        public bool NachtFest => mutterDa && !sieg && spieler && !Kaempe.AlleTot;
         public void SetzeNacht(int n)
         {
             if (held == null || NachtFest) return; n = Mathf.Clamp(n, 0, held.nachtFrei); if (n == held.nacht) return; var alt = N; held.nacht = n; var neu = N;

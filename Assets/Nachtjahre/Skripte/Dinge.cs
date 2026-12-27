@@ -24,13 +24,19 @@ namespace Nachtjahre
         void Brenne(bool sofort)
         {
             brennt = true; Kristall(1); if (Lampe) Leuchte(); else if (Maschine) { foreach (var (o, g) in Brandstellen) Wirkung.Flamme(transform, o, g); } else Wirkung.Flamme(transform, Vector3.up * (Feuer ? 1.62f : 1.92f), Feuer ? 1.35f : 1.0f); licht = h.Licht(transform.localPosition + Vector3.up * 3.2f, Schein, Lampe ? 95 : 80, Lampe ? 20 : 18); Grafik.Nebenschatten(licht); licht.shadowStrength = .8f;
-            if (sofort) return; Spieler.Welle(transform.position, 9, Lampe ? Schein : new Color(1, .7f, .35f), Lampe ? "licht" : "feuer"); Spiel.I.Wackle(.4f); Ton.Spiele(Lampe ? "Lampe" : "Glimmen", transform.position); foreach (var g in Gegner.In(transform.position, 9)) g.Treffe(new Schlag { schaden = Spiel.I.spieler.Grundschaden * 2.5f, element = "licht", von = Spiel.I.spieler, stoss = (g.transform.position - transform.position).normalized * 10, zustand = 1 });
+            if (sofort) return; Spieler.Welle(transform.position, 9, Lampe ? Schein : new Color(1, .7f, .35f), Lampe ? "licht" : "feuer"); Spiel.I.Wackle(.4f); Ton.Spiele(Lampe ? "Lampe" : "Glimmen", transform.position); if (!Netz.Gast) foreach (var g in Gegner.In(transform.position, 9)) g.Treffe(new Schlag { schaden = Spiel.I.spieler.Grundschaden * 2.5f, element = "licht", von = Spiel.I.spieler, stoss = (g.transform.position - transform.position).normalized * 10, zustand = 1 });
             Spiel.I.Entzuendet(this);
         }
         public override void Nutze(Spieler s)
         {
             if (brennt) { s.Ruhe(); if (Spiel.I.quest) Spiel.I.quest.Rast(); Ton.Spiele("Segen", transform.position); Wirkung.Glut(s.Brust, Schein, 14, .5f, .7f, .8f, 2); Spiel.I.Sichern(); Spiel.I.ui.Oeffne("Schmiede"); return; }
-            laedt = 3.2f; Spiel.I.ui.Hinweis(Ge.halten); Wirkung.Zeichne(Zeichen.Siegel, transform.position, 3, Schein * 1.6f, 3.4f); Ton.Spiele("Segen", transform.position); Spiel.I.Hinterhalt(transform.position);
+            if (Netz.Gast) Netz.Neu(Post.Bitte).B((int)Wunsch.Schrein).B(h.schreine.IndexOf(this)).Fest(); else Beginne();
+        }
+        public bool Laedt => laedt > 0; public void Entfache() { if (!brennt) Brenne(true); }
+        /// Ab hier füllt sich der Schrein, bei allen zugleich. Die Feinde kommen von selbst.
+        public void Beginne()
+        {
+            if (brennt || laedt > 0) return; int nr = h.schreine.IndexOf(this); Spiel.I.Melde(Anlass.Schrein, q => q.B(nr)); laedt = 3.2f; Spiel.I.ui.Hinweis(Ge.halten); Wirkung.Zeichne(Zeichen.Siegel, transform.position, 3, Schein * 1.6f, 3.4f); Ton.Spiele("Segen", transform.position); if (!Netz.Gast) Spiel.I.Hinterhalt(transform.position);
         }
         void Update() { if (laedt <= 0) return; laedt -= Time.deltaTime; if (Random.value < Time.deltaTime * 26) Wirkung.Glut(transform.position + Vector3.up * Hoch, Lampe ? Schein : new Color(1, .6f, .25f), 1, .3f, .6f, .6f, 1.5f); if (laedt <= 0) Brenne(false); }
         public bool Schuetzt(Vector3 p) { p -= transform.position; p.y = 0; return brennt && p.sqrMagnitude < 81; }

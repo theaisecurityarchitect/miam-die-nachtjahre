@@ -393,7 +393,7 @@ namespace Nachtjahre
         static float Abseits(Vector3 p, Vector3 a, Vector3 b) { var d = b - a; float t = d.sqrMagnitude < .01f ? 0 : Mathf.Clamp01(Vector3.Dot(p - a, d) / d.sqrMagnitude); return Abst(p, a + d * t); }
         Vector3 Reichweite(Vector3 ort, float weit) { var d = ort - transform.position; d.y = 0; return transform.position + Vector3.ClampMagnitude(d, weit); }
         /// Wind schiebt, ohne zu verletzen.
-        public void Wehe(Vector3 v) => stoss += v;
+        public override void Wehe(Vector3 v) => stoss += v;
         public static void Welle(Vector3 p, float r, Color c, string el) => Pracht.Wucht(p, r, Pracht.Von(el), c);
     }
 }

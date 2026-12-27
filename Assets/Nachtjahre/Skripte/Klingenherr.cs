@@ -19,8 +19,8 @@ namespace Nachtjahre
             d.id = "end"; d.verhalten = "end"; d.reichweite = 3; d.laut = "Hieb"; d.tod = "ElbAufgabe"; d.schuss = ""; d.ruhe = "Bereit"; d.gang = "Gehen"; d.gangTempo = 1.9f; var h = Spiel.I.hallen;
             var o = new GameObject(d.name); o.transform.SetParent(h.transform, false); o.transform.position = r.Mitte + h.ringSeite * 5.5f; var w = o.AddComponent<Klingenherr>(); w.vetter = v; w.Richte(d, null, null); w.anfuehrer = true; w.radius = .75f; w.schwere = 40; w.heim = r.Mitte; w.pause = 1.8f; w.eigenname = d.name; w.titel = v ? "Vetter des Drachenfreunds" : "Er trägt das Blutbanner"; w.zauber = v ? Daemmer : Blut; w.geschoss = w.zauber; w.ruf = "Elbenruf"; w.blick = -h.ringSeite; o.transform.rotation = Quaternion.LookRotation(w.blick); o.transform.localScale = Vector3.one * d.groesse;
             var l = new GameObject("Schein").AddComponent<Light>(); l.transform.SetParent(o.transform, false); l.transform.localPosition = new Vector3(0, 3.2f, 1.8f); l.type = LightType.Point; l.color = v ? new Color(.72f, .76f, 1f) : new Color(1f, .66f, .46f); l.intensity = 14; l.range = 8;
-            if (v) for (int i = 0; i < 3; i++) { var b = new GameObject("Abbild").transform; b.SetParent(h.transform, false); b.localScale = o.transform.localScale; var f = Kleiderkammer.Zieh("Lomacil", b); f.Tonung(new Color(.25f, .28f, .6f)); w.bildfiguren.Add(f); w.bilder.Add(b); b.gameObject.SetActive(false); }
-            if (v && !Spiel.I.held.Tat("lomacil_gekaempft")) { w.friedlich = true; w.Warte(); } else Spiel.I.Verbuendete(r); return w;
+            if (v) for (int i = 0; i < 3; i++) { var b = new GameObject("Abbild").transform; b.SetParent(h.transform, false); b.localScale = o.transform.localScale; var f = Kleiderkammer.Zieh("Lomacil", b); f.Tonung(new Color(.25f, .28f, .6f)); w.bildfiguren.Add(f); w.bilder.Add(b); if (!Netz.Gast) Leib.An(b.gameObject); b.gameObject.SetActive(false); }
+            if (Netz.Gast) return w; if (v && !Spiel.I.held.Tat("lomacil_gekaempft")) { w.friedlich = true; w.Warte(); } else Spiel.I.Verbuendete(r); return w;
         }
 
         // ------------------------------------------------------------ Worte
@@ -62,7 +62,7 @@ namespace Nachtjahre
             if (!this || Sp.tot) return; Spiel.I.ui.Frage("Sercandur kniet", "Das Banner liegt im Schmutz, und er sieht nicht hin. „Nie wieder ein solcher Hafen“, sagt er. „So heißt es doch. Nun?“ Er macht den Hals frei.", new[] { "Die Klinge senken", "Zuschlagen" }, n =>
             {
                 if (!this) return; if (n == 0) { Spiel.I.held.Merke("sercandur_gnade"); Spiel.I.ui.Hinweis("Er lacht nicht. Er weint auch nicht. Er steht nur nicht auf"); Spiel.I.Besiegt(this); Spiel.I.Spaeter(.8f, () => { if (this) Spiel.I.MutterBesiegt(heim); }); return; }
-                Spiel.I.held.Merke("sercandur_tot"); var p = Brust; Sp.figur.Tat("Schnitt3", .6f); Spiel.I.Spaeter(.3f, () => { if (!this) return; Wirkung.Funken(p, new Color(1f, .5f, .35f) * 2, 22, 7); Ton.Spiele("Volltreffer", p); Spiel.I.Halt(.4f); Spiel.I.Wackle(.7f); friedlich = false; tot = true; leben = 0; Sterbe(new Schlag()); Spiel.I.ui.Hinweis("Niemand jubelt"); });
+                Spiel.I.held.Merke("sercandur_tot"); var p = Brust; Spiel.I.spieler.figur.Tat("Schnitt3", .6f); Spiel.I.Spaeter(.3f, () => { if (!this) return; Wirkung.Funken(p, new Color(1f, .5f, .35f) * 2, 22, 7); Ton.Spiele("Volltreffer", p); Spiel.I.Halt(.4f); Spiel.I.Wackle(.7f); friedlich = false; tot = true; leben = 0; Stirb(new Schlag()); Spiel.I.ui.Hinweis("Niemand jubelt"); });
             });
         }
         protected override bool Rettung()
@@ -99,8 +99,8 @@ namespace Nachtjahre
             {
                 float v = Mathf.Max(.38f, vor - i * .07f); Spiel.I.Spaeter(ab0, () =>
                 {
-                    if (!Geht) return; Zu(); var r = blick; float weit = Mathf.Clamp((Sp.transform.position - transform.position).magnitude + 2, 4.5f, 10); Wirkung.Zeichne(Zeichen.Warnbahn, transform.position + r * weit / 2, .85f, Rot, v, Quaternion.LookRotation(r).eulerAngles.y, 0, weit / 2); figur.Lauf("Lauern"); bool traf = false;
-                    Spiel.I.Spaeter(v, () => { if (!Geht) return; figur.Tat("Stoss", .4f); Ton.Spiele("Sprung", transform.position, .8f); Spiel.I.Jeden(.22f, dt => { if (!Geht) return; transform.position = G.Bewege(transform.position, r * weit / .22f * dt, .6f); Wirkung.Glut(Brust, zauber, 1, .3f, .8f, .3f, .2f); if (!traf && (Sp.transform.position - transform.position).magnitude < 1.6f && !Sp.Unverwundbar) { traf = true; Verletze(1.15f, r * 8); } }); });
+                    if (!Geht) return; Zu(); var r = blick; float weit = Mathf.Clamp((Sp.transform.position - transform.position).magnitude + 2, 4.5f, 10); Wirkung.Zeichne(Zeichen.Warnbahn, transform.position + r * weit / 2, .85f, Rot, v, Quaternion.LookRotation(r).eulerAngles.y, 0, weit / 2); figur.Lauf("Lauern"); var traf = new HashSet<Kaempe>();
+                    Spiel.I.Spaeter(v, () => { if (!Geht) return; figur.Tat("Stoss", .4f); Ton.Spiele("Sprung", transform.position, .8f); Spiel.I.Jeden(.22f, dt => { if (!Geht) return; transform.position = G.Bewege(transform.position, r * weit / .22f * dt, .6f); Wirkung.Glut(Brust, zauber, 1, .3f, .8f, .3f, .2f); Jeder(() => { if (!traf.Contains(Sp) && (Sp.transform.position - transform.position).magnitude < 1.6f && !Sp.Unverwundbar) { traf.Add(Sp); Verletze(1.15f, r * 8); } }); }); });
                 }); ab0 += v + .30f;
             }
             tatT = ab0 + .35f;
@@ -152,7 +152,7 @@ namespace Nachtjahre
             void Haelfte(Vector3 r, float ab0) => Spiel.I.Spaeter(ab0, () =>
             {
                 if (!Geht) return; var m = transform.position; for (int i = -3; i <= 3; i++) { var s = Quaternion.Euler(0, i * 26, 0) * r; Wirkung.Zeichne(Zeichen.Warnbahn, m + s * (Weit * .5f + .4f), .5f, Rot, Vor, Quaternion.LookRotation(s).eulerAngles.y, 0, Weit * .5f - .4f); }
-                Spiel.I.Spaeter(Vor, () => { if (!Geht) return; blick = r; transform.rotation = Quaternion.LookRotation(r); figur.Tat("Schnitt3", .5f); Ton.Spiele("Hieb", m); Wirkung.Zeichne(Zeichen.Hieb, m, Weit, zauber * 2, .35f, Quaternion.LookRotation(r).eulerAngles.y, 180); Spiel.I.Wackle(.35f); var z = Sp.transform.position - m; z.y = 0; if (z.magnitude < Weit + .2f && Vector3.Angle(r, z) < 92 && !Sp.Unverwundbar) Verletze(1.4f, z.normalized * 9); });
+                Spiel.I.Spaeter(Vor, () => { if (!Geht) return; blick = r; transform.rotation = Quaternion.LookRotation(r); figur.Tat("Schnitt3", .5f); Ton.Spiele("Hieb", m); Wirkung.Zeichne(Zeichen.Hieb, m, Weit, zauber * 2, .35f, Quaternion.LookRotation(r).eulerAngles.y, 180); Spiel.I.Wackle(.35f); Jeder(() => { var z = Sp.transform.position - m; z.y = 0; if (z.magnitude < Weit + .2f && Vector3.Angle(r, z) < 92 && !Sp.Unverwundbar) Verletze(1.4f, z.normalized * 9); }); });
             });
         }
         /// Sein Name: Eine Hälfte des Saals fällt in Dämmerung, dann die andere. Man geht durch die Mitte.
@@ -168,9 +168,9 @@ namespace Nachtjahre
         }
         protected override float VorTreffer(float m, Schlag s)
         {
-            if (UnterBanner) { if (Random.value < .2f) Spiel.I.ui.Zahl(Brust + Vector3.up, "Banner", Blut, false); return m * .35f; } if (pariertT <= 0) return m; if (pariertT > 1.3f || s.von != Sp) return 0;
-            pariertT = 0; tatT = 1.1f; Ton.Spiele("Hammer", transform.position); Wirkung.Funken(Brust, new Color(1f, 1f, .9f) * 2, 16, 7); Zu(); var r = blick; var von = transform.position; float weit = Mathf.Clamp((Sp.transform.position - von).magnitude + 2, 4, 11); Wirkung.Zeichne(Zeichen.Warnbahn, von + r * weit / 2, .9f, Rot, .38f, Quaternion.LookRotation(r).eulerAngles.y, 0, weit / 2); bool traf = false;
-            Spiel.I.Spaeter(.38f, () => { if (!Geht) return; figur.Tat("Stoss", .35f); Ton.Spiele("Sprung", von); Spiel.I.Jeden(.18f, dt => { if (!Geht) return; transform.position = G.Bewege(transform.position, r * weit / .18f * dt, .6f); if (!traf && (Sp.transform.position - transform.position).magnitude < 1.6f && !Sp.Unverwundbar) { traf = true; Verletze(1.6f, r * 10); } }); }); return 0;
+            if (UnterBanner) { if (Random.value < .2f) Spiel.I.ui.Zahl(Brust + Vector3.up, "Banner", Blut, false); return m * .35f; } if (pariertT <= 0) return m; if (pariertT > 1.3f || s.von is not Kaempe wer) return 0;
+            pariertT = 0; tatT = 1.1f; Ton.Spiele("Hammer", transform.position); Wirkung.Funken(Brust, new Color(1f, 1f, .9f) * 2, 16, 7); Fuer(wer, Zu); var r = blick; var von = transform.position; float weit = Mathf.Clamp((wer.transform.position - von).magnitude + 2, 4, 11); Wirkung.Zeichne(Zeichen.Warnbahn, von + r * weit / 2, .9f, Rot, .38f, Quaternion.LookRotation(r).eulerAngles.y, 0, weit / 2); var traf = new HashSet<Kaempe>();
+            Spiel.I.Spaeter(.38f, () => { if (!Geht) return; figur.Tat("Stoss", .35f); Ton.Spiele("Sprung", von); Spiel.I.Jeden(.18f, dt => { if (!Geht) return; transform.position = G.Bewege(transform.position, r * weit / .18f * dt, .6f); Jeder(() => { if (!traf.Contains(Sp) && (Sp.transform.position - transform.position).magnitude < 1.6f && !Sp.Unverwundbar) { traf.Add(Sp); Verletze(1.6f, r * 10); } }); }); }); return 0;
         }
         /// Zwölf Klingen im Kreis hinaus, mit einer Lücke. Von der Wand kommen sie zurück, die Lücke ist gewandert.
         void Klingenkranz(int t)
@@ -188,8 +188,8 @@ namespace Nachtjahre
                 bool er = i == echt; var r = Quaternion.Euler(0, w0 + i * 90, 0) * Vector3.forward; var von = m; for (float q = 1; q <= Rund && G.Frei(m + r * q); q += .5f) von = m + r * q; var p = G.Schiebe(von, .6f); var k = er ? transform : bilder[nr]; var f = er ? figur : bildfiguren[nr]; if (!er) { nr++; k.gameObject.SetActive(true); } k.SetPositionAndRotation(p, Quaternion.LookRotation(-r)); if (er) blick = -r; f.Lauf("Lauern"); Wirkung.Rauch(p + Vector3.up, new Color(.12f, .13f, .30f, .7f), 7, .4f, 1.5f);
                 Spiel.I.Spaeter(.25f + i * Takt, () =>
                 {
-                    if (!Geht || !k) return; var z = Sp.transform.position - k.position; z.y = 0; var s = z.sqrMagnitude > .1f ? z.normalized : k.forward; float weit = Mathf.Clamp(z.magnitude + 3, 5, 11); k.rotation = Quaternion.LookRotation(s); if (er) blick = s; Wirkung.Zeichne(Zeichen.Warnbahn, k.position + s * weit / 2, .8f, er ? Rot : zauber, Vor, Quaternion.LookRotation(s).eulerAngles.y, 0, weit / 2); bool traf = false;
-                    Spiel.I.Spaeter(Vor, () => { if (!Geht || !k) return; f.Tat("Stoss", .4f); Ton.Spiele("Sprung", k.position, .8f); Spiel.I.Jeden(.24f, dt => { if (!Geht || !k) return; k.position = G.Bewege(k.position, s * weit / .24f * dt, .6f); Wirkung.Glut(k.position + Vector3.up, Daemmer, 1, .3f, .9f, .3f, .2f); if (!traf && (Sp.transform.position - k.position).magnitude < 1.5f && !Sp.Unverwundbar) { traf = true; Verletze(er ? 1.3f : .8f, s * 7); } }); });
+                    if (!Geht || !k) return; var z = Sp.transform.position - k.position; z.y = 0; var s = z.sqrMagnitude > .1f ? z.normalized : k.forward; float weit = Mathf.Clamp(z.magnitude + 3, 5, 11); k.rotation = Quaternion.LookRotation(s); if (er) blick = s; Wirkung.Zeichne(Zeichen.Warnbahn, k.position + s * weit / 2, .8f, er ? Rot : zauber, Vor, Quaternion.LookRotation(s).eulerAngles.y, 0, weit / 2); var traf = new HashSet<Kaempe>();
+                    Spiel.I.Spaeter(Vor, () => { if (!Geht || !k) return; f.Tat("Stoss", .4f); Ton.Spiele("Sprung", k.position, .8f); Spiel.I.Jeden(.24f, dt => { if (!Geht || !k) return; k.position = G.Bewege(k.position, s * weit / .24f * dt, .6f); Wirkung.Glut(k.position + Vector3.up, Daemmer, 1, .3f, .9f, .3f, .2f); Jeder(() => { if (!traf.Contains(Sp) && (Sp.transform.position - k.position).magnitude < 1.5f && !Sp.Unverwundbar) { traf.Add(Sp); Verletze(er ? 1.3f : .8f, s * 7); } }); }); });
                     if (!er) Spiel.I.Spaeter(Vor + .5f, () => { if (!k) return; Wirkung.Rauch(k.position + Vector3.up, new Color(.12f, .13f, .30f, .7f), 7, .4f, 1.4f); k.gameObject.SetActive(false); });
                 });
             }

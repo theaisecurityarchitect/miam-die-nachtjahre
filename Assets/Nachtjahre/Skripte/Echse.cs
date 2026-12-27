@@ -20,7 +20,7 @@ namespace Nachtjahre
         }
         void OnEnable() => vorher = transform.position;
         /// Der Speer ist geworfen. Den nächsten zieht er vom Rücken.
-        public void Wirf() => leer = 1.1f;
+        public void Wirf() { Sage(3); leer = 1.1f; } public override void Hoere(int was, float t) { if (was == 3) Wirf(); else base.Hoere(was, t); }
 
         void LateUpdate()
         {

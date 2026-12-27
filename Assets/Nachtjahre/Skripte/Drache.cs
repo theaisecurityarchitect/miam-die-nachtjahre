@@ -29,12 +29,13 @@ namespace Nachtjahre
         }
         void OnEnable() => vorher = transform.position;
         void OnDestroy() { foreach (var k in ketten) if (k) Destroy(k.gameObject); }
-        public void Lege(Lage l, bool sofort = false) { lage = l; if (sofort) { ruhe = l is Lage.Schlaeft or Lage.Liegt ? 1 : 0; flug = l == Lage.Fliegt ? 1 : 0; } }
-        public void Speie(float t) { feuerT = t; } public void Schlage(float t) => sturmT = t; public void Wedle(float t) { wedel = wedelD = t; }
+        public void Lege(Lage l, bool sofort = false) { Sage(sofort ? 7 : 6, (int)l); lage = l; if (sofort) { ruhe = l is Lage.Schlaeft or Lage.Liegt ? 1 : 0; flug = l == Lage.Fliegt ? 1 : 0; } }
+        public override void Hoere(int was, float t) { switch (was) { case 3: Speie(t); break; case 4: Schlage(t); break; case 5: Wedle(t); break; case 6: case 7: Lege((Lage)(int)t, was == 7); break; case >= 32: if (was - 32 < ketten.Count) ketten[was - 32].Zucke(t); break; case >= 16: if (was - 16 < ketten.Count) ketten[was - 16].Reisse(); break; default: base.Hoere(was, t); break; } }
+        public void Speie(float t) { Sage(3, t); feuerT = t; } public void Schlage(float t) { Sage(4, t); sturmT = t; } public void Wedle(float t) { Sage(5, t); wedel = wedelD = t; }
         /// Augen und Kehle: heller, wenn er zornig ist, dunkel im Schlaf, schwarz im Tod.
         public void Schein(Color c) { glut = c; Faerbe(blitz); }
         public void NurSchatten() { foreach (var r in rs) { r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly; r.receiveShadows = false; } }
-        public void Kette_(Vector3 anker, float laenge, int seite) => ketten.Add(Kette.Spanne(anker, () => hals[0].TransformPoint(new Vector3(.40f * seite, -.04f, .26f)), laenge));
+        public void Kette_(Vector3 anker, float laenge, int seite) { var k = Kette.Spanne(anker, () => hals[0].TransformPoint(new Vector3(.40f * seite, -.04f, .26f)), laenge); k.an = this; k.nr = ketten.Count; ketten.Add(k); }
 
         void LateUpdate()
         {
@@ -73,7 +74,7 @@ namespace Nachtjahre
 
         /// Ein Schatten zieht über den Boden, dahinter das Geräusch der Flügel. Den Drachen selbst sieht man nicht.
         public static void Schattenflug(Vector3 ueber, Vector3 richtung, float g, float dauer, float hoch = 13)
-        {
+        { if (Funk.Dran) Netz.Neu(Post.Schattenflug).V(ueber).V(richtung).F(g).F(dauer).F(hoch).Fest(); using var _still = Funk.Still();
             var o = new GameObject("Schattenflug"); o.transform.SetParent(Spiel.I.hallen.transform, false); var d = Baue(o.transform, g, Color.black); d.Lege(Lage.Fliegt, true); d.NurSchatten(); d.spreiz = 1; richtung.y = 0; richtung.Normalize(); var licht = Spiel.I.mond.transform.forward; var zurueck = licht * (hoch / licht.y); float weit = 17, s = -weit; o.transform.rotation = Quaternion.LookRotation(richtung); o.transform.position = ueber + richtung * s + zurueck; bool ton = false;
             Spiel.I.Jeden(dauer, dt => { if (!o) return; s += dt * weit * 2 / dauer; o.transform.position = ueber + richtung * s + zurueck; if (!ton && s > -weit * .45f) { ton = true; Ton.Spiele("Fluegel", ueber + richtung * s * .3f + Vector3.up * 3); } }); Spiel.I.Spaeter(dauer + .1f, () => { if (o) Destroy(o); });
         }
@@ -88,8 +89,9 @@ namespace Nachtjahre
         {
             var o = new GameObject("Kette"); o.transform.SetParent(Spiel.I.hallen.transform, false); var k = o.AddComponent<Kette>(); k.anker = anker + Vector3.up * .85f; k.ende = ende; k.laenge = laenge; k.glieder = new Transform[Mathf.CeilToInt(laenge / Schritt)]; for (int i = 0; i < k.glieder.Length; i++) k.glieder[i] = Bestand.Stelle("Kettenglied", Vector3.zero, 0, o.transform, Gross).transform; return k;
         }
-        public void Zucke(float t) => zuck = t;
-        public void Reisse() { if (Gerissen) return; frei = ende(); Gerissen = true; var r = anker - frei; r.y = 0; tempo = r.normalized * 5 + Vector3.up * 4; Ton.Spiele("Kette", frei); Ton.Spiele("Kettenzug", frei); Wirkung.Funken(frei, new Color(1, .8f, .5f) * 2, 26, 8); Wirkung.Splitter(frei, new Color(.35f, .36f, .38f), 14, 6); Spiel.I.Wackle(.6f); Spiel.I.Halt(.08f); }
+        [NonSerialized] public Drache an; [NonSerialized] public int nr;
+        public void Zucke(float t) { if (an) an.Sage(32 + nr, t); zuck = t; }
+        public void Reisse() { if (Gerissen) return; if (an) an.Sage(16 + nr); using var _still = Funk.Still(); frei = ende(); Gerissen = true; var r = anker - frei; r.y = 0; tempo = r.normalized * 5 + Vector3.up * 4; Ton.Spiele("Kette", frei); Ton.Spiele("Kettenzug", frei); Wirkung.Funken(frei, new Color(1, .8f, .5f) * 2, 26, 8); Wirkung.Splitter(frei, new Color(.35f, .36f, .38f), 14, 6); Spiel.I.Wackle(.6f); Spiel.I.Halt(.08f); }
         void LateUpdate()
         {
             float dt = Time.deltaTime; if (zuck > 0) zuck -= dt; if (Gerissen) { if (tempo.sqrMagnitude < .0001f) return; frei += tempo * dt; tempo.y -= 18 * dt; if (frei.y < .08f) { frei.y = .08f; tempo = Vector3.zero; } } var e = Gerissen ? frei : ende(); var d = e - anker; float l = d.magnitude, lose = Mathf.Max(0, laenge - l), sack = Mathf.Sqrt(.375f * l * lose), peitsch = zuck > 0 ? Mathf.Min(1, zuck * 2) : 0; var quer = Vector3.Cross(Vector3.up, d).normalized; int n = glieder.Length;

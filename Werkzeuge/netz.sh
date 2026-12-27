@@ -1,0 +1,16 @@
+#!/bin/bash
+# Zwei Editoren spielen zusammen. netz.sh an | aus | weg (Klone beenden) | frisch (weg, dann an) | w <Eintrag> '<Argumente>' | g <Eintrag> '<Argumente>' | stand | bild <name>
+export PATH="$HOME/.unity/bin:$PATH"; cd "$(dirname "$0")/.."; ICH=.; VP=$(ls -d Library/VP/*/ 2>/dev/null | head -1); VP=${VP%/}
+r() { local p=$1; shift; unity command script run --project-path "$p" --file "$PWD/Werkzeuge/Unity/${D:-Netzprobe}.cs" --entry "$1" --args "${2:-[]}" 2>&1 | grep -vE '^(entry|file|compile|success|durationMs|mode|dryRun|diagnostics|assembly|resultType|methods)' | cut -c1-1500; }
+case $1 in
+  an) unity command editor.playmode set_active_scenario --path Assets/Settings/PlayMode/Zwei.asset --project-path . >/dev/null 2>&1; unity command editor.playmode start_scenario --project-path . | tail -2; for i in {1..60}; do sleep 2; VP=$(ls -d Library/VP/*/ 2>/dev/null | head -1); VP=${VP%/}; [ -n "$VP" ] && unity command script eval 'return UnityEngine.Application.isPlaying && Nachtjahre.Spiel.I != null;' --project-path "$VP" 2>/dev/null | grep -qi true && break; done; echo "bereit nach $((i*2)) s: $VP";;
+  aus) unity command editor.playmode stop_scenario --project-path . >/dev/null; for i in {1..20}; do sleep 1; unity command editor.playmode get_scenario_status --project-path . | grep -q 'state: Idle' && break; done; git checkout -q -- Assets/Settings/*.asset Assets/Nachtjahre/Erzeugt/Netz.mat ProjectSettings/ProjectSettings.asset; echo aus;;
+  # Nach jedem Anhalten hält ein Klon zerstörte Modelle fest. Darum beenden, die Rückfrage des Editors verneinen und den Zwischenspeicher neu anlegen.
+  weg) "$0" aus; P=$(ps -axo pid=,command= | grep -- '-scenarioClone' | grep -v grep | awk '{print $1}'); if [ -n "$P" ]; then kill $P; U=$(grep -o '"process_id" *: *[0-9]*' Library/EditorInstance.json | grep -o '[0-9]*$'); ruhig=0; for i in {1..14}; do sleep 1; if timeout 4 unity command editor status --project-path . 2>&1 | grep -q 'modal dialog'; then ruhig=0; osascript -l JavaScript -e "ObjC.import('CoreGraphics'); for (const d of [true,false]) \$.CGEventPostToPid($U, \$.CGEventCreateKeyboardEvent(\$(), 53, d));" >/dev/null; else ruhig=$((ruhig+1)); [ $ruhig = 9 ] && break; fi; done; fi
+    for v in Library/VP/mppm*/; do rm -rf "$v/Library" "$v/Temp"; done
+    unity command script eval 'System.Type t=null; foreach (var a in System.AppDomain.CurrentDomain.GetAssemblies()) t ??= a.GetType("Unity.PlayMode.Editor.PlayModeScenarioManager"); t.GetProperty("ActiveScenario",(System.Reflection.BindingFlags)62).SetValue(null,null); return "aktiv: "+t.GetProperty("ActiveScenario",(System.Reflection.BindingFlags)62).GetValue(null);' --project-path . >/dev/null;; # sonst startet Play wieder zwei Spieler
+  frisch) "$0" weg; "$0" an;;
+  w) r . "$2" "$3";; g) r "$PWD/$VP" "$2" "$3";;
+  stand) r . Netzprobe.Stand & r "$PWD/$VP" Netzprobe.Stand > /tmp/netz_g.txt; wait; echo "---- Gast"; cat /tmp/netz_g.txt;;
+  bild) unity command capture game_view --output-path /tmp/$2_w.png --max-resolution 1200 --project-path . >/dev/null 2>&1 & unity command capture game_view --output-path /tmp/$2_g.png --max-resolution 1200 --project-path "$PWD/$VP" >/dev/null 2>&1; wait; ffmpeg -v error -y -i /tmp/$2_w.png -i /tmp/$2_g.png -filter_complex "[1][0]scale2ref=oh*mdar:ih[g][w];[w][g]hstack" /tmp/$2.png; ls /tmp/$2*.png;;
+esac

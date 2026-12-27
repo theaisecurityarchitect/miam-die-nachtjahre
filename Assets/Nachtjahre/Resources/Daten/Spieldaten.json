@@ -8096,7 +8096,11 @@
     },
     {
      "wert": "schaden",
-     "zahl": 0.15
+     "zahl": 0.22
+    },
+    {
+     "wert": "lebenP",
+     "zahl": 0.22
     }
    ],
    "waffe": "Kristallstab",
@@ -10142,7 +10146,7 @@
    "element": "licht",
    "figur": "Glutwahrerin",
    "rolle": "Priesterin · hütet die Flamme",
-   "text": "Das Licht der Zwei Bäume ist erloschen. Sie trägt weiter, was davon übrig ist.",
+   "text": "Das Licht der alten Heimat ist erloschen. Sie trägt weiter, was davon übrig ist.",
    "werte": [
     {
      "wert": "leben",
@@ -19099,6 +19103,14 @@
     {
      "wert": "eis",
      "zahl": 0.08
+    },
+    {
+     "wert": "schaden",
+     "zahl": 0.25
+    },
+    {
+     "wert": "lebenP",
+     "zahl": 0.22
     }
    ],
    "waffe": "Bootshaken",
@@ -41323,7 +41335,7 @@
   },
   {
    "id": 105,
-   "name": "Zwei Bäume",
+   "name": "Zwei Flammen",
    "element": "licht",
    "gross": true,
    "x": 0.4607,
@@ -49914,7 +49926,7 @@
      "akt": "I",
      "jahr": 0,
      "ausloeser": "licht1",
-     "sprecher": "Eine Teler, die Netze flickt",
+     "sprecher": "Eine vom Seevolk, die Netze flickt",
      "text": "Sie sieht zu, wie dir der Atem gefriert, obwohl es nicht kalt genug ist. „Du ziehst zu fest“, sagt sie. „Netz, Tau, Fisch, es ist immer dasselbe. Wer zu fest zieht, hat am Ende die Leine in der Hand und sonst nichts.“",
      "ziel": "Besiege acht Nebelschemen, die Frost tragen.",
      "schluss": "Du ziehst weniger. Es kommt mehr.",
@@ -51775,7 +51787,7 @@
      "akt": "I",
      "jahr": 0,
      "ausloeser": "zuflucht",
-     "sprecher": "Eine Teler mit nassem Haar",
+     "sprecher": "Eine vom Seevolk mit nassem Haar",
      "text": "Hinter dem Kies steht der Wald, schwarz und ohne einen Laut. Alle senken die Stimme, wenn sie hinübersehen. Du hast ihm Guten Abend gesagt, aus Höflichkeit, und in den Farnen hat sich etwas hingelegt, statt wegzulaufen. „Mach das noch einmal“, sagt die Frau.",
      "ziel": "Geh langsam und finde drei Tiere, die stehen bleiben.",
      "schluss": "Ein Otter, ein Fuchs, etwas Großes. Das Große hast du nur atmen hören.",
@@ -54668,8 +54680,8 @@
      "akt": "I",
      "jahr": 0,
      "ausloeser": "licht2",
-     "sprecher": "Eine Teler, die nicht singen will",
-     "text": "Die Klagende singt Namen, und die Toten müssen kommen. Die Teler neben dir kennt die Melodie. Es ist ein Schlaflied, sagt sie, für Kinder, und jemand hat es umgedreht. Sie summt dir vor, wie es richtig geht.",
+     "sprecher": "Eine vom Seevolk, die nicht singen will",
+     "text": "Die Klagende singt Namen, und die Toten müssen kommen. Die Frau vom Seevolk neben dir kennt die Melodie. Es ist ein Schlaflied, sagt sie, für Kinder, und jemand hat es umgedreht. Sie summt dir vor, wie es richtig geht.",
      "ziel": "Besiege zwei Klagende, kurz nachdem du ihrem Lied ausgewichen bist.",
      "schluss": "„So“, sagt sie. „So ging es.“ Dann singt sie doch.",
      "ersatz": "",

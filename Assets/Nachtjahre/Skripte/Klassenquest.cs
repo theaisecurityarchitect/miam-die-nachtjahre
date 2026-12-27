@@ -122,7 +122,7 @@ namespace Nachtjahre
         public override string Text => ruf; public override bool Nutzbar => !stumm && gehT <= 0;
         public static Questfigur Stelle(string gestalt, bool kniet, Vector3 p, string ruf, Action tu)
         {
-            var o = new GameObject("Quest " + ruf); o.transform.SetParent(Spiel.I.hallen.transform, false); o.transform.position = p; var f = o.AddComponent<Questfigur>(); f.griff = 1.2f; f.ruf = ruf; f.tu = tu; f.figur = Zieh(gestalt, o.transform, kniet); f.Blicke(Spiel.I.spieler.transform.position);
+            var o = new GameObject("Quest " + ruf); o.transform.SetParent(Spiel.I.hallen.transform, false); o.transform.position = p; var f = o.AddComponent<Questfigur>(); f.griff = 1.2f; f.ruf = ruf; f.tu = tu; f.figur = Zieh(gestalt, o.transform, kniet); f.Blicke(Spiel.I.spieler.transform.position); if (f.figur) Leib.An(o);
             var c = Klassenquest.Farbe; f.kreis = Wirkung.Zeichne(Zeichen.Siegel, p, 1.5f, c * .8f, 1, 0, 0, 0, null, true); f.strahl = Wirkung.Zeichne(Zeichen.Strahl, p, .45f, c * .7f, 1, 0, 0, 4.5f, null, true); Wirkung.Glut(p + Vector3.up, c, 14, .6f, .6f, .9f, 1.2f); return f;
         }
         /// Ein Kind ist eine kleine Figur, solange es keine eigene gibt.

@@ -7,20 +7,20 @@ using Random = UnityEngine.Random;
 namespace Nachtjahre
 {
     /// Der Held in der Halle: Steuerung, Fähigkeiten, Waage, Erbe des Hauses.
-    public partial class Spieler : Wesen
+    public partial class Spieler : Kaempe
     {
-        static readonly Vector3 LichtOrt = new(-.7f, 5.4f, -.8f); public Held held; [NonSerialized] public Werte w; public Figur figur; public float kraft, maxKraft, waage, schild, schildT; public int flaschen = 3; float flaschenFort;
+        static readonly Vector3 LichtOrt = new(-.7f, 5.4f, -.8f); [NonSerialized] public Werte w; public float kraft, maxKraft, waage, schild, schildT; public int flaschen = 3; float flaschenFort;
         public readonly float[] abkling = new float[Held.Plaetze], abklingMax = new float[Held.Plaetze]; public float ausweichT; public const float AusweichPause = .9f;
         class Segen { public string wert; public float zahl, t, dauer, takt; public string name; public Faehigkeit f; } readonly List<Segen> segen = new(); public string SegenText => segen.Count > 0 ? segen[^1].name : "";
         List<Vector3> weg; Gegner ziel; Ding dingZiel; float tatT, rolleT, eileT, wirbelT, wirbelTakt, lastTat, stehT; Vector3 rolle; Faehigkeit wirbel; int schnittNr, trefferNr, todNr; float wucht, rausch, rauschT, nebelAus; bool letzteFackel, ueberlebt; Light licht; Gitter G => Spiel.I.hallen.gitter;
         InputAction bewegen, zeigen, stehen, ausweichen, flasche, nutzen, zielen; readonly InputAction[] tasten = new InputAction[5]; Faehigkeit gemerkt; float gemerktT; bool klickLauf;
-        public Vector3 blick = Vector3.forward; public Gegner unterMaus; public Ding dingUnterMaus;
+        public Gegner unterMaus; public Ding dingUnterMaus;
 
-        public override bool Unverwundbar => rolleT > 0 || festT > 0 || Spiel.I.Pausiert;
+        public override bool Unverwundbar => rolleT > 0 || festT > 0 || Spiel.I.Pausiert || Netz.An && Spiel.I.ui.Fragt;
 
         public void Richte(Held h)
         {
-            held = h; figur = Instantiate(Bestand.I.Figur(h.Klasse.figur), transform).GetComponent<Figur>(); figur.Hausfarbe(Daten.Farbe(h.Haus.farbe)); radius = .42f; schwere = 3;
+            held = h; figur = Instantiate(Bestand.I.Figur(h.Klasse.figur), transform).GetComponent<Figur>(); figur.Hausfarbe(Daten.Farbe(h.Haus.farbe)); figur.kennung = Figur.Eigen; radius = .42f; schwere = 3;
             Neu(true); TiereBereit();
             var g = new GameObject("Fackelschein"); g.transform.SetParent(transform, false); g.transform.localPosition = LichtOrt; licht = g.AddComponent<Light>(); licht.type = LightType.Point; licht.color = new Color(1f, .80f, .58f); licht.range = 17; licht.intensity = 90; licht.shadows = LightShadows.Soft; licht.shadowStrength = .75f; licht.shadowNearPlane = .5f; Dunst.Held = licht;
             var a = Spiel.I.eingabe.FindActionMap("Spiel"); bewegen = a["Bewegen"]; zeigen = a["Zeigen"]; stehen = a["Stehenbleiben"]; ausweichen = a["Ausweichen"]; flasche = a["Flasche"]; nutzen = a["Nutzen"]; zielen = a["Zielen"]; for (int i = 0; i < 5; i++) tasten[i] = a["Faehigkeit" + (i + 1)];
@@ -29,21 +29,20 @@ namespace Nachtjahre
         public void Neu(bool voll = false)
         {
             float an = maxLeben > 0 ? leben / maxLeben : 1, ak = maxKraft > 0 ? kraft / maxKraft : 1; w = held.Rechne(); if (held.Regel("halberuestung") > 0) w["ruestung"] *= .5f; Umgelegt(); maxLeben = w["leben"]; maxKraft = w["kraft"]; ruestung = w["ruestung"];
-            leben = voll ? maxLeben : Mathf.Min(maxLeben, an * maxLeben); kraft = voll ? maxKraft : ak * maxKraft; if (figur) Kleider.Ziehe(figur, held);
+            leben = voll ? maxLeben : Mathf.Min(maxLeben, an * maxLeben); kraft = voll ? maxKraft : ak * maxKraft; if (figur) Kleider.Ziehe(figur, held); Umgezogen = true;
         }
         float S(string k) { float v = w[k]; for (int i = 0; i < segen.Count; i++) if (segen[i].wert == k) v += segen[i].zahl; return v; }
         public float Mitte => 22 + w["schwelle"]; public bool ImGleichgewicht => Mathf.Abs(waage) <= Mitte; public bool Ueberstrahlt => waage > 60; public bool Verdunkelt => waage < (held.Regel("nachtkind") > 0 ? -20 : -60);
         /// Wer still steht und nichts tut, ist im Dunkeln nicht zu hören.
-        public bool Lautlos => stehT > .35f && lastTat > .6f && tatT <= 0;
+        public override bool Lautlos => stehT > .35f && lastTat > .6f && tatT <= 0;
         public float Grundschaden => 11 + 2.7f * (held.stufe - 1);
         float Tempo => (1 + S("tempo") + rausch + TaktTempo + (leben < maxLeben * .5f ? R("erfroren") : 0)) * (frostT > 0 ? .8f : 1); float LaufTempo => 6.1f * (1 + S("lauf") + rausch * .6f + jagd + GestaltTempo + (Verborgen ? R("barfuss") : 0) + (segen.Count > 0 ? R("sohlen") : 0) + (eileT > 0 ? .35f : 0) + Sohlen) * TempoFaktor;
 
         // ------------------------------------------------------------ Schritt
         void Update()
         {
-            float dt = Time.deltaTime; if (Spiel.I.Pausiert || Spiel.I.ui.EbenZu || dt <= 0) return;
-            if (tot) return; Zustaende(dt); Maechte.Takt(this, dt); Uhren(dt); Maus();
-            Eingabe(); if (!this) return; /* die Taste hat aus der Halle geführt */ Bewege(dt); ruestung = S("ruestung");
+            float dt = Time.deltaTime; if (Spiel.I.Pausiert || Spiel.I.ui.EbenZu && !Netz.An || dt <= 0) return;
+            if (tot) return; using var _kreis = Funk.In(Funk.Kreis.Held); Zustaende(dt); Maechte.Takt(this, dt); Uhren(dt); if (Gesperrt) { unterMaus = null; dingUnterMaus = null; ziel = null; dingZiel = null; weg = null; } else { Maus(); Eingabe(); } if (!this) return; /* die Taste hat aus der Halle geführt */ Bewege(dt); ruestung = S("ruestung");
         }
         void Uhren(float dt)
         {
@@ -109,7 +108,7 @@ namespace Nachtjahre
             if (rolleT > 0) { rolleT -= dt; v = rolle * 13.5f * (1 + R("leichtgepaeck")) * Mathf.Clamp01(rolleT * 4 + .35f); if (rolleT <= 0) figur.Arme(false); }
             else if (tatT <= 0 || wirbelT > 0 || strahlT > 0)
             {
-                var m = Kamerarichtung(bewegen.ReadValue<Vector2>()); if (m.sqrMagnitude > .03f) { weg = null; dingZiel = null; if (!tasten[0].IsPressed()) ziel = null; v = m * LaufTempo; }
+                var m = Gesperrt ? Vector3.zero : Kamerarichtung(bewegen.ReadValue<Vector2>()); if (m.sqrMagnitude > .03f) { weg = null; dingZiel = null; if (!tasten[0].IsPressed()) ziel = null; v = m * LaufTempo; }
                 else if (weg != null && weg.Count > 0) { var d = weg[0] - p; d.y = 0; if (d.magnitude < .2f) weg.RemoveAt(0); else v = d.normalized * Mathf.Min(LaufTempo, d.magnitude / dt); }
                 if (wirbelT > 0) v *= Geleitet ? .9f : .7f; else if (strahlT > 0) v *= .5f;
             }

@@ -106,10 +106,10 @@ namespace Nachtjahre
     public class Fuersprecherin : MonoBehaviour
     {
         Figur figur; float takt = 5;
-        public static void Stelle(Vector3 p, Vector3 blick) { var o = new GameObject("Fürsprecherin"); o.transform.SetParent(Spiel.I.hallen.transform, false); o.transform.SetPositionAndRotation(p, Quaternion.LookRotation(blick)); var f = o.AddComponent<Fuersprecherin>(); f.figur = Instantiate(Bestand.I.Figur("Heilerin"), o.transform).GetComponent<Figur>(); f.figur.Hausfarbe(Daten.Farbe(Daten.I.HausVon("uvanwe").farbe)); f.figur.Lauf("Stehen"); }
+        public static void Stelle(Vector3 p, Vector3 blick) { var o = new GameObject("Fürsprecherin"); o.transform.SetParent(Spiel.I.hallen.transform, false); o.transform.SetPositionAndRotation(p, Quaternion.LookRotation(blick)); var f = o.AddComponent<Fuersprecherin>(); f.figur = Instantiate(Bestand.I.Figur("Heilerin"), o.transform).GetComponent<Figur>(); f.figur.Hausfarbe(Daten.Farbe(Daten.I.HausVon("uvanwe").farbe)); f.figur.Lauf("Stehen"); Leib.An(o); }
         void Update()
         {
-            var s = Spiel.I.spieler; if (Spiel.I.Pausiert || !s || s.tot) return; var z = s.transform.position - transform.position; z.y = 0; if (z.sqrMagnitude > .1f) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(z), Time.deltaTime * 4); takt -= Time.deltaTime; if (takt > 0 || s.leben > s.maxLeben * .8f) return;
+            using var _kreis = Funk.In(Funk.Kreis.Welt); var s = Spiel.I.spieler; if (Spiel.I.Pausiert || !s || s.tot) return; var z = s.transform.position - transform.position; z.y = 0; if (z.sqrMagnitude > .1f) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(z), Time.deltaTime * 4); takt -= Time.deltaTime; if (takt > 0 || s.leben > s.maxLeben * .8f) return;
             takt = 9; figur.Tat("Zauber", .9f); var c = new Color(.70f, 1f, .78f); Ton.Spiele("Segen", transform.position, .7f); Wirkung.Zeichne(Zeichen.Siegel, s.transform.position, 1.8f, c, 1.2f, 0, 0, 0, s.transform); s.Heile(s.maxLeben * .14f); Spiel.I.Spaeter(1, () => { if (this) figur.Lauf("Stehen"); });
         }
     }

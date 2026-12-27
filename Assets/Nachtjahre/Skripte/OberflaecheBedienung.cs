@@ -69,7 +69,7 @@ namespace Nachtjahre
         {
             if (faengt != null) Einstellungstakt(); if (Faengt) return true;
             bool b = ein["Zurueck"].WasPressedThisFrame(), aussen = !Spiel.I.InHalle && ein["Menue"].WasPressedThisFrame(); if (!b && !aussen || Time.frameCount <= aufBild) return false;
-            if (Offen) { if (offen is "Gefallen" or "Frage") return false; if (offen == "Nacht") { NachtZurueck(); return true; } if (offen == "Einstellungen") PlayerPrefs.Save(); if (offen == "Einstellungen" && Spiel.I.InHalle) Oeffne("Menü"); else if (b && Abbruch()) { } else Schliesse(); return true; }
+            if (Offen) { if (offen is "Gefallen" or "Frage") return false; if (offen == "Nacht") { NachtZurueck(); return true; } if (Tippt) { if (Netz.Beschaeftigt) Netz.Verlasse(); GemeinsamZurueck(); return true; } if (offen == "Einstellungen") PlayerPrefs.Save(); if (offen == "Einstellungen" && Spiel.I.InHalle) Oeffne("Menü"); else if (b && Abbruch()) { } else Schliesse(); return true; }
             if (!Spiel.I.InHalle && schirm.Q(className: "wahltafel") != null) { if (aussen && Geraet.Pad) { if (los.enabledSelf) losTu(); return true; } Spiel.I.Titel(); return true; } return false;
         }
 

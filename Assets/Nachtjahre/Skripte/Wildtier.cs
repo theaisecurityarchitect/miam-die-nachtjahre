@@ -19,7 +19,7 @@ namespace Nachtjahre
         Vorlage v; string art; Transform[] k; Transform becken, brust, hals, kopf, kiefer, schwanz, schwanz2, fr1, fr2, fl1, fl2; Bein[] beine; SkinnedMeshRenderer r; Vector3 vorher, lauf, beckenOrt; Vector3 zugJetzt; float phase, atem, schlagT, schlagD = 1, rufT, rufD = 1, duckT, duckD = 1, blitz, fluegel; bool geist; Color ton = Color.white;
         /// Wer den Körper dreht, wenn es nicht der Elternteil ist (die Figur des Helden dreht sich in ihm)
         [System.NonSerialized] public Transform folgt;
-        public float Hoehe => v.hoehe * transform.localScale.y; public string Art => art;
+        public float Hoehe => v.hoehe * transform.localScale.y; public string Art => art; public Color? Geistschein { get; private set; }
 
         // ------------------------------------------------------------ Laden
         /// Gibt es zu diesem Namen ein Tier? Namen beginnen groß: Baer, Wolf, Eule.
@@ -70,7 +70,7 @@ namespace Nachtjahre
         public static void Gib(Wildtier w) { if (!w) return; if (!frei.TryGetValue(w.art, out var st)) frei[w.art] = st = new(); w.folgt = null; w.gameObject.SetActive(false); w.transform.SetParent(Spiel.I.transform, false); st.Push(w); }
         public void Schein(Color? c)
         {
-            geist = c.HasValue; r.shadowCastingMode = geist ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On; if (!geist) { r.sharedMaterials = Felle(v); return; } if (!geister.TryGetValue((art, c.Value), out var m) || !m) geister[(art, c.Value)] = m = Schatten.Geist(v.farbe, c.Value, 1.7f, .02f); r.sharedMaterials = new[] { m };
+            Geistschein = c; geist = c.HasValue; r.shadowCastingMode = geist ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On; if (!geist) { r.sharedMaterials = Felle(v); return; } if (!geister.TryGetValue((art, c.Value), out var m) || !m) geister[(art, c.Value)] = m = Schatten.Geist(v.farbe, c.Value, 1.7f, .02f); r.sharedMaterials = new[] { m };
         }
         static Wildtier Neu(string n)
         {
@@ -133,11 +133,11 @@ namespace Nachtjahre
         class Bild { public Wildtier w; public Weise weise; public Vector3 von, nach; public float t, dauer, g, hoch, schnell, anfang; public Color c; } readonly List<Bild> da = new(); readonly Stack<Bild> frei = new();
         static Bild Neu(string art, Vector3 p, float g, Color c, float dauer, Weise weise) { var i = I; if (!i || i.da.Count >= Hoechstens) return null; var w = Wildtier.Baue(art, i.transform, .01f, c); if (!w) return null; var b = i.frei.Count > 0 ? i.frei.Pop() : new Bild(); b.w = w; b.weise = weise; b.von = b.nach = p; b.t = 0; b.dauer = Mathf.Max(.2f, dauer); b.g = g; b.c = c; b.hoch = b.schnell = b.anfang = 0; i.da.Add(b); return b; }
         /// Läuft oder fliegt von hier nach dort. hoch = Höhe in der Mitte des Wegs
-        public static void Laufe(string art, Vector3 von, Vector3 nach, float dauer, float g, Color c, float hoch = 0) { var b = Neu(art, von, g, c, dauer, Weise.Lauf); if (b == null) return; b.nach = nach; b.hoch = hoch; I.Stell(b); }
+        public static void Laufe(string art, Vector3 von, Vector3 nach, float dauer, float g, Color c, float hoch = 0) { if (Funk.Dran) Netz.Neu(Post.TierLauf).S(art).V(von).V(nach).F(dauer).F(g).C(c).F(hoch).Lose(); using var _still = Funk.Still(); var b = Neu(art, von, g, c, dauer, Weise.Lauf); if (b == null) return; b.nach = nach; b.hoch = hoch; I.Stell(b); }
         /// Zieht Kreise um einen Punkt. nr verteilt mehrere auf der Bahn.
-        public static void Kreise(string art, Vector3 m, float weit, float hoch, float schnell, float anfang, float dauer, float g, Color c) { var b = Neu(art, m, g, c, dauer, Weise.Kreis); if (b == null) return; b.nach = new Vector3(weit, 0, 0); b.hoch = hoch; b.schnell = schnell; b.anfang = anfang; I.Stell(b); }
+        public static void Kreise(string art, Vector3 m, float weit, float hoch, float schnell, float anfang, float dauer, float g, Color c) { if (Funk.Dran) Netz.Neu(Post.TierKreis).S(art).V(m).F(weit).F(hoch).F(schnell).F(anfang).F(dauer).F(g).C(c).Lose(); using var _still = Funk.Still(); var b = Neu(art, m, g, c, dauer, Weise.Kreis); if (b == null) return; b.nach = new Vector3(weit, 0, 0); b.hoch = hoch; b.schnell = schnell; b.anfang = anfang; I.Stell(b); }
         /// Steht da und ruft
-        public static void Steht(string art, Vector3 p, Vector3 blick, float dauer, float g, Color c, bool ruft = true) { var b = Neu(art, p, g, c, dauer, Weise.Steht); if (b == null) return; b.nach = blick; I.Stell(b); if (ruft) b.w.Ruf(dauer * .85f); }
+        public static void Steht(string art, Vector3 p, Vector3 blick, float dauer, float g, Color c, bool ruft = true) { if (Funk.Dran) Netz.Neu(Post.TierSteht).S(art).V(p).V(blick).F(dauer).F(g).C(c).J(ruft).Lose(); using var _still = Funk.Still(); var b = Neu(art, p, g, c, dauer, Weise.Steht); if (b == null) return; b.nach = blick; I.Stell(b); if (ruft) b.w.Ruf(dauer * .85f); }
         void Stell(Bild b)
         {
             float l = Mathf.Clamp01(b.t / b.dauer); var t = b.w.transform; t.localScale = Vector3.one * Mathf.Max(.01f, b.g * Mathf.Min(1, Mathf.Min(b.t * 6, (b.dauer - b.t) * 5))); switch (b.weise)

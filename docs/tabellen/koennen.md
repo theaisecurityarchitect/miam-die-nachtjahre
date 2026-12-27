@@ -1639,7 +1639,7 @@
 | sturm | **Das zweite Ziel** | Geschosse springen nach dem letzten Treffer auf einen weiteren Feind über. Dafür richtest du 18 % weniger Schaden an. |
 | sturm | **Rastlos** | Solange du läufst, kehren Fähigkeiten 45 % schneller zurück. Dafür kehrt im Stehen keine Kraft zurück. |
 | licht | **Die Waage ruht** | Die Waage kippt nicht mehr. Dafür verlierst du an ihren Rändern in jeder Sekunde 2 % deines Lebens. |
-| licht | **Zwei Bäume** | Heilung über dein volles Leben hinaus wird zu einem Schild, bis zu 40 % deines Lebens. Dafür schützt dich deine Rüstung nur halb so gut. |
+| licht | **Zwei Flammen** | Heilung über dein volles Leben hinaus wird zu einem Schild, bis zu 40 % deines Lebens. Dafür schützt dich deine Rüstung nur halb so gut. |
 | eis | **Winterherz** | Treffer auf Feinde im Frost sind immer Volltreffer. Dafür triffst du alle anderen nie voll. |
 | eis | **Die vierte Strophe** | Jede vierte Fähigkeit kostet nichts und trifft 60 % härter. Dafür kehrt Kraft ein Drittel langsamer zurück. |
 | dunkel | **Blutpreis** | Fähigkeiten kosten Leben statt Kraft. Dafür richtest du ein Viertel mehr Schaden an. |

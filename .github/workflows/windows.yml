@@ -42,6 +42,20 @@ jobs:
           $f = (Select-String -Path probe\spiel.log -Pattern 'Exception|Crash!!!|shader is not supported').Count
           "Läuft nach 100 s: $lebt, Fehler im Protokoll: $f"
           if (-not $lebt -or $f -gt 0) { Select-String -Path probe\spiel.log -Pattern 'Exception|Crash|not supported' | Select-Object -First 20; exit 1 }
+      - name: Spielen zwei gemeinsam?
+        shell: pwsh
+        run: |
+          # Zwei Spiele auf diesem Rechner, verbunden über das Internet mit einem Code. Dazu der Fingerabdruck aller Hallen, er muss auf jedem System gleich sein.
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Nachtjahre.exe | Select-Object -First 1).FullName; $d = "$env:USERPROFILE\AppData\LocalLow\Miam"
+          function Datei($n) { Get-ChildItem $d -Recurse -Filter $n -ErrorAction SilentlyContinue | Select-Object -First 1 }
+          $h = Start-Process $exe -PassThru -ArgumentList '-batchmode','-nographics','-messlauf','hallen','-logFile',"$PWD\probe\hallen.log"; if (-not $h.WaitForExit(240000)) { Stop-Process $h }
+          $f = Datei 'netz-hallen.txt'; if (-not $f) { Get-Content probe\hallen.log -Tail 40; exit 1 }; Copy-Item $f.FullName probe; $soll = Get-Content Werkzeuge\hallen-fingerabdruck.txt; $ist = Get-Content $f.FullName; $anders = Compare-Object $soll $ist; "Hallen gleich wie auf dem Mac: $(-not $anders)"; if ($anders) { $anders | Format-Table | Out-String; exit 1 }
+          $w = Start-Process $exe -PassThru -ArgumentList '-batchmode','-nographics','-messlauf','wirt','-logFile',"$PWD\probe\wirt.log"; $code = $null
+          foreach ($i in 1..60) { Start-Sleep 2; $f = Datei 'netz-wirt.txt'; if ($f) { $m = Select-String -Path $f.FullName -Pattern 'Code ([A-Z0-9]{4,})'; if ($m) { $code = $m.Matches[0].Groups[1].Value; break } } }
+          if (-not $code) { 'kein Code'; Get-Content probe\wirt.log -Tail 40; exit 1 }
+          $g = Start-Process $exe -PassThru -ArgumentList '-batchmode','-nographics','-messlauf','gast',$code,'-logFile',"$PWD\probe\gast.log"; $null = $g.WaitForExit(180000); $null = $w.WaitForExit(60000)
+          $gut = $true; foreach ($n in 'netz-wirt.txt','netz-gast.txt') { "-- $n"; $f = Datei $n; if (-not $f) { $gut = $false; continue }; $z = Get-Content $f.FullName; $z -replace 'Code .*', 'Code …'; if ($z[-1] -ne 'ok') { $gut = $false } }
+          $e = Select-String -Path probe\wirt.log, probe\gast.log -Pattern 'Exception|Netz:'; $e | Select-Object -First 10; if (-not $gut -or $e) { exit 1 }
       - name: Erneuert sich das Spiel selbst?
         shell: pwsh
         run: |
@@ -69,6 +83,15 @@ jobs:
     timeout-minutes: 20
     env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", MARKE: "${{ inputs.fassung }}" }
     steps:
+      - uses: actions/checkout@v4
+      - name: Spielen zwei gemeinsam?
+        run: |
+          gh release download "$MARKE" -p Nachtjahre-Linux.tar.gz; mkdir netz; tar xzf Nachtjahre-Linux.tar.gz -C netz; E="$PWD/netz/Nachtjahre/Nachtjahre.x86_64"; finde() { find "$HOME/.config/unity3d" -name "$1" 2>/dev/null | head -1; }
+          timeout 240 "$E" -batchmode -nographics -messlauf hallen -logFile hallen.log || true; diff Werkzeuge/hallen-fingerabdruck.txt "$(finde netz-hallen.txt)"; echo "Hallen gleich wie auf dem Mac"
+          timeout 240 "$E" -batchmode -nographics -messlauf wirt -logFile wirt.log & for i in $(seq 60); do sleep 2; C=$(grep -oE "Code [A-Z0-9]{4,}" "$(finde netz-wirt.txt)" 2>/dev/null | cut -c6-); [ -n "$C" ] && break; done; test -n "$C"
+          timeout 200 "$E" -batchmode -nographics -messlauf gast "$C" -logFile gast.log || true; wait || true
+          for n in wirt gast; do echo "-- $n"; sed 's/Code .*/Code …/' "$(finde netz-$n.txt)"; done; grep -aE "Exception|Netz:" wirt.log gast.log | head || true
+          for n in wirt gast; do test "$(tail -1 "$(finde netz-$n.txt)")" = ok; done; rm -rf netz "$HOME/.config/unity3d"
       - name: Startet das Spiel, und erneuert es sich selbst?
         run: |
           gh release download "$MARKE" -p Nachtjahre-Linux.tar.gz; mkdir "ein Ordner"; tar xzf Nachtjahre-Linux.tar.gz -C "ein Ordner"; O="$PWD/ein Ordner/Nachtjahre"; P="$PWD/Nachtjahre-Linux.tar.gz"

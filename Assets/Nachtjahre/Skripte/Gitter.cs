@@ -64,11 +64,11 @@ namespace Nachtjahre
         }
 
         /// Breitensuche vom Ziel aus; danach kennt jede Zelle in der Nähe ihren Abstand.
-        public void Stroeme(Vector3 ziel, int weite)
+        readonly List<Vector3> eins = new(1) { default }; public void Stroeme(Vector3 ziel, int weite) { eins[0] = ziel; Stroeme(eins, weite); }
+        /// Von mehreren Zielen zugleich: jede Zelle kennt den Weg zum nächsten.
+        public void Stroeme(List<Vector3> ziele, int weite)
         {
-            stempel++; int kopf = 0, ende = 0, s = Index(ziel);
-            if (!frei[s]) return;
-            schlange[ende++] = s; marke[s] = stempel; feld[s] = 0;
+            stempel++; int kopf = 0, ende = 0; foreach (var ziel in ziele) { int s = Index(ziel); if (!frei[s] || marke[s] == stempel) continue; schlange[ende++] = s; marke[s] = stempel; feld[s] = 0; }
             while (kopf < ende)
             {
                 int i = schlange[kopf++], d = feld[i] + 1; if (d > weite) break; int x = i % B, y = i / B;

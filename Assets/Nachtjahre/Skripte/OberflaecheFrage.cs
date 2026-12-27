@@ -43,7 +43,7 @@ namespace Nachtjahre
         public void Antworte(int n) { var f = frage; if (f == null) return; frage = null; if (offen == "Frage") Schliesse(); f.wahl(Mathf.Clamp(n, 0, f.antworten.Length - 1)); }
 
         /// Wie Erzaehle. Fehlt die Aufnahme, bleibt der Text so lange stehen, wie man zum Lesen braucht.
-        public void Lies(string ton, string text) { Erzaehle(ton, text); if (spruchT < 3.9f) spruchT = Lesezeit(ton, text); }
+        public void Lies(string ton, string text) { if (Funk.Allen) Netz.Neu(Post.Lies).S(ton).S(text).Fest(); Erzaehle(ton, text); if (spruchT < 3.9f) spruchT = Lesezeit(ton, text); }
         public static float Lesezeit(string ton, string text) => Mathf.Max(Ton.Laenge(ton), text.Length / 15f);
     }
 }

@@ -109,7 +109,7 @@
 | 102 | Handauflegen | Licht | +8 % Heilwirkung |
 | 103 | Goldstaub | Licht | +8 % Lichtschaden |
 | 104 | Lied am Bett | Licht | +1 Leben je Sekunde |
-| 105 | **Zwei Bäume** | Licht |  |
+| 105 | **Zwei Flammen** | Licht |  |
 | 106 | Eisblume | Eis | +10 % Eisschaden |
 | 107 | Dünnes Eis | Eis | +10 % Volltreffer-Schaden |
 | 108 | **Kristallhalle** | Eis | +20 % Eisschaden, +15 % Volltreffer-Schaden |

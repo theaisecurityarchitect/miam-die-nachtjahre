@@ -7,19 +7,19 @@ namespace Nachtjahre
     {
         Vector3 gehoert; bool ratlos;
         /// Zieht den Helden zu einem Punkt. Wer gerade rollt, ist nicht zu halten.
-        protected void Zerre(Vector3 ziel, float dauer) => Spiel.I.Jeden(dauer, dt => { if (!this || Sp.tot || Sp.Unverwundbar) return; var z = ziel - Sp.transform.position; z.y = 0; if (z.magnitude > .3f) Sp.transform.position = G.Bewege(Sp.transform.position, z.normalized * Mathf.Min(z.magnitude, 30 * dt), Sp.radius); });
-        /// Eine gerade Bahn, an deren Ende ein Haken sitzt. Gibt zurück, ob sie den Helden gefasst hat.
-        protected bool Kette(Vector3 von, Vector3 r, float weit, float halb)
+        protected void Zerre(Kaempe k, Vector3 ziel, float dauer) => Spiel.I.Jeden(dauer, dt => { if (!this || !k || k.tot || k.Unverwundbar) return; var z = ziel - k.transform.position; z.y = 0; if (z.magnitude > .3f) k.Schub(z.normalized * Mathf.Min(z.magnitude, 30 * dt)); });
+        /// Eine gerade Bahn, an deren Ende ein Haken sitzt. Gibt zurück, wen sie gefasst hat.
+        protected Kaempe Kette(Vector3 von, Vector3 r, float weit, float halb)
         {
-            Ton.Spiele("Kettenwurf", von, .8f); Wirkung.Band(von + Vector3.up * 1.2f, von + r * weit + Vector3.up * .9f, .09f, new Color(.75f, .72f, .68f), .4f); for (float s = 1; s < weit; s += 1.1f) Wirkung.Funken(von + r * s + Vector3.up, new Color(1f, .82f, .6f), 1, 2); var z = Sp.transform.position - von; z.y = 0; float l = Vector3.Dot(z, r);
-            return l > 0 && l < weit + .4f && Mathf.Abs(Vector3.Dot(z, Vector3.Cross(Vector3.up, r))) < halb + .3f && !Sp.Unverwundbar && !Sp.tot;
+            Ton.Spiele("Kettenwurf", von, .8f); Wirkung.Band(von + Vector3.up * 1.2f, von + r * weit + Vector3.up * .9f, .09f, new Color(.75f, .72f, .68f), .4f); for (float s = 1; s < weit; s += 1.1f) Wirkung.Funken(von + r * s + Vector3.up, new Color(1f, .82f, .6f), 1, 2);
+            Kaempe wer = null; float vorn = weit + .4f; Jeder(() => { var z = Sp.transform.position - von; z.y = 0; float l = Vector3.Dot(z, r); if (l > 0 && l < vorn && Mathf.Abs(Vector3.Dot(z, Vector3.Cross(Vector3.up, r))) < halb + .3f && !Sp.Unverwundbar) { vorn = l; wer = Sp; } }); return wer;
         }
         protected float Freiweit(Vector3 von, Vector3 r, float weit) { float s = 1; while (s < weit && G.Frei(von + r * s)) s += .5f; return s; }
 
         bool Kettenwurf(Vector3 r, float ab, bool sicht)
         {
             if (!sicht || pause > 0 || ab > d.reichweite) return false; pause = d.takt * Random.Range(1f, 1.3f); tatT = 1.35f; const float Vor = .62f, Halb = .42f; if (Fehlt()) r = Quaternion.Euler(0, Random.Range(-25, 25), 0) * r; var von = transform.position; float weit = Freiweit(von, r, d.reichweite + 1); figur.Tat("Rufen", Vor + .2f); Wirkung.Zeichne(Zeichen.Warnbahn, von + r * weit / 2, Halb, Rotwarn, Vor, Quaternion.LookRotation(r).eulerAngles.y, 0, weit / 2);
-            Spiel.I.Spaeter(Vor, () => { if (!Kann) return; figur.Tat("Stoss", .4f); if (!Kette(von, r, weit, Halb)) return; Spiel.I.ui.Zahl(Sp.Brust + Vector3.up * .8f, "herangezogen", new Color(1f, .8f, .5f), false); Verletze(.6f, Vector3.zero); Zerre(von + r * 1.7f, .3f); Spiel.I.Spaeter(.5f, () => { if (Kann) Hieb(r); }); }); return true;
+            Spiel.I.Spaeter(Vor, () => { if (!Kann) return; figur.Tat("Stoss", .4f); var wer = Kette(von, r, weit, Halb); if (!wer) return; Spiel.I.ui.Zahl(wer.Brust + Vector3.up * .8f, "herangezogen", new Color(1f, .8f, .5f), false); Fuer(wer, () => Verletze(.6f, Vector3.zero)); Zerre(wer, von + r * 1.7f, .3f); Spiel.I.Spaeter(.5f, () => { if (Kann) Hieb(r); }); }); return true;
         }
 
         /// Drei Balken über dem Helden. Was herunterkommt, fragt nicht, zu wem man gehört.
@@ -45,7 +45,7 @@ namespace Nachtjahre
     {
         /// Der Drache selbst, einmal quer über den Platz. frueh: wie weit vor der Mitte er zu speien beginnt.
         public static void Vorbeiflug(Vector3 ueber, Vector3 richtung, float g, float dauer, float hoch)
-        {
+        { if (Funk.Dran) Netz.Neu(Post.Vorbeiflug).V(ueber).V(richtung).F(g).F(dauer).F(hoch).Fest(); using var _still = Funk.Still();
             var o = new GameObject("Vorbeiflug"); o.transform.SetParent(Spiel.I.hallen.transform, false); var d = Baue(o.transform, g, new Color(1f, .52f, .16f) * 2); d.Lege(Lage.Fliegt, true); d.spreiz = 1; d.Speie(dauer); richtung.y = 0; richtung.Normalize(); const float Weit = 24; float s = -Weit; o.transform.rotation = Quaternion.LookRotation(richtung); o.transform.position = ueber + richtung * s + Vector3.up * hoch; Ton.Spiele("Fluegel", ueber, .9f);
             Spiel.I.Jeden(dauer, dt => { if (!o) return; s += dt * Weit * 2 / dauer; float k = s / Weit; o.transform.position = ueber + richtung * s + Vector3.up * (hoch + 5 * k * k); }); Spiel.I.Spaeter(dauer + .1f, () => { if (o) Destroy(o); });
         }
@@ -56,7 +56,7 @@ namespace Nachtjahre
     {
         Vector3 r, quer; float halb, lang, t, takt, schaden; Hallen h;
         public static Brandstreifen Lege(Vector3 m, Vector3 r, float halb, float lang, float dauer, float schaden)
-        {
+        { if (Funk.Dran) Netz.Neu(Post.Brand).V(m).V(r).F(halb).F(lang).F(dauer).F(schaden).Fest(); using var _still = Funk.Still();
             var o = new GameObject("Brandstreifen"); o.transform.SetParent(Spiel.I.hallen.transform, false); o.transform.position = m; var b = o.AddComponent<Brandstreifen>(); b.r = r; b.quer = Vector3.Cross(Vector3.up, r); b.halb = halb; b.lang = lang; b.t = dauer; b.schaden = schaden; b.h = Spiel.I.hallen; b.takt = .6f;
             Wirkung.Zeichne(Zeichen.Warnbahn, m, halb, new Color(1f, .34f, .08f), dauer, Quaternion.LookRotation(r).eulerAngles.y, 0, lang); int n = Mathf.Clamp(Mathf.RoundToInt(lang / 3), 1, 4); for (int i = 0; i < n; i++) { var p = m + r * ((i + .5f) / n * 2 - 1) * lang; if (!b.h.gitter.Frei(p)) continue; Wirkung.Flamme(o.transform, p - m + Vector3.up * .2f, 1.5f); var l = new GameObject("Schein").AddComponent<Light>(); l.transform.SetParent(o.transform, false); l.transform.localPosition = p - m + Vector3.up * 1.8f; l.type = LightType.Point; l.color = new Color(1f, .50f, .20f); l.intensity = 34; l.range = 9; } return b;
         }

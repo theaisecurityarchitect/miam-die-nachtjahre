@@ -26,7 +26,7 @@ namespace Nachtjahre
         readonly Dictionary<string, Material> stoffe = new();
         public static Figur Zieh(string n, Transform eltern, bool gefaerbt = true)
         {
-            var v = Gestalten.Vorlage(n, out var farbe); var f = Instantiate(v, eltern).GetComponent<Figur>(); if (!gefaerbt || farbe == "") return f;
+            var v = Gestalten.Vorlage(n, out var farbe); var f = Instantiate(v, eltern).GetComponent<Figur>(); f.Kammer = n; if (!gefaerbt || farbe == "") return f;
             var h = Spiel.I.hallen.gameObject; if (!h.TryGetComponent<Kleiderkammer>(out var k)) k = h.AddComponent<Kleiderkammer>();
             if (!k.stoffe.TryGetValue(n, out var m)) { var puppe = Instantiate(v, h.transform).GetComponent<Figur>(); puppe.name = "Schnittpuppe " + n; puppe.Hausfarbe(Daten.Farbe(farbe)); foreach (var r in puppe.GetComponentsInChildren<Renderer>()) if (r.name == "Kleidung") m = r.sharedMaterial; puppe.gameObject.SetActive(false); k.stoffe[n] = m; }
             if (m) foreach (var r in f.GetComponentsInChildren<Renderer>()) if (r.name == "Kleidung") r.sharedMaterial = m; return f;

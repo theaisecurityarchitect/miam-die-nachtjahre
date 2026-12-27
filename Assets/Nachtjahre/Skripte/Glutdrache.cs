@@ -17,7 +17,7 @@ namespace Nachtjahre
         readonly Vector3[] p = new Vector3[Glieder], v = new Vector3[Glieder * (Seiten + 1)], n = new Vector3[Glieder * (Seiten + 1)]; Mesh leib; MeshRenderer haut; readonly MeshRenderer[] teile = new MeshRenderer[3]; Transform kopf, links, rechts; MeshRenderer schatten; MaterialPropertyBlock mpb;
         float alter, da, soll = 1, dauer, phase, glut = 1, fahrt; Color c; Action<Glutdrache, float> bahn; Vector3 vor;
         /// Wohin der Kopf will, wie groß er ist, wie weit die Schwingen angelegt sind
-        public Vector3 Ort; public float Gross, Falten, Schlag = 1; public Vector3 Maul => p[0] + vor * .55f * Gross; public Vector3 Vorn => vor;
+        public Vector3 Ort; public float Gross, Falten, Schlag = 1; public Vector3 Maul => p[0] + vor * .55f * Gross; public Vector3 Vorn => vor; public Color Farbe => c;
 
         // ------------------------------------------------------------ Bauen
         public static MeshRenderer Teil(Transform an, string form, Vector3 ort, Quaternion lage, Vector3 gross, Material m) { var o = new GameObject(form); o.transform.SetParent(an, false); o.transform.localPosition = ort; o.transform.localRotation = lage; o.transform.localScale = gross; o.AddComponent<MeshFilter>().sharedMesh = Koerper.Netz(form); var r = o.AddComponent<MeshRenderer>(); r.sharedMaterial = m; r.shadowCastingMode = ShadowCastingMode.Off; r.receiveShadows = false; return r; }
@@ -36,11 +36,11 @@ namespace Nachtjahre
         // ------------------------------------------------------------ Fertige Flüge
         /// Kommt, fliegt über alles hinweg, ist fort. frueh: Anteil der Strecke, der schon hinter ihm liegt.
         public static Glutdrache Fliege(Vector3 a, Vector3 b, float hoch, float dauer, float gross, Color c, float frueh = 0, float glueht = 0)
-        {
+        { if (Funk.Dran) Netz.Neu(Post.Glutflug).V(a).V(b).F(hoch).F(dauer).F(gross).C(c).F(frueh).F(glueht).Lose(); using var _still = Funk.Still();
             if (!Spiel.I.hallen) return null; var d = Baue(Vector3.Lerp(a, b, frueh) + Vector3.up * (hoch + 2), b - a, gross, c, dauer * (1 - frueh)); d.da = .5f; d.bahn = (x, t) => { float u = Mathf.Clamp01(frueh + t / dauer), k = 2 * u - 1; x.Ort = Vector3.Lerp(a, b, u) + Vector3.up * (hoch + 2.4f * k * k); x.Schlag = 1 - .6f * Mathf.Clamp01(1.4f - 3 * Mathf.Abs(k)); if (glueht > 0 && Mathf.Abs(k) < glueht && Random.value < Time.deltaTime * 70) Pracht.Teile(0, x.Maul, x.c, 2, .2f, 1.1f, .55f, x.vor * 5 + Vector3.down * 9, .8f); }; return d;
         }
         public static Glutdrache Kreise(Transform um, float weit, float hoch, float tempo, float anfang, float dauer, float gross, Color c)
-        {
+        { if (Funk.Dran) Netz.Neu(Post.Glutkreis).U(Funk.Nr(um)).F(weit).F(hoch).F(tempo).F(anfang).F(dauer).F(gross).C(c).Lose(); using var _still = Funk.Still();
             Vector3 Bei(float a) => new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * weit; if (!Spiel.I.hallen) return null; var m = um.position; var d = Baue(m + Bei(anfang) + Vector3.up * (hoch + 1.5f), Bei(anfang + 1.57f * Mathf.Sign(tempo)), gross, c, dauer); d.bahn = (x, t) => { if (um) m = um.position; x.Ort = m + Bei(anfang + tempo * t) + Vector3.up * (hoch + 1.5f * Mathf.Max(0, 1 - t * 3) + .25f * Mathf.Sin(t * 5 + anfang)); }; return d;
         }
 

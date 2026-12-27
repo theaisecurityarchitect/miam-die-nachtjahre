@@ -6,11 +6,14 @@ namespace Nachtjahre
     public abstract class Tier : MonoBehaviour
     {
         protected float g, atem, biss, bissD = 1, duck, duckD = 1, blitz, todT; protected bool tot; protected MeshRenderer[] rs; MaterialPropertyBlock mpb; protected Color glut;
-        public abstract float Hoehe { get; }
+        public abstract float Hoehe { get; } public float Gross => g; public Color Glut => glut;
         static readonly int Em = Shader.PropertyToID("_EmissionColor"), Gr = Shader.PropertyToID("_BaseColor");
         protected virtual float Rand => g < .6f ? .055f : .02f;
         protected void Faerbe(float b) { mpb ??= new MaterialPropertyBlock(); foreach (var r in rs) for (int k = 0; k < r.sharedMaterials.Length; k++) { var m = r.sharedMaterials[k]; r.GetPropertyBlock(mpb, k); mpb.SetColor(Em, (m.name.EndsWith("Glut") ? glut * 3.4f : glut * Rand) + Color.white * b * .9f); mpb.SetColor(Gr, m.GetColor(Gr) + Color.white * b * .5f); r.SetPropertyBlock(mpb, k); } }
-        public void Blitz() => blitz = 1; public void Biss(float t) { biss = bissD = t; } public void Ducke(float t) { duck = duckD = t; } public void Stirb() { tot = true; todT = 0; }
+        /// Unter dieser Nummer sehen die Mitspieler, was das Tier tut. 0 = niemand sieht zu.
+        [System.NonSerialized] public ushort kennung; internal void Sage(int was, float t = 0) { if (kennung != 0 && Netz.Zuhoerer) Netz.Neu(Post.TierTat).U(kennung).B(was).F(t).Fest(); }
+        public virtual void Hoere(int was, float t) { if (was == 1) Biss(t); else if (was == 2) Ducke(t); }
+        public void Blitz() => blitz = 1; public void Biss(float t) { Sage(1, t); biss = bissD = t; } public void Ducke(float t) { Sage(2, t); duck = duckD = t; } public void Stirb() { tot = true; todT = 0; }
         protected static Transform T(string n, Bestand.Teil m, Transform p) { var q = new GameObject(n); q.transform.SetParent(p, false); q.AddComponent<MeshFilter>().sharedMesh = m.mesh; q.AddComponent<MeshRenderer>().sharedMaterials = m.stoffe; return q.transform; }
         /// Zählt die Uhren weiter. bk: Bisskurve 0..1..0, dk: wie tief es sich duckt.
         protected void Takt(float dt, out float bk, out float dk) { atem += dt; if (blitz > 0) { blitz = Mathf.Max(0, blitz - dt * 7); Faerbe(blitz); } if (biss > 0) biss -= dt; if (duck > 0) duck -= dt; bk = biss > 0 ? Mathf.Sin((1 - biss / bissD) * Mathf.PI) : 0; dk = duck > 0 ? Mathf.Clamp01((duckD - duck) * 5) : 0; if (tot) todT = Mathf.Min(1, todT + dt * 2.5f); }

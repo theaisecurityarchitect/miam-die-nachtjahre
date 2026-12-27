@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -37,7 +38,7 @@ namespace Nachtjahre
         /// Maltaruin legt eine Bahn aus Feuer. Erst die Warnung, dann der Schatten, dann sie. Was darunter steht, brennt, gleich auf welcher Seite es kämpft.
         public void Drachenstrich(Vector3 m, Vector3 r, float halb, float lang, float vor, float brennt, float schaden, Action dann = null, float gross = 1.7f)
         {
-            var quer = Vector3.Cross(Vector3.up, r); var h = hallen; Wirkung.Zeichne(Zeichen.Warnbahn, m, halb, new Color(1f, .24f, .10f), vor, Quaternion.LookRotation(r).eulerAngles.y, 0, lang); Ton.Spiele("DracheRuf", m + Vector3.up * 6, .55f); Spaeter(Mathf.Max(0, vor - .55f), () => { if (hallen == h && h) Drache.Vorbeiflug(m, r, gross, 1.5f, 6.5f); }); bool traf = false;
+            var quer = Vector3.Cross(Vector3.up, r); var h = hallen; Wirkung.Zeichne(Zeichen.Warnbahn, m, halb, new Color(1f, .24f, .10f), vor, Quaternion.LookRotation(r).eulerAngles.y, 0, lang); Ton.Spiele("DracheRuf", m + Vector3.up * 6, .55f); Spaeter(Mathf.Max(0, vor - .55f), () => { if (hallen == h && h) Drache.Vorbeiflug(m, r, gross, 1.5f, 6.5f); }); bool alle = Funk.Jetzt == Funk.Kreis.Welt; var traf = new HashSet<Kaempe>();
             Spaeter(vor, () =>
             {
                 if (hallen != h || !h || Gegner.Alle.Exists(g => g is Stillenherr && g.friedlich)) return; Ton.Spiele("DracheFeuer", m); Wackle(.55f); const float Lauf = .42f; int n = Mathf.CeilToInt(lang * 2 / 1.7f); for (int i = 0; i < n; i++)
@@ -46,7 +47,7 @@ namespace Nachtjahre
                     {
                         if (hallen != h || !h) return; var o = m + r * s; for (float b = -halb + .6f; b < halb; b += 1.3f) { var f = o + quer * b; if (!h.gitter.Frei(f)) continue; Wirkung.Glut(f + Vector3.up * .5f, new Color(1f, .48f, .14f), 3, .5f, 1.7f, .6f, 3); if (Random.value < .4f) Wirkung.Rauch(f + Vector3.up, new Color(.10f, .07f, .06f, .5f), 1, .4f, 2, 1.4f); }
                         bool Da(Vector3 p) { p -= o; p.y = 0; return Mathf.Abs(Vector3.Dot(p, r)) < 1.1f && Mathf.Abs(Vector3.Dot(p, quer)) < halb + .15f; }
-                        if (!traf && !spieler.tot && !spieler.Unverwundbar && Da(spieler.transform.position)) { traf = true; spieler.Treffe(new Schlag { schaden = schaden, element = "feuer", zustand = .8f, stoss = r * 5 }); } foreach (var g in Gegner.Alle.ToArray()) if (g.wach && !g.tot && !g.friedlich && g is not Endgegner && Da(g.transform.position)) g.Treffe(new Schlag { schaden = spieler.Grundschaden * 3, element = "feuer", zustand = 1, stoss = r * 6 });
+                        foreach (var k in Kaempe.Alle.ToArray()) if ((alle || k == spieler) && !k.tot && !(k == spieler && spieler.Unverwundbar) && Da(k.transform.position) && traf.Add(k)) k.Treffe(new Schlag { schaden = schaden, element = "feuer", zustand = .8f, stoss = r * 5 }); foreach (var g in Gegner.Alle.ToArray()) if (g.wach && !g.tot && !g.friedlich && g is not Endgegner && Da(g.transform.position)) g.Treffe(new Schlag { schaden = spieler.Grundschaden * 3, element = "feuer", zustand = 1, stoss = r * 6 });
                     });
                 }
                 dann?.Invoke();
@@ -78,7 +79,7 @@ namespace Nachtjahre
             "Sie steht zwischen vierzig anderen, und alle hängen an derselben Kette. „Du hast das Feuer angezündet“, sagt sie. „Hier fliegt sie jetzt nicht mehr. Aber dort drüben fliegt sie, und da sind unsere Kinder.“ Der Schlüssel hängt am Gürtel einer toten Vögtin. Wenn die Kette fällt, hört es die ganze Mauer.",
             new[] { "Die Kette lösen", "Erst die Feste nehmen" }, (b, n) =>
             {
-                if (n == 0) { held.Merke("knechte_befreit"); ui.Lies("Stimme Knechte1", "Die Kette fällt, und es klingt wie eine Glocke. Vierzig laufen los, und jeder trägt jemanden. „Unter dem Berg kennen wir jeden Balken“, sagt die Frau. „Falls du einmal dorthin musst.“"); Ton.Spiele("Kettenzug", b.transform.position); foreach (var g in Gegner.Alle.ToArray()) if (g.d.id == "mauerknecht" && !g.anfuehrer) g.LassLos(); var o = b.transform.position; b.Geh(-spieler.blick, true); Spaeter(1.6f, () => { if (InHalle && !spieler.tot) Hinterhalt(o); }); }
+                if (n == 0) { held.Merke("knechte_befreit"); ui.Lies("Stimme Knechte1", "Die Kette fällt, und es klingt wie eine Glocke. Vierzig laufen los, und jeder trägt jemanden. „Unter dem Berg kennen wir jeden Balken“, sagt die Frau. „Falls du einmal dorthin musst.“"); Ton.Spiele("Kettenzug", b.transform.position); foreach (var g in Gegner.Alle.ToArray()) if (g.d.id == "mauerknecht" && !g.anfuehrer) g.LassLos(); var o = b.transform.position; b.Geh(-spieler.blick, true); Spaeter(1.6f, () => { if (InHalle && !Kaempe.AlleTot) Hinterhalt(o); }); }
                 else { held.Merke("knechte_gelassen"); ui.Lies("Stimme Knechte2", "Sie nickt, als hätte sie nichts anderes erwartet. Als du später zurücksiehst, ist die Kette leer und die Mauer schwarz. Vielleicht hat ein anderer den Schlüssel gefunden."); Fund.Wirf(Beute.Wuerfle(Beutestufe + 1, 1.5f + Fundglueck, 2), b.transform.position); b.Verschwinde(); }
             });
         void Zwoelf(Schrein s) => Rufe("Neunzehnter", "Stehen", s, "Jemand hat die Lampe gesehen", "Mit dem Neunzehnten sprechen", "Zwölf im Dunkeln",

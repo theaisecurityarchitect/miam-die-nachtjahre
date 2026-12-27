@@ -46,7 +46,7 @@ namespace Nachtjahre
         MeshRenderer r; MaterialPropertyBlock mpb; float t, lauf, dauer, lang; Color c;
         /// lauf: wie lange sie braucht, bis sie ganz da ist. breit: Faktor auf die Breite
         public static void Lege(string form, Vector3 p, Vector3 richtung, float lang, float breit, Color c, float lauf, float dauer, float spaeter = 0)
-        {
+        { if (Funk.Dran) Netz.Neu(Post.Glutbahn).S(form).V(p).V(richtung).F(lang).F(breit).C(c).F(lauf).F(dauer).F(spaeter).Lose(); using var _still = Funk.Still();
             if (!Spiel.I.hallen) return; richtung.y = 0; if (richtung.sqrMagnitude < .01f) richtung = Vector3.forward; p.y = .03f + Random.value * .012f; var o = new GameObject("Glutbahn"); o.transform.SetParent(Spiel.I.hallen.transform, false); o.transform.SetPositionAndRotation(p, Quaternion.LookRotation(richtung)); o.transform.localScale = new Vector3(breit, Mathf.Min(1.4f, breit), lang); var b = o.AddComponent<Glutbahn>(); o.AddComponent<MeshFilter>().sharedMesh = Koerper.Netz(form); b.r = o.AddComponent<MeshRenderer>(); b.r.sharedMaterial = Glutdrache.Stoff; b.r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; b.r.receiveShadows = false; b.mpb = new MaterialPropertyBlock(); b.lang = lang; b.lauf = Mathf.Max(.05f, lauf); b.dauer = dauer; b.c = c; b.t = -spaeter; b.Zeige();
         }
         void Zeige() { float rest = dauer - t; var f = c; f.a = Mathf.Clamp01(rest * 1.2f); Glutdrache.Setze(r, mpb, f, 4, Mathf.Clamp01(t / lauf), Mathf.Clamp01(rest / Mathf.Max(.6f, dauer * .35f)), lang); }

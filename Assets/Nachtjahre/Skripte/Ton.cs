@@ -14,7 +14,7 @@ namespace Nachtjahre
         }
         AudioSource Quelle(float raum) { var g = new GameObject("Quelle"); g.transform.SetParent(transform, false); var q = g.AddComponent<AudioSource>(); q.playOnAwake = false; q.spatialBlend = raum; q.minDistance = 9; q.maxDistance = 45; q.rolloffMode = AudioRolloffMode.Linear; q.dopplerLevel = 0; return q; }
         public static void Spiele(string name, Vector3 p, float laut = 1)
-        {
+        { if (Funk.Fein) Netz.Neu(Post.Ton).S(name).V(p).F(laut).Lose(); using var _still = Funk.Still();
             if (!i || !i.plan.TryGetValue(name, out var e) || e.k.clips.Length == 0 || Time.unscaledTime - e.zuletzt < .045f) return; i.plan[name] = (e.k, Time.unscaledTime); AudioSource q = null; for (int k = 0; k < i.quellen.Count; k++) { var c = i.quellen[(i.n + k) % i.quellen.Count]; if (!c.isPlaying) { q = c; break; } } if (!q) return; i.n++;
             q.transform.position = p; q.clip = e.k.clips[Random.Range(0, e.k.clips.Length)]; q.pitch = Random.Range(.93f, 1.07f); q.volume = laut * e.k.laut * LautKlang; q.Play();
         }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Nachtjahre
@@ -61,7 +62,7 @@ namespace Nachtjahre
             if (!getarnt) { if (offenT > 0 || pause > 0 || ab < 1.6f) return false; Tarne(true); Ton.Spiele("Schleier", transform.position, .4f); pause = d.takt * Random.Range(.5f, .8f); return true; }
             var p = transform.position; if (Random.value < dt * 5) Wirkung.Rauch(p + Vector3.up * .15f, new Color(.06f, .05f, .10f, .55f), 1, .2f, .8f, .8f); if (ab > 4.5f) transform.position = G.Bewege(p, Weg(p, r, sicht, ab) * d.tempo * 1.25f * dt, radius * .8f);
             if (pause > 0 || !sicht || ab > 9) return true; pause = d.takt; tatT = 1.75f; const float Vor = .65f; var hin = Sp.transform.position - Sp.blick * 1.6f; if (!G.Frei(hin)) hin = Sp.transform.position - r * 1.6f; hin = G.Schiebe(hin, .45f); Wirkung.Zeichne(Zeichen.Warnkreis, hin, 1.9f, Rotwarn, Vor); Wirkung.Rauch(hin + Vector3.up * .5f, new Color(.05f, .04f, .08f, .7f), 6, .5f, 1.2f); Ton.Spiele("Schleier", hin, .5f);
-            Spiel.I.Spaeter(Vor, () => { if (!Handelt || Sp.tot || !getarnt) return; transform.position = hin; Umsehen(Sp.transform.position - hin); transform.rotation = Quaternion.LookRotation(blick); Tarne(false); figur.Tat("Stoss", .5f); Ton.Spiele("Sprung", hin, .6f); Wirkung.Zeichne(Zeichen.Hieb, hin, 2.2f, Farbe * 1.5f, .25f, transform.eulerAngles.y, 120); var z = Sp.transform.position - hin; z.y = 0; if (z.magnitude < 2.3f && !Sp.Unverwundbar) Verletze(1.5f, blick * 4); }); return true;
+            Spiel.I.Spaeter(Vor, () => { if (!Handelt || Sp.tot || !getarnt) return; transform.position = hin; Umsehen(Sp.transform.position - hin); transform.rotation = Quaternion.LookRotation(blick); Tarne(false); figur.Tat("Stoss", .5f); Ton.Spiele("Sprung", hin, .6f); Wirkung.Zeichne(Zeichen.Hieb, hin, 2.2f, Farbe * 1.5f, .25f, transform.eulerAngles.y, 120); Jeder(() => { var z = Sp.transform.position - hin; z.y = 0; if (z.magnitude < 2.3f && !Sp.Unverwundbar) Verletze(1.5f, blick * 4); }); }); return true;
         }
 
         // ------------------------------------------------------------ Hinter dem Schild
@@ -70,8 +71,8 @@ namespace Nachtjahre
         {
             if (sicht && pause <= 0 && ab < 5.2f && Vector3.Angle(blick, r) < 30)
             {
-                pause = d.takt * Random.Range(1f, 1.3f); const float Vor = .6f, Weit = 5; tatT = Vor + .3f + 1.5f; var s = blick; var von = transform.position; figur.Lauf("Schild"); Wirkung.Zeichne(Zeichen.Warnbahn, von + s * Weit / 2, 1.0f, Rotwarn, Vor, Quaternion.LookRotation(s).eulerAngles.y, 0, Weit / 2); bool traf = false;
-                Spiel.I.Spaeter(Vor, () => { if (!Kann) return; figur.Tat("Schildsturm", .5f); Ton.Spiele("Sprung", transform.position, .7f); Spiel.I.Jeden(.28f, q => { if (!Kann) return; transform.position = G.Bewege(transform.position, s * Weit / .28f * q, radius * .8f); if (!traf && (Sp.transform.position - transform.position).magnitude < 1.6f && !Sp.Unverwundbar) { traf = true; Verletze(1.25f, s * 11); Spiel.I.Wackle(.3f); } }); });
+                pause = d.takt * Random.Range(1f, 1.3f); const float Vor = .6f, Weit = 5; tatT = Vor + .3f + 1.5f; var s = blick; var von = transform.position; figur.Lauf("Schild"); Wirkung.Zeichne(Zeichen.Warnbahn, von + s * Weit / 2, 1.0f, Rotwarn, Vor, Quaternion.LookRotation(s).eulerAngles.y, 0, Weit / 2); var traf = new HashSet<Kaempe>();
+                Spiel.I.Spaeter(Vor, () => { if (!Kann) return; figur.Tat("Schildsturm", .5f); Ton.Spiele("Sprung", transform.position, .7f); Spiel.I.Jeden(.28f, q => { if (!Kann) return; transform.position = G.Bewege(transform.position, s * Weit / .28f * q, radius * .8f); Jeder(() => { if (!traf.Contains(Sp) && (Sp.transform.position - transform.position).magnitude < 1.6f && !Sp.Unverwundbar) { traf.Add(Sp); Verletze(1.25f, s * 11); Spiel.I.Wackle(.3f); } }); }); });
                 Spiel.I.Spaeter(Vor + .32f, () => { if (!Handelt) return; offenT = 1.6f; figur.Lauf("Lauern"); Spiel.I.ui.Zahl(Brust + Vector3.up * .7f, "offen", Offenfarbe, false); }); return true;
             }
             var p = transform.position; blick = Vector3.Slerp(blick, sicht ? r : Weg(p, r, sicht, ab), dt * 2.4f); if (blick.sqrMagnitude < .01f) blick = r; var v = ab > 2.2f ? Weg(p, r, sicht, ab) : Vector3.zero; v = (v + Abstand(p)) * d.tempo * TempoFaktor * (blendT > 0 ? .5f : 1); transform.position = G.Bewege(p, v * dt + Rueckstoss(dt), radius * .8f); Dreh(dt); if (v.magnitude > .7f) figur.Lauf("Gehen", Mathf.Clamp(v.magnitude / 1.9f, .6f, 1.7f)); else figur.Lauf("Schild"); return true;

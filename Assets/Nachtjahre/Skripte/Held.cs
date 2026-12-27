@@ -52,7 +52,7 @@ namespace Nachtjahre
         }
         public void Speichern()
         {
-            if (platz == 0) platz = Platz; var f = Pfad(platz); ort = Gebiet.id; ortStrecke = Strecke; var tmp = f + ".neu"; File.WriteAllText(tmp, JsonUtility.ToJson(this, true));
+            if (platz == 0) platz = Platz; var f = Pfad(platz); var tmp = f + ".neu"; MitEigenem(() => { ort = Gebiet.id; ortStrecke = Strecke; File.WriteAllText(tmp, JsonUtility.ToJson(this, true)); });
             // Unter Windows hält ein Virenscanner die Datei manchmal kurz fest. Dann noch zweimal versuchen und zuletzt kopieren: erst die Sicherung, dann der neue Stand.
             for (int i = 0; ; i++)
                 try { if (File.Exists(f)) File.Replace(tmp, f, f + ".alt"); else File.Move(tmp, f); return; }
