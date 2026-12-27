@@ -53,7 +53,7 @@ jobs:
             if (-not $p.WaitForExit(240000)) { Stop-Process $p; Write-Error "${name}: beendet sich nicht"; exit 1 }
             $neu = $null; foreach ($i in 1..120) { Start-Sleep 2; $neu = Get-Process Nachtjahre -ErrorAction SilentlyContinue; if ($neu) { break } }
             $ok = (Get-Content $ziel -Raw) -eq $gut; "${name}: ausgetauscht $ok, neu gestartet $([bool]$neu)"; if ($neu) { Stop-Process $neu -Force; Start-Sleep 3 }
-            if (-not $ok -or -not $neu) { Get-Content "$PWD\probe\update-$name.log" | Select-String 'Aktualisierung|Exception'; exit 1 } }
+            if (-not $ok -or -not $neu) { Get-Content "$PWD\probe\update-$name.log" | Select-String 'Aktualisierung|Exception'; Get-Content "$env:TEMP\nachtjahre-update.cmd" -ErrorAction SilentlyContinue; Get-Content "$env:TEMP\nachtjahre-setup.log" -ErrorAction SilentlyContinue | Select-Object -Last 40; Get-ChildItem "$env:TEMP\Nachtjahre-Aktualisierung" -ErrorAction SilentlyContinue | ForEach-Object FullName; exit 1 } }
           $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Nachtjahre.exe | Select-Object -First 1).FullName
           Pruefe $exe 'ausgabe\Nachtjahre-Windows-Setup.exe' 'installiert'
           Pruefe "$PWD\spiel\Nachtjahre\Nachtjahre.exe" 'Nachtjahre-Windows.zip' 'zip'

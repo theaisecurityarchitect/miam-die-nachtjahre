@@ -30,7 +30,9 @@ namespace Nachtjahre
         static bool Windows => Application.platform == RuntimePlatform.WindowsPlayer; static bool Mac => Application.platform == RuntimePlatform.OSXPlayer; static bool Linux => Application.platform == RuntimePlatform.LinuxPlayer;
 
         /// Der Ordner des Spiels, am Mac die App selbst
-        static string Ort => Path.GetDirectoryName(Application.dataPath); static string Daneben => Path.GetDirectoryName(Ort); static string Werkstatt => Path.Combine(Application.persistentDataPath, "Aktualisierung");
+        static string Ort => Path.GetDirectoryName(Application.dataPath); static string Daneben => Path.GetDirectoryName(Ort); 
+        /// Unter Windows nicht bei den Spielständen: Die liegen in LocalLow, und was von dort startet, darf nichts installieren.
+        static string Werkstatt => Windows ? Path.Combine(Path.GetTempPath(), "Nachtjahre-Aktualisierung") : Path.Combine(Application.persistentDataPath, "Aktualisierung");
         /// Liegt neben dem Spiel, damit das Umbenennen sofort geht
         static string Neubau => Path.Combine(Mac ? Daneben : Ort, ".nachtjahre-neu"); static string Altbau => Path.Combine(Mac ? Daneben : Ort, ".nachtjahre-alt");
         static bool Installiert => Windows && File.Exists(Path.Combine(Ort, "unins000.exe")); static bool UnterSteam => !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("SteamGameId"));
@@ -125,7 +127,7 @@ namespace Nachtjahre
         {
             // Die Pfade stehen im Skript selbst: Als Umgebungswerte kommen Gedankenstrich und Umlaute drüben kaputt an.
             string P(string p) => p.Replace('/', '\\').Replace("%", "%%"); string ort = P(Ort), nr = Process.GetCurrentProcess().Id.ToString();
-            string tu = Installiert ? $"\"{P(bereitet)}\" /SILENT /SUPPRESSMSGBOXES /NORESTART" : $"robocopy \"{P(Neubau)}\" \"{ort}\" /E /MOVE /R:30 /W:1 >nul";
+            string tu = Installiert ? $"\"{P(bereitet)}\" /SILENT /SUPPRESSMSGBOXES /NORESTART /LOG=\"%TEMP%\\nachtjahre-setup.log\"" : $"robocopy \"{P(Neubau)}\" \"{ort}\" /E /MOVE /R:30 /W:1 >nul";
             var text = $"@echo off\r\nchcp 65001 >nul\r\n:warte\r\ntasklist /FI \"PID eq {nr}\" 2>nul | find \"{nr}\" >nul && (ping -n 2 127.0.0.1 >nul & goto warte)\r\n{tu}\r\nstart \"\" \"{ort}\\Nachtjahre.exe\"\r\n";
             var skript = Path.Combine(Path.GetTempPath(), "nachtjahre-update.cmd"); File.WriteAllText(skript, text, new UTF8Encoding(false)); Process.Start(new ProcessStartInfo("cmd.exe") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetTempPath(), Arguments = "/c \"\"" + skript + "\"\"" });
         }
