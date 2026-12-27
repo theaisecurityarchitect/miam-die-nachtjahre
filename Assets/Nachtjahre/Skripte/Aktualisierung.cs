@@ -123,10 +123,11 @@ namespace Nachtjahre
         static bool Gibt(string p) => File.Exists(p) || Directory.Exists(p); static void Schiebe(string a, string b) { if (Directory.Exists(a)) Directory.Move(a, b); else File.Move(a, b); }
         static void FensterTausch()
         {
-            string tu = Installiert ? "\"%PAKET%\" /SILENT /SUPPRESSMSGBOXES /NORESTART" : "robocopy \"%NEU%\" \"%ORT%\" /E /MOVE /R:30 /W:1 >nul";
-            var text = "@echo off\r\nchcp 65001 >nul\r\n:warte\r\ntasklist /FI \"PID eq %SPIEL%\" 2>nul | find \"%SPIEL%\" >nul && (ping -n 2 127.0.0.1 >nul & goto warte)\r\n" + tu + "\r\nstart \"\" \"%ORT%\\Nachtjahre.exe\"\r\n";
-            var skript = Path.Combine(Path.GetTempPath(), "nachtjahre-update.cmd"); File.WriteAllText(skript, text, new UTF8Encoding(false)); var i = new ProcessStartInfo("cmd.exe") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetTempPath(), Arguments = "/c \"" + skript + "\"" };
-            i.Environment["SPIEL"] = Process.GetCurrentProcess().Id.ToString(); i.Environment["ORT"] = Ort.Replace('/', '\\'); i.Environment["NEU"] = Neubau.Replace('/', '\\'); i.Environment["PAKET"] = bereitet.Replace('/', '\\'); Process.Start(i);
+            // Die Pfade stehen im Skript selbst: Als Umgebungswerte kommen Gedankenstrich und Umlaute drüben kaputt an.
+            string P(string p) => p.Replace('/', '\\').Replace("%", "%%"); string ort = P(Ort), nr = Process.GetCurrentProcess().Id.ToString();
+            string tu = Installiert ? $"\"{P(bereitet)}\" /SILENT /SUPPRESSMSGBOXES /NORESTART" : $"robocopy \"{P(Neubau)}\" \"{ort}\" /E /MOVE /R:30 /W:1 >nul";
+            var text = $"@echo off\r\nchcp 65001 >nul\r\n:warte\r\ntasklist /FI \"PID eq {nr}\" 2>nul | find \"{nr}\" >nul && (ping -n 2 127.0.0.1 >nul & goto warte)\r\n{tu}\r\nstart \"\" \"{ort}\\Nachtjahre.exe\"\r\n";
+            var skript = Path.Combine(Path.GetTempPath(), "nachtjahre-update.cmd"); File.WriteAllText(skript, text, new UTF8Encoding(false)); Process.Start(new ProcessStartInfo("cmd.exe") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetTempPath(), Arguments = "/c \"\"" + skript + "\"\"" });
         }
 
         /// Was auf dem Knopf steht. Leer = kein Knopf.

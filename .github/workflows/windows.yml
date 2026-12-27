@@ -75,7 +75,7 @@ jobs:
           echo alt > "$O/Nachtjahre_Data/app.info"; echo eigenes > "$O/meine-datei.txt"
           echo "{\"tag_name\":\"v99.0.0\",\"assets\":[{\"name\":\"Nachtjahre-Linux.tar.gz\",\"size\":$(stat -c%s "$P"),\"digest\":\"sha256:$(sha256sum "$P" | cut -d' ' -f1)\",\"browser_download_url\":\"file://$P\"}]}" > angabe.json
           timeout 240 "$O/Nachtjahre.x86_64" -batchmode -nographics -updatequelle "file://$PWD/angabe.json" -updatejetzt -logFile "$PWD/log.txt" || true
-          neu=; for i in $(seq 200); do if pgrep -f Nachtjahre.spiel >/dev/null; then neu=ja; break; fi; sleep 0.2; done
+          neu=; for i in $(seq 100); do if [ -n "$(find "$HOME/.config/unity3d" -name Player.log 2>/dev/null)" ]; then neu=ja; break; fi; sleep 0.4; done
           grep -aE "Aktualisierung:|Exception" log.txt | head || true; echo "neu gestartet: ${neu:-nein}"; pkill -f Nachtjahre.spiel || true
           test -n "$neu"
           ! grep -q '^alt$' "$O/Nachtjahre_Data/app.info" && test -f "$O/meine-datei.txt" && echo "ausgetauscht, eigene Datei noch da"
