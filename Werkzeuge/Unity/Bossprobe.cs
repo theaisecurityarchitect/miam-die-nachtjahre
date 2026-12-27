@@ -4,7 +4,7 @@ using System.Collections; using System.Collections.Generic; using System.IO; usi
 public static class Bossprobe {
   const BindingFlags B = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static;
   /// Stufe und mittlerer Glutwert der Ausrüstung vor dem Endgegner jeder Halle, gemessen an einem Durchlauf der ganzen Geschichte (Bot.cs)
-  public static readonly int[] Stufen = { 0, 5, 8, 10, 12, 14, 16, 18, 21, 23, 25, 26, 28, 30 }, Werte = { 0, 31, 56, 105, 118, 152, 183, 230, 254, 320, 350, 372, 396, 420 };
+  public static readonly int[] Stufen = { 0, 5, 8, 10, 12, 14, 16, 18, 21, 23, 25, 26, 28, 30, 31, 32 }, Werte = { 0, 31, 56, 105, 118, 152, 183, 230, 254, 320, 350, 372, 396, 420, 440, 460 };
   class Kampf { public string klasse, haus; public int halle, lauf, nacht; }
   static readonly Queue<Kampf> offen = new(); static Kampf k; static string ich, pfade; static float tempo, seit, echt, tief, denk, zoneT, letzt; static int frame, getroffen, gerollt; static Endgegner boss; static List<Vector3> weg; static bool war; static float wert, kraftZeit, kraftTief, leerZeit;
   static readonly Dictionary<object, (float t, bool blind)> gesehen = new(); static readonly List<Zone> zonen = new(); static Brandstreifen[] streifen = { };
@@ -38,7 +38,8 @@ public static class Bossprobe {
     Gegner z = null; float best = 16; foreach (var g in Gegner.Alle) { if (g.tot || g.friedlich || g.Unverwundbar) continue; float d = (g.transform.position - p).magnitude - g.radius - (g is Endgegner ? 2 : 0); if (d < best) { best = d; z = g; } } if (!z) return; var v = z.transform.position - p; v.y = 0; best = v.magnitude;
     var f0 = s.held.Auf(0); foreach (int i in new[] { 4, 3, 2, 1, 0 }) { var f = s.held.Auf(i); if (f == null) continue; float r = f.art is "hieb" ? f.reichweite * .9f : f.art is "nova" or "wirbel" ? f.radius * .9f : f.art == "segen" ? 9 : f.reichweite * .8f; if (best - z.radius < r && sp.Kann(f) && sp.Wirke(f, z.transform.position)) break; }
     if (boss is Stillenherr sh && sh.Fahnenort(p, out var fo)) { if ((fo - p).magnitude > 1.7f) Lauf(sp, fo, dt); return; }
-    if ((float)fTat.GetValue(sp) > 0) return; bool fern = f0.art == "geschoss"; if (fern ? best > 9 : best - z.radius > f0.reichweite * .75f) Lauf(sp, z.transform.position, dt); else if (fern && best < 5) Schritt(sp, -v.normalized, dt); }
+    if (boss is Glutherr gh && gh.Schattenort(p, out var so)) { if ((so - p).magnitude > .6f) Lauf(sp, so, dt); return; }
+    if ((float)fTat.GetValue(sp) > 0) return; bool fern = f0.art == "geschoss"; if (fern ? best > Mathf.Min(9, f0.reichweite * .75f) : best - z.radius > f0.reichweite * .75f) Lauf(sp, z.transform.position, dt); else if (fern && best < 5) Schritt(sp, -v.normalized, dt); }
   static void Schritt(Spieler sp, Vector3 r, float dt) { var G = Spiel.I.hallen.gitter; sp.blick = r; sp.transform.position = G.Bewege(sp.transform.position, r * 6.1f * sp.TempoFaktor * dt, .42f); sp.figur.Lauf("Laufen", 1.1f); }
   static void Lauf(Spieler sp, Vector3 ziel, float dt) { denk -= dt; var p = sp.transform.position; if (weg == null || weg.Count == 0 || denk <= 0) { weg = Spiel.I.hallen.gitter.Weg(p, ziel, .4f); denk = .5f; } if (weg == null || weg.Count == 0) return; var d = weg[0] - p; d.y = 0; if (d.magnitude < .3f) { weg.RemoveAt(0); return; } Schritt(sp, d.normalized, dt); }
   struct Not { public Vector3 m; public Quaternion q; public float b, l, rest; public bool kreis; public bool In(Vector3 p, float luft) { var d = p - m; d.y = 0; if (kreis) return d.magnitude < b + luft; d = Quaternion.Inverse(q) * d; return Mathf.Abs(d.x) < b + luft && Mathf.Abs(d.z) < l + luft; } }

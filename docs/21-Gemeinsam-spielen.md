@@ -12,7 +12,7 @@ Zwei bis vier Helden in derselben Halle, über das Internet mit einem Code oder 
 | Heimnetz | Direkt über Anschluss 7787, Suche über 47787 (UDP) | Geht ohne Internet und ohne Anmeldung |
 | Anmeldung | Zufällige Kennung, nur wenn jemand über das Internet spielt | Kein Konto, kein Name, sonst kein Kontakt zu einem Server |
 | Fassungen | Nur gleiche Fassungen spielen zusammen | Hallen entstehen aus Zahlen, die sich je Fassung ändern |
-| Geschichte | Entscheidungen, Nacht und Aufträge gehören dem, der geöffnet hat. Gäste behalten Erfahrung, Beute und Können und kehren an ihre eigene Stelle zurück | Sonst überspringt ein Gast seine eigene Geschichte |
+| Geschichte | Entscheidungen, Nacht und Aufträge gehören dem, der geöffnet hat. Ausnahme: Beim Zählmeister sieht jeder die Seite seines eigenen Hauses und entscheidet nur über sie. Gäste behalten Erfahrung, Beute und Können und kehren an ihre eigene Stelle zurück | Sonst überspringt ein Gast seine eigene Geschichte |
 | Gefallen | Bleibt jemand 2,6 s daneben stehen, steht der Held wieder auf. Liegen alle, beginnt der Kampf neu | Beim Endgegner kann niemand allein weglaufen |
 | Schwere | Leben der Feinde × (1 + 0,65 je weiterem Helden) | Kämpfe dauern zu viert etwas kürzer als allein |
 

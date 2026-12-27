@@ -35,6 +35,11 @@
 | Stimmen Zeit5, Mornosto, Mornosto2, Zweiundvierzig, Name1 und 2, Knechte1 und 2, Liste1 und 2 | Mornosto |
 | Stimmen Zeit6, Schlund, Schlund2, Neunzehn1 bis 3, Angebot1 und 2, Morcano, Mauer1 und 2 | Die Stollen und die Schlundpforte |
 | Stimmen Nachhall4 und 5 | Der letzte Stein, erzählt im Jahr 3000 |
+| Musik Tempel, Musik Große Flamme | Der Tempel in Nandemar und sein Endkampf |
+| Musik Fron, Musik Zählmeister | Der untere Grund und die Zählhalle |
+| Stimmen Zeit7, Tempel, Tempel2, Glutwahrer, Schürer1 und 2, Rat1 und 2, Flamme1 und 2 | Der Tempel |
+| Stimmen Zeit8, Fron, Fron2, Zählmeister, Hand1 und 2, Stelle1 und 2, Seite1 und 2 | Der untere Grund |
+| Stimmen Zeit9, Nachhall6 bis 8 | Der Weg ins Jahr 3000. Zeit9 hat Zeit3 abgelöst |
 
 Prompts, Einstellungen und Kosten stehen in `Assets/Nachtjahre/Ton/QUELLEN.txt`. Die Musik ist auf Schleifen von 100 bis 116 Sekunden geschnitten, das Ende läuft in den Anfang über.
 
@@ -42,7 +47,7 @@ Prompts, Einstellungen und Kosten stehen in `Assets/Nachtjahre/Ton/QUELLEN.txt`.
 
 ## Geräusche: ElevenLabs
 
-204 Dateien in 98 Gruppen, erzeugt mit ElevenLabs. Das öffentliche Teilen im Konto ist ausgeschaltet. Je Klang gibt es bis zu vier Fassungen, das Spiel wechselt sie ab.
+256 Dateien in 125 Gruppen, erzeugt mit ElevenLabs. Das öffentliche Teilen im Konto ist ausgeschaltet. Je Klang gibt es bis zu vier Fassungen, das Spiel wechselt sie ab.
 
 Die Originale liegen in `~/Projekte/Audio-Nachtjahre`. Dieses Skript holt sie ins Spiel, kürzt Stille am Anfang, blendet Knackser weg und schneidet die Musikschleifen:
 
@@ -52,7 +57,7 @@ Die Originale liegen in `~/Projekte/Audio-Nachtjahre`. Dieses Skript holt sie in
 
 Blenders Python, weil dort numpy dabei ist. Mit dem Zusatz `musik` werden auch vorhandene Schleifen neu geschnitten. `Werkzeuge/klang.py` rechnet die alten Ersatzklänge und **überschreibt dabei die Aufnahmen**. Danach also immer `klang_einbau.py` laufen lassen.
 
-`klang_einbau.py` löscht die `.meta`-Dateien der Geräusche. Wer sie behalten will, holt sie danach zurück: `git ls-files -d -z | xargs -0 git checkout --`
+`Aufflammen` kam ohne Anschwellen aus dem Rechner und `Musik Tempel` wurde stetig lauter. Beides gleicht `klang_einbau.py` aus (`ANLAUF`, `EBNEN`).
 
 ## Akt V: Texte und Absicht
 
@@ -126,3 +131,34 @@ Erzeugt am 27.12.2026, noch von niemandem angehört. Texte wörtlich aus `daten_
 | `Stimme Mauer2` | Der Maurer sieht auf deine Hand und dann auf dich. Er sagt nichts. In der Nacht legt jemand Brot vor den Spalt. |
 | `Stimme Nachhall4` | Achthundert Jahre hält die Mauer. Einmal im Jahr legt jemand aus dem Haus Ondion das Ohr daran und schreibt auf, was er hört. Es steht immer dasselbe Wort da: nichts. Im letzten Buch ist die Schrift zittrig. |
 | `Stimme Nachhall5` | Fünfzig Jahre lang lag Brot vor dem Spalt, den du offen gelassen hast, und am Morgen war es fort. Dann hat ihn jemand zugemauert. Von innen. |
+
+## Akt VII: Texte
+
+Erzeugt am 27.12.2026, noch von niemandem angehört. Texte wörtlich aus `daten_akt7.py`, `Akt7.cs` und `Glutherr.cs`. Ein Spracherkenner hat sie gegengelesen. Zwei Stellen bitte zuerst anhören: In `Stimme Tempel` klingt „Nandemar“ für ihn wie „Nandedemar“, in `Stimme Stelle2` hört er „gibt ihr“ statt „gibt dir“.
+
+| Kennung | Text |
+|---|---|
+| `Stimme Tempel` | Nandemar, am Abend vor dem Fest. Das Feuer im Tempel ist seit Jahrhunderten nicht ausgegangen. Unter dem Boden schaufelt jemand Kohle. Entzünde die Herde. Dort darf sich jeder wärmen, auch die von unten. |
+| `Stimme Glutwahrer` | Als Nandemar im ersten Kriegsjahr brannte, stand er im Brunnen, bis zum Hals im Wasser. Seitdem hütet er das Feuer. Er glaubt, was man anbetet, kommt nicht zurück. |
+| `Stimme Tempel2` | Im Rat verlangen die Glutwahrer, dass nur noch zu den Drachen gebetet wird. Sechs Häuser sind dafür, acht dagegen. Von denen unter dem Boden spricht keiner der vierzehn. Du hast mitgezählt. |
+| `Stimme Fron` | Unter Hísilondë wird wieder gegraben. Sklaven gibt es seit zwölfhundert Jahren nicht mehr, so steht es im Gesetz. Die hier heißen Diener. Löse ihre Ketten, und zünde Lichter an vor den Händen an der Wand. |
+| `Stimme Zählmeister` | Er hat nie eine Peitsche gehalten. Er schreibt auf, welches Haus wie viele schickt, und zieht unter jede Seite einen sauberen Strich. Fremde stehen nicht auf seiner Liste. Auch dein Haus steht dabei. |
+| `Stimme Fron2` | Tinwëril liest die Liste im Stehen. Am Abend heißt keiner mehr Diener. Sie gehen heim in ihre Gruben. Im selben Jahr findet ein Kundschafter einen Riss in einem Siegel. Er kommt von innen. |
+| `Stimme Zeit7` | Die Siegel halten. Die Drachen lehren uns Recht, Feuer und Geduld, und sie verlangen nichts dafür. Erst danken wir ihnen. Dann verneigen wir uns. Nach vierhundert Jahren weiß keiner mehr, wann wir angefangen haben zu knien. |
+| `Stimme Zeit8` | Königin Tinwëril baut Hallen der Lehre, und jedes Haus schickt seine Kinder. In den Goblingruben weben Spinnen, die dort nicht hingehören. Die Zwerge räumen ihre tiefsten Stollen und sagen nicht, warum. Wir beten. |
+| `Stimme Zeit9` | Hundertfünfzig Jahre lang steht der untere Grund leer. Einer der Drachen ruft die anderen zusammen, und uns sagt niemand, worüber sie reden. Der Rat lagert Wein in den Hallen. Dann kommt eine Nacht ohne Mond. |
+| `Stimme Nachhall6` | In deinem Haus hat man die Seite gerahmt und in einen Flur gehängt, in den nie jemand geht. Du gehst manchmal hin. |
+| `Stimme Nachhall7` | Die Seite trägst du immer noch bei dir. Sie ist an den Falten durchsichtig geworden. Die Zahl kann man noch lesen. |
+| `Stimme Nachhall8` | In Nandemar brennt am Tor noch immer das kleine Feuer. Keiner weiß mehr, wer es angezündet hat. Es ist das letzte, das in dieser Nacht ausgeht. |
+| `Stimme Schürer1` | Sie gehen mitten durch die Betenden, schwarz bis zu den Augen. Der Gesang bricht ab. Eine Frau hebt ihr Kind hoch, damit es etwas sieht, und lässt es dann wieder herunter. |
+| `Stimme Schürer2` | Keiner merkt, dass sie fort sind. Erst am Morgen fragt jemand, warum es im Tempel so kühl ist. „Unter Hísilondë sind noch welche“, sagt die Frau. „Ich sage ihnen, dass du kommst.“ |
+| `Stimme Rat1` | Du redest nicht lange. Nólwens Schreiber setzt an, deinen Namen aufzuschreiben, und lässt es dann. In der Chronik steht später: Jemand sprach dagegen. |
+| `Stimme Rat2` | „Mir auch nicht“, sagt Almaron. Er lässt dir seine Decke da und etwas, das ein Kranker ihm geschenkt hat. Dann geht er allein. |
+| `Stimme Hand1` | Der Ruß ist noch weich, nach all der Zeit. Deine Hand ist die einzige in deiner Größe. Die Alte betrachtet sie lange. „Na gut“, sagt sie. |
+| `Stimme Hand2` | Du stellst das Licht so, dass es auf alle fällt. Sie nickt. „Das ist mehr, als die meisten machen.“ Aus einer Ritze gibt sie dir, was jemand vor langer Zeit dort versteckt hat. |
+| `Stimme Stelle1` | Er sieht die Reihe, die Pflöcke, die Knöchel. Er sagt nichts. Dann geht er zu den Klingen am Tor und redet leise mit ihnen. Als er zurückkommt, sind es weniger. |
+| `Stimme Stelle2` | Er gibt dir seine neue Rüstung, weil er sie nicht mehr anziehen will. Zu Hause wird man ihn fragen, warum er gekündigt hat. Er übt den Satz schon auf der Treppe. |
+| `Stimme Seite1` | Du liest vor dem ganzen Rat, und du fängst mit deinem Haus an. Danach muss keiner mehr so tun, als ginge es um die anderen. Zu Hause ist an diesem Abend dein Stuhl der einzige leere. |
+| `Stimme Seite2` | Dreizehn Häuser stehen im Buch, und in der Mitte ist ein Rand aus Papierfetzen. Tinwëril fährt mit dem Finger darüber. Sie fragt nicht, welche Seite fehlt. Sie kann bis vierzehn zählen. |
+| `Stimme Flamme1` | Du legst die Glut in die Schale am Tor. Sie reicht für zwei Hände. Er hält seine darüber, und eine Schürerin ihre daneben. Am Morgen legt jeder ein Scheit nach, der vorbeikommt. |
+| `Stimme Flamme2` | Ihr sitzt im Dunkeln, bis es hell wird. Kein Drache kommt. Gegen Morgen schläft er ein, zum ersten Mal ohne Wache. Am nächsten Abend zünden sie die Flamme wieder an. Sie ist kleiner. |

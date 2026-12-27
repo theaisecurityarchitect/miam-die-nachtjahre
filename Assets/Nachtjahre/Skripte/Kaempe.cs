@@ -25,7 +25,7 @@ namespace Nachtjahre
     {
         static Kaempe dran; Kaempe gemeint; float gemeintT;
         /// Der Held, um den es gerade geht: in Jeder() und Fuer() der Reihe nach jeder, sonst der nächste.
-        protected Kaempe Sp { get { if (dran) return dran; if (gemeint && !gemeint.tot && Time.time < gemeintT) return gemeint; gemeintT = Time.time + .5f; return gemeint = Kaempe.Naechster(transform.position); } }
+        protected Kaempe Sp { get { if (dran) return dran; if (gemeint && !gemeint.tot && Time.time < gemeintT) return gemeint; gemeintT = Time.time + .5f; return gemeint = Ziel(transform.position); } }
         /// Prüft einen Treffer für jeden Helden, der steht. Innen meint Sp den, der gerade dran ist.
         protected static void Jeder(Action a) { for (int i = Kaempe.Alle.Count - 1; i >= 0; i--) if (i < Kaempe.Alle.Count && !Kaempe.Alle[i].tot) Fuer(Kaempe.Alle[i], a); }
         protected static void Fuer(Kaempe k, Action a) { var vor = dran; dran = k; try { a(); } finally { dran = vor; } }

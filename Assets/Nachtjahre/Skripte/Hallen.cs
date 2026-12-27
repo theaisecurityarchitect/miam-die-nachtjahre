@@ -19,7 +19,7 @@ namespace Nachtjahre
         public readonly List<Lichtquelle> lichter = new(); public readonly List<Truhe> truhen = new(); public readonly List<Urne> urnen = new();
         public Texture2D karte; public bool[,] Boden => boden;
 
-        string vor = ""; bool Kueste => vor != ""; bool Fluss => vor == "U_"; bool Feste => vor == "H_"; bool Heer => vor == "L_"; bool Berg => vor == "B_"; bool Wald => vor == "T_"; bool Stadt => vor == "M_"; bool Hof => vor == "K_"; bool Mauern => vor == "N_"; bool Schlund => vor == "O_"; bool Akt5 => Stadt || Hof || Mauern || Schlund; bool Warm => Fluss || Feste || Heer || Berg || Wald || Akt5; [System.NonSerialized] public Drache schlaefer; public readonly List<Vector3> anker = new(); bool furt; readonly List<(Vector2 m, Vector2 d, float b, RectInt r)> wasser = new(); string N_(string t) => Bestand.I.Name(vor, t);
+        string vor = ""; bool Kueste => vor != ""; bool Fluss => vor == "U_"; bool Feste => vor == "H_"; bool Heer => vor == "L_"; bool Berg => vor == "B_"; bool Wald => vor == "T_"; bool Stadt => vor == "M_"; bool Hof => vor == "K_"; bool Mauern => vor == "N_"; bool Schlund => vor == "O_"; bool Akt5 => Stadt || Hof || Mauern || Schlund || Tempel || Fron; bool Warm => Fluss || Feste || Heer || Berg || Wald || Akt5; [System.NonSerialized] public Drache schlaefer; public readonly List<Vector3> anker = new(); bool furt; readonly List<(Vector2 m, Vector2 d, float b, RectInt r)> wasser = new(); string N_(string t) => Bestand.I.Name(vor, t);
         public class Lichtquelle { public Light licht; public float grund, phase; public Vector3 p; }
 
         public void Baue(int saat, int raumzahl, string vorsilbe = "", bool steinfurt = false)
@@ -75,7 +75,7 @@ namespace Nachtjahre
         }
 
         bool B(int x, int y) => x >= 0 && y >= 0 && x < N && y < N && boden[x, y];
-        void Meer() { var g = GameObject.CreatePrimitive(PrimitiveType.Plane); g.name = "Meer"; DestroyImmediate(g.GetComponent<Collider>()); g.transform.SetParent(transform, false); g.transform.localPosition = new Vector3(N, Fluss ? -.10f : -.62f, N); g.transform.localScale = new Vector3(26, 1, 26); var r = g.GetComponent<MeshRenderer>(); r.sharedMaterial = Fluss ? Bestand.I.T(N_("BodenA")).stoffe[0] : Mauern ? Bestand.I.aschegrund : Schlund ? Bestand.I.tiefenboden : Feste || Akt5 ? Bestand.I.truemmer : Heer ? Bestand.I.lager : Berg ? Bestand.I.stollen : Wald ? Bestand.I.wald : Bestand.I.meer; r.shadowCastingMode = ShadowCastingMode.Off; }
+        void Meer() { var g = GameObject.CreatePrimitive(PrimitiveType.Plane); g.name = "Meer"; DestroyImmediate(g.GetComponent<Collider>()); g.transform.SetParent(transform, false); g.transform.localPosition = new Vector3(N, Fluss ? -.10f : -.62f, N); g.transform.localScale = new Vector3(26, 1, 26); var r = g.GetComponent<MeshRenderer>(); r.sharedMaterial = Fluss ? Bestand.I.T(N_("BodenA")).stoffe[0] : Mauern ? Bestand.I.aschegrund : Schlund ? Bestand.I.tiefenboden : Tempel && Bestand.I.tempelboden ? Bestand.I.tempelboden : Fron && Bestand.I.grundboden ? Bestand.I.grundboden : Feste || Akt5 ? Bestand.I.truemmer : Heer ? Bestand.I.lager : Berg ? Bestand.I.stollen : Wald ? Bestand.I.wald : Bestand.I.meer; r.shadowCastingMode = ShadowCastingMode.Off; }
         /// Bäche quer durch einzelne Lichtungen. Im Jahr 30 liegt der ganze Kampfplatz in der Steinfurt.
         void Baeche()
         {
@@ -95,11 +95,11 @@ namespace Nachtjahre
             {
                 if (!boden[x, y]) continue;
                 var m = new Vector3(x * 2 + 1, 0, y * 2 + 1); double w = z.NextDouble();
-                Teil(w < .42 ? "BodenA" : w < .68 ? "BodenB" : w < (Kueste ? .97 : .92) ? "BodenC" : (Kueste && !Feste && !Heer && !Berg && !Wald && !Akt5 ? "BodenB" : "BodenD"), m, z.Next(4) * 90);
+                Teil(w < .42 ? "BodenA" : w < .68 ? "BodenB" : w < (Kueste ? .97 : .92) ? "BodenC" : (Kueste && !Feste && !Heer && !Berg && !Wald && !Akt5 ? "BodenB" : Tempel ? "BodenC" : "BodenD"), m, z.Next(4) * 90);
                 bool n = !B(x, y + 1), o = !B(x + 1, y), s = !B(x, y - 1), we = !B(x - 1, y);
                 string Hoch() { double q = z.NextDouble(); return q < .40 ? "WandA" : q < .72 ? "WandB" : q < .88 ? "WandNische" : "WandBruch"; }
                 // Bauteile zeigen mit der Schauseite nach −Z
-                if (n) Teil(Hoch(), m + new Vector3(0, 0, 1), 0); if (Fluss) Bewuchs(m, n, o, s, we); else if (Feste || Heer || Wald || Stadt || Mauern) Dahinter(x, y, m, n, o);
+                if (n) Teil(Hoch(), m + new Vector3(0, 0, 1), 0); if (Fluss) Bewuchs(m, n, o, s, we); else if (Feste || Heer || Wald || Stadt || Mauern || Tempel) Dahinter(x, y, m, n, o);
                 if (o) Teil(Hoch(), m + new Vector3(1, 0, 0), 90);
                 if (s) Teil("WandNiedrig", m + new Vector3(0, 0, -1), 180);
                 if (we) Teil("WandNiedrig", m + new Vector3(-1, 0, 0), 270);
@@ -124,7 +124,7 @@ namespace Nachtjahre
         /// Was hinter den fernen Mauern steht: Häuser, die noch leuchten, und solche, die brennen. Im Lager Zelte. Nie dort, wo sie einen Raum verdecken.
         void Dahinter(int x, int y, Vector3 m, bool n, bool o)
         {
-            bool Leer(int x0, int y0, int b, int h) { for (int a = x0; a < x0 + b; a++) for (int c = y0; c < y0 + h; c++) if (B(a, c)) return false; return true; } bool Nah(Vector3 p) { foreach (var q in haeuser) if ((q - p).sqrMagnitude < (Feste ? 24 : Stadt || Mauern ? 20 : 17)) return true; return false; } double w = z.NextDouble(); string t = Heer ? "Zelt" : Stadt || Mauern ? w < .35 ? "HausB" : "Haus" : w < .22 && !Wald ? "HausBrand" : "Haus"; float tief = Heer ? 3.9f : Wald ? 3.0f : Stadt || Mauern ? 1.5f : 2.3f;
+            bool Leer(int x0, int y0, int b, int h) { for (int a = x0; a < x0 + b; a++) for (int c = y0; c < y0 + h; c++) if (B(a, c)) return false; return true; } bool Nah(Vector3 p) { foreach (var q in haeuser) if ((q - p).sqrMagnitude < (Feste ? 24 : Stadt || Mauern || Tempel ? 20 : 17)) return true; return false; } double w = z.NextDouble(); string t = Heer ? "Zelt" : Stadt || Mauern || Tempel ? w < .35 ? "HausB" : "Haus" : w < .22 && !Wald ? "HausBrand" : "Haus"; float tief = Heer ? 3.9f : Wald ? 3.0f : Stadt || Mauern || Tempel ? 1.5f : 2.3f;
             void Setze(Vector3 p, float gier) { if (Nah(p) || z.NextDouble() > .55) return; haeuser.Add(p); float g = .9f + (float)z.NextDouble() * .25f; Teil(t, p, gier + (Heer ? z.Next(360) : 0), g); if (t == "HausBrand") { Wirkung.Flamme(transform, p + Quaternion.Euler(0, gier, 0) * new Vector3(.3f, 2.9f, 1.2f), 2.4f); Licht(p + Quaternion.Euler(0, gier, 0) * new Vector3(0, 5.2f, -.6f), new Color(1f, .50f, .22f), 90, 16); } }
             if (Wald) { if (n && z.NextDouble() < .42) Baum(m + new Vector3((float)z.NextDouble() - .5f, 0, 3.2f + (float)z.NextDouble() * 4), x, y); if (o && z.NextDouble() < .42) Baum(m + new Vector3(3.2f + (float)z.NextDouble() * 4, 0, (float)z.NextDouble() - .5f), x, y); }
             if (n && Leer(x - 1, y + 1, 7, 6)) Setze(m + new Vector3(0, 0, tief), 0); if (o && Leer(x + 1, y - 1, 6, 7)) Setze(m + new Vector3(tief, 0, 0), 90);
@@ -159,6 +159,7 @@ namespace Nachtjahre
                     case Raumart.Schrein: SchreinBau(m, false); Saeulen(r, .8); break;
                     case Raumart.Mutter:
                         var ein = tueren[r].d; bool nord = ein == Vector2Int.up || ein == Vector2Int.left; ringSeite = nord ? Vector3.forward : Vector3.right; Teil("Siegelring", m + ringSeite * 11.2f, nord ? 0 : 90); for (int a = -4; a < 4; a++) for (int b = 9; b < 14; b++) gitter.Setze(Mathf.RoundToInt(m.x) + (nord ? a : b), Mathf.RoundToInt(m.z) + (nord ? b : a), false);
+                        if (Tempel || Fron) Kampfplatz(r, m, nord);
                         if (Berg) { var bett = new GameObject("Schläfer"); bett.transform.SetParent(transform, false); bett.transform.localPosition = m + ringSeite * 11.0f + Vector3.up * .78f; bett.transform.localRotation = Quaternion.Euler(0, nord ? 118 : 208, 0); schlaefer = Drache.Baue(bett.transform, .98f, new Color(.05f, .02f, .005f)); schlaefer.Lege(Drache.Lage.Schlaeft, true); Licht(m + ringSeite * 9.2f + Vector3.up * 4.6f, new Color(1f, .74f, .40f), 30, 12); }
                         if (Wald) for (int k = 0; k < 4; k++) { var p = m + Quaternion.Euler(0, 45 + k * 90, 0) * Vector3.forward * 9.6f; anker.Add(p); Teil("Kettenanker", p, 45 + k * 90); Sperre(p, .8f); schwellen.Add(new RectInt((int)(p.x / 2) - 1, (int)(p.z / 2) - 1, 2, 2)); }
                         for (int k = 0; k < 6; k++) { float a = k * Mathf.PI / 3 + .52f; var p = m + new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * 11.2f; if (Vector3.Dot(p - m, ringSeite) > 8 || !Platz(p, 1)) continue; Teil(k % 3 == 1 || Warm || (Kueste && p.x - m.x + p.z - m.z < 2) ? "PfeilerBruch" : "Pfeiler", p, k * 50, 1.15f); Sperre(p, .8f); }
@@ -185,6 +186,7 @@ namespace Nachtjahre
                     for (int k = 0; k < u; k++) { int a = z.Next(x0, x1 + 1), b = z.Next(2) == 0 ? y1 : y0; if (Rand(a, b)) continue; var p = Zelle(a, b) + new Vector3((float)z.NextDouble() - .5f, 0, b == y1 ? .35f : -.35f); if (gitter.Frei(p)) urnen.Add(Urne.Setze(transform, p, z.Next(100))); }
                 }
             }
+            if (Tempel || Fron) Glutzeit();
             // Tore: jeder Raum bekommt einen Bogen an seinem Eingang, die Mutterhalle das Siegel
             foreach (var (r, (p, d)) in tueren)
             {

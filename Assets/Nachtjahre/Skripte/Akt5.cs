@@ -27,7 +27,7 @@ namespace Nachtjahre
         }
 
         // ------------------------------------------------------------ Klang: bis die neuen Stücke da sind, spielen verwandte
-        public static string Klangname(string n) => Array.Exists(Bestand.I.klaenge, k => k.name == n) ? n : n switch { "Musik Messer" => "Musik Neunstamm", "Musik Blutnacht" => "Musik Urgash", "Musik Hof" => "Musik Nachtwache", "Musik Vetter" => "Musik Kettendrache", "Blutnacht" => "Belagerung", "Hofnacht" => "Meer", "Musik Mornosto" => "Musik Messer", "Musik Zweiundvierzig" => "Musik Blutnacht", "Musik Stollenkrieg" => "Musik Lornoron", "Musik Schlundpforte" => "Musik Vetter", "Feuersturm" => "Belagerung", "Tiefenwind" => "Stollen", "Marschtritt" => "Schritt", "Bannerschlag" => "Fluegel", "Kluftsog" => "Bergatem", "Kettenwurf" => "Kettenzug", "Balkenbruch" => "Einsturz", "Lauschen" => "Schleier", "Klopfen" => "Hammer", _ => n };
+        public static string Klangname(string n) => Array.Exists(Bestand.I.klaenge, k => k.name == n) ? n : n switch { "Musik Messer" => "Musik Neunstamm", "Musik Blutnacht" => "Musik Urgash", "Musik Hof" => "Musik Nachtwache", "Musik Vetter" => "Musik Kettendrache", "Blutnacht" => "Belagerung", "Hofnacht" => "Meer", "Musik Mornosto" => "Musik Messer", "Musik Zweiundvierzig" => "Musik Blutnacht", "Musik Stollenkrieg" => "Musik Lornoron", "Musik Schlundpforte" => "Musik Vetter", "Feuersturm" => "Belagerung", "Tiefenwind" => "Stollen", "Marschtritt" => "Schritt", "Bannerschlag" => "Fluegel", "Kluftsog" => "Bergatem", "Kettenwurf" => "Kettenzug", "Balkenbruch" => "Einsturz", "Lauschen" => "Schleier", "Klopfen" => "Hammer", "Musik Tempel" => "Musik Hof", "Musik Große Flamme" => "Musik Zweiundvierzig", "Musik Fron" => "Musik Stollenkrieg", "Musik Zählmeister" => "Musik Vetter", "Tempelglut" => "Glut", "Grabung" => "Stollen", _ => n };
 
         // ------------------------------------------------------------ Begegnungen
         Vector3 Neben(Schrein s) { foreach (var o in new[] { new Vector3(2.9f, 0, -1.6f), new Vector3(-2.9f, 0, -1.6f), new Vector3(2.9f, 0, 1.6f), new Vector3(-2.9f, 0, 1.6f) }) if (hallen.gitter.Frei(s.transform.position + o)) return s.transform.position + o; return s.transform.position + new Vector3(0, 0, -2.8f); }
@@ -35,7 +35,7 @@ namespace Nachtjahre
         void Laternenlicht(Schrein s, int flammen)
         {
             if (Ge.id == "messer") { if (flammen == 1 && !held.Entschieden("trauernde")) Trauernde(s); else if (flammen == 2 && !held.Entschieden("brief")) Bote(s); }
-            else if (Akt6) Stillenlicht(s, flammen);
+            else if (Akt6) Stillenlicht(s, flammen); else if (Akt7) Glutlicht(s, flammen);
             else if (Ge.id == "hof") { if (flammen == 1 && held.Tat("trauernde_ausgeliefert") && !held.Entschieden("sohn")) Sohn(s); else if (flammen == 1 && held.Tat("trauernde_verschont")) Wiedersehen(s); else if (flammen == 2 && !held.Entschieden("fackel")) Fackel(s); }
         }
         /// Vierzig Jahre vorher wollten die Trauernden Ambarwen entführen. Lókendil hat niemanden bestraft.
@@ -81,7 +81,7 @@ namespace Nachtjahre
         /// Wer dem Helden etwas schuldet, steht am Ende neben ihm.
         public void Verbuendete(Raum r)
         {
-            if (Akt6) { Mitstreiter(r); return; } if (Gefaehrte.Alle.Count > 0 || hallen.GetComponentInChildren<Fuersprecherin>()) return; var seite = hallen.ringSeite; var quer = Vector3.Cross(Vector3.up, seite); var blau = Daten.Farbe(Daten.I.HausVon("valunas").farbe); bool stadt = Ge.id == "messer"; int n = stadt ? held.Tat("trauernde_ausgeliefert") ? 2 : 0 : (held.Tat("fackel_valunas") ? 2 : 0) + (held.Tat("brief_gezeigt") ? 1 : 0);
+            if (Akt6) { Mitstreiter(r); return; } if (Akt7) { Zeugin(r); return; } if (Gefaehrte.Alle.Count > 0 || hallen.GetComponentInChildren<Fuersprecherin>()) return; var seite = hallen.ringSeite; var quer = Vector3.Cross(Vector3.up, seite); var blau = Daten.Farbe(Daten.I.HausVon("valunas").farbe); bool stadt = Ge.id == "messer"; int n = stadt ? held.Tat("trauernde_ausgeliefert") ? 2 : 0 : (held.Tat("fackel_valunas") ? 2 : 0) + (held.Tat("brief_gezeigt") ? 1 : 0);
             for (int i = 0; i < n; i++) Gefaehrte.Stelle("Wache", hallen.gitter.Schiebe(r.Mitte - seite * 5 + quer * ((i - (n - 1) / 2f) * 5), .5f), seite, blau); if (!stadt && held.Tat("fackel_uvanwe")) Fuersprecherin.Stelle(hallen.gitter.Schiebe(r.Mitte - seite * 7.5f + quer * 3, .5f), seite);
             if (n > 0) ui.Hinweis(n == 1 ? "Eine Wache steht neben dir" : "Die Wache des Hauses Valunas steht neben dir");
         }
@@ -96,7 +96,7 @@ namespace Nachtjahre
         (string ton, string text)[] Vorspann() => Ge.id switch
         {
             "messer" => new[] { ("Stimme Zeit4", "Tausend Jahre Krieg. Um das Jahr 800 tötet zum ersten Mal ein Elb in Miam einen anderen. Dann findet einer aus dem Haus Valunas ein sterbendes Drachenkind und lässt es leben. Sie nennen ihn Lókendil, den Drachenfreund. Er bringt den Frieden, und zehnmal hat man versucht, ihn dafür zu töten.") },
-            "mornosto" => held.Entschieden("lomacil") || held.Entschieden("sercandur") ? new[] { Kettenkrone(), Tagdernamen } : new[] { Tagdernamen }, "schlund" => new[] { Hinab }, "hallen" when held.Entschieden("mauer") => new[] { Letzterstein() },
+            "mornosto" => held.Entschieden("lomacil") || held.Entschieden("sercandur") ? new[] { Kettenkrone(), Tagdernamen } : new[] { Tagdernamen }, "schlund" => new[] { Hinab }, "tempel" => new[] { Vierhundert }, "fron" => new[] { Lehrjahre }, "hallen" when held.Entschieden("mauer") => new[] { Letzterstein() },
             "hallen" when held.Entschieden("lomacil") || held.Entschieden("sercandur") => new[] { Kettenkrone() }, _ => Array.Empty<(string, string)>()
         };
         (string ton, string text) Kettenkrone() => held.Tat("lomacil_geredet") ? ("Stimme Nachhall1", "Zwei Jahre später trägt Lókendil eine Krone aus Kettengliedern. Irgendwo im Osten lebt einer, der sein Messer weggelegt hat, weil du ihn darum gebeten hast. Er wird es wieder aufheben. Aber nicht in dieser Nacht.") : held.Tat("sercandur_tot") ? ("Stimme Nachhall2", "Zwei Jahre später trägt Lókendil eine Krone aus Kettengliedern. Im Gedenken der Tausend Jahre verliest er selbst die Namen der Toten. Bei einigen davon siehst du auf deine Hände.") : ("Stimme Nachhall3", "Zwei Jahre später trägt Lókendil eine Krone aus Kettengliedern. Lómacil geht nach Osten, dorthin, wo Morcáno eine dunkle Feste baut. Man sagt den Namen nicht mehr. Deshalb fragt auch niemand, was aus ihm wird.");
@@ -106,7 +106,7 @@ namespace Nachtjahre
     public class Fuersprecherin : MonoBehaviour
     {
         Figur figur; float takt = 5;
-        public static void Stelle(Vector3 p, Vector3 blick) { var o = new GameObject("Fürsprecherin"); o.transform.SetParent(Spiel.I.hallen.transform, false); o.transform.SetPositionAndRotation(p, Quaternion.LookRotation(blick)); var f = o.AddComponent<Fuersprecherin>(); f.figur = Instantiate(Bestand.I.Figur("Heilerin"), o.transform).GetComponent<Figur>(); f.figur.Hausfarbe(Daten.Farbe(Daten.I.HausVon("uvanwe").farbe)); f.figur.Lauf("Stehen"); Leib.An(o); }
+        public static void Stelle(Vector3 p, Vector3 blick, string gestalt = "Heilerin") { var o = new GameObject("Fürsprecherin"); o.transform.SetParent(Spiel.I.hallen.transform, false); o.transform.SetPositionAndRotation(p, Quaternion.LookRotation(blick)); var f = o.AddComponent<Fuersprecherin>(); if (gestalt == "Heilerin") { f.figur = Instantiate(Bestand.I.Figur("Heilerin"), o.transform).GetComponent<Figur>(); f.figur.Hausfarbe(Daten.Farbe(Daten.I.HausVon("uvanwe").farbe)); } else { f.figur = Kleiderkammer.Zieh(gestalt, o.transform); if (f.figur.waffe) f.figur.waffe.SetActive(false); } f.figur.Lauf("Stehen"); Leib.An(o); }
         void Update()
         {
             using var _kreis = Funk.In(Funk.Kreis.Welt); var s = Spiel.I.spieler; if (Spiel.I.Pausiert || !s || s.tot) return; var z = s.transform.position - transform.position; z.y = 0; if (z.sqrMagnitude > .1f) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(z), Time.deltaTime * 4); takt -= Time.deltaTime; if (takt > 0 || s.leben > s.maxLeben * .8f) return;

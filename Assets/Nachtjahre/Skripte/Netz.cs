@@ -78,7 +78,7 @@ namespace Nachtjahre
         {
             if (schliesst) return; schliesst = true; if (An && !Gast) { Neu(Post.Schluss).Fest(); Schicke(); await Task.Delay(150); } Ende(); heim?.Dispose(); heim = null; var s = sitzung; sitzung = null; try { if (s != null) await s.LeaveAsync(); } catch (Exception) { } if (nm && nm.IsListening) nm.Shutdown(); while (nm && nm.ShutdownInProgress) await Task.Delay(30); schliesst = false;
         }
-        void Ende() { bool war = An; An = false; bool gast = Gast; Gast = false; willkommen = false; Nr = 0; Code = ""; foreach (var m in Runde.Values) if (m.leib) Destroy(m.leib.gameObject); Runde.Clear(); aus.Clear(); Funk.Leere(); Application.runInBackground = Application.isEditor; if (war && Spiel.I) Spiel.I.NetzZuEnde(gast); }
+        void Ende() { bool war = An; An = false; bool gast = Gast; Gast = false; willkommen = false; Nr = 0; Code = ""; foreach (var m in Runde.Values) if (m.leib) Destroy(m.leib.gameObject); Runde.Clear(); aus.Clear(); Funk.Leere(); Application.runInBackground = Application.isEditor || Messlauf.An; if (war && Spiel.I) Spiel.I.NetzZuEnde(gast); }
         void Gestoppt(bool wirt) { if (!schliesst && (An || Beschaeftigt)) { var r = nm.DisconnectReason; bool war = An; _ = Schliesse(); if (war) Fehler = string.IsNullOrEmpty(r) ? "Die Verbindung ist abgerissen" : r; } }
         void OnDestroy() { heim?.Dispose(); if (I == this) { I = null; An = Gast = false; Runde.Clear(); Application.runInBackground = Application.isEditor; } }
         void OnApplicationQuit() { if (An && !Gast) { Neu(Post.Schluss).Fest(); Schicke(); } }

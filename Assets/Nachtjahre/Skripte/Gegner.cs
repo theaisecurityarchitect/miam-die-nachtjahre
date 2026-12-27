@@ -20,8 +20,8 @@ namespace Nachtjahre
         }
         /// Grundhärte der Nachtwache, gemessen mit Bossprobe.cs. Alles Weitere kommt aus Nacht.cs.
         const float Endleben = 1.45f, Endschaden = 1.55f, Feindschaden = 1.2f;
-        /// Feinabstimmung je Halle (1 bis 13): Leben und Schaden des Endgegners, damit keiner aus der Reihe fällt
-        static readonly float[] Gangleben = { 1, 1, 1, 1, .85f, 1, .97f, 1, 1.5f, 1, 1, 1, 1, 1.35f }, Gangschaden = { 1, 1, 1, 1.1f, .64f, 1.12f, .94f, 1, 1.2f, 1, 1, 1, 1, 1.3f }; static float Gang(float[] g) => g[Mathf.Clamp(Spiel.I.held.halle, 0, g.Length - 1)];
+        /// Feinabstimmung je Halle (1 bis 15): Leben und Schaden des Endgegners, damit keiner aus der Reihe fällt
+        static readonly float[] Gangleben = { 1, 1, 1, 1, .85f, 1, .97f, 1, 1.5f, 1, 1, 1, 1, .78f, 1, 1.35f }, Gangschaden = { 1, 1, 1, 1.1f, .64f, 1.12f, .94f, 1, 1.2f, 1, 1, 1, 1, 1, 1, 1.3f }; static float Gang(float[] g) => g[Mathf.Clamp(Spiel.I.held.halle, 0, g.Length - 1)];
         public void Umrechnen(float l, float s) { maxLeben *= l; leben *= l; schaden *= s; }
         protected void Richte(GegnerD da, Raum r, EliteD e)
         {
@@ -60,6 +60,9 @@ namespace Nachtjahre
                     if (figur && figur.bogen) figur.zielen = sicht && ab < d.reichweite ? 1 : 0;
                     if (sicht && ab < d.reichweite) { blick = r; if (pause <= 0) Schuss(r, ab); else if (ab < 4.5f) v = -r; else v = Vector3.Cross(Vector3.up, r) * seite * .35f; if (Random.value < dt * .4f) seite = -seite; } else v = Weg(p, r, sicht, ab); break;
                 case "sprung": if (sicht && pause <= 0 && ab < 7.5f && ab > 2.8f) { Sprung(r, ab); return; } goto default;
+                case "tanz": if (Rinnentanz(dt, ab, sicht)) return; goto case "sprung";
+                case "antreiber": if (Treibt(dt, r, ab, out v)) break; goto default;
+                case "zaehl": if (TraegtEin(dt, ab, sicht)) { blick = r; return; } goto case "zauber";
                 case "ruecken": if (ab <= reich && (ImRuecken || pause < -.7f)) { blick = r; if (pause <= 0) Hieb(r); } else v = Ruecken(p, r, sicht, ab); break;
                 case "schatten": if (Schatten(dt, r, ab, sicht)) { Dreh(dt); return; } goto default;
                 case "schild": if (Schildwache(dt, r, ab, sicht)) return; goto default;
@@ -71,7 +74,7 @@ namespace Nachtjahre
                 case "dach": if (sicht && ab < 11) { blick = r; if (figur) figur.zielen = 1; if (pause <= 0) Schuss(r, ab); else v = ab < 4.5f ? -r : Vector3.Cross(Vector3.up, r) * seite * .35f; } else v = Weg(p, r, sicht, ab); break;
                 default: if (ab <= reich) { blick = r; if (pause <= 0) Hieb(r); } else v = Weg(p, r, sicht, ab); break;
             }
-            if (v.sqrMagnitude > .01f) { v = (v + Abstand(p) * 1.1f); v = v.normalized * Mathf.Min(1, v.magnitude) * tempo; if (d.verhalten is not ("fern" or "zauber" or "gift" or "reigen" or "dach" or "kette" or "stuetze") || !sicht) blick = Vector3.Slerp(blick, v.normalized, dt * 9); } else v = Abstand(p) * tempo * .5f;
+            if (v.sqrMagnitude > .01f) { v = (v + Abstand(p) * 1.1f); v = v.normalized * Mathf.Min(1, v.magnitude) * tempo; if (d.verhalten is not ("fern" or "zauber" or "gift" or "reigen" or "dach" or "kette" or "stuetze" or "zaehl") || !sicht) blick = Vector3.Slerp(blick, v.normalized, dt * 9); } else v = Abstand(p) * tempo * .5f;
             transform.position = G.Bewege(p, v * dt + Rueckstoss(dt), radius * .8f); Dreh(dt); if (figur) { if (v.magnitude > .7f) figur.Lauf(d.gang, Mathf.Clamp(v.magnitude / d.gangTempo, .5f, 1.9f)); else Ruh(); }
         }
         /// Ohne Trommel hält sie nichts: weg vom Helden, an den Böschungen entlang.
@@ -88,10 +91,10 @@ namespace Nachtjahre
             pause = d.takt * Random.Range(.85f, 1.25f); tatT = .62f; if (figur) figur.Tat(Random.value < .5f ? "Schnitt" : "Schnitt2", .75f); if (spinne) spinne.Biss(.55f); float reich = d.reichweite + Sp.radius + .5f; bool fehl = Fehlt();
             Spiel.I.Spaeter(.32f, () => { if (!this || tot || friedlich || Handlungsunfaehig) return; Ton.Spiele(d.laut, transform.position, .5f); if (figur) Wirkung.Zeichne(Zeichen.Hieb, transform.position, d.reichweite + .6f, new Color(.9f, .35f, .4f) * 1.2f, .22f, transform.eulerAngles.y, 110); Jeder(() => { var zu = Sp.transform.position - transform.position; zu.y = 0; if (!fehl && zu.magnitude < reich && Vector3.Angle(blick, zu) < 70) Verletze(Hiebmal(), blick * 2); }); });
         }
-        protected void Verletze(float mal, Vector3 stoss) { Sp.Treffe(new Schlag { schaden = schaden * mal * Random.Range(.9f, 1.1f) * (Spiel.I.ImSchreinlicht(Sp.transform.position) ? .75f : 1), element = d.element, von = this, stoss = stoss, zustand = .2f }); if (elite?.id == "netz" && Random.value < .5f) Zone.LegeFeind(Sp.transform.position, 1.8f, 3, schaden * .1f, new Color(.7f, .9f, .85f), true); }
+        protected void Verletze(float mal, Vector3 stoss) { Sp.Treffe(new Schlag { schaden = schaden * mal * Random.Range(.9f, 1.1f) * (Spiel.I.ImSchreinlicht(Sp.transform.position) ? .75f : Heimgeher.ImSchein(Sp.transform.position) ? .9f : 1), element = d.element, von = this, stoss = stoss, zustand = .2f }); if (elite?.id == "netz" && Random.value < .5f) Zone.LegeFeind(Sp.transform.position, 1.8f, 3, schaden * .1f, new Color(.7f, .9f, .85f), true); }
         void Schuss(Vector3 r, float ab)
         {
-            if (d.verhalten == "fern" && d.schuss == "feuer") { Brandtopf(); return; } pause = d.takt * Random.Range(.9f, 1.3f); tatT = .7f; bool web = d.verhalten == "zauber"; bool bogen = figur && figur.bogen; if (figur && !bogen) figur.Tat(d.verhalten == "fern" ? "Stoss" : "Zauber", .7f); if (spinne) spinne.Biss(.6f); bool fehl = Fehlt(); var c = Farbe;
+            if (d.verhalten == "fern" && d.schuss == "feuer") { Brandtopf(); return; } pause = d.takt * Random.Range(.9f, 1.3f); tatT = .7f; bool web = d.verhalten is "zauber" or "zaehl"; bool bogen = figur && figur.bogen; if (figur && !bogen) figur.Tat(d.verhalten == "fern" ? "Stoss" : "Zauber", .7f); if (spinne) spinne.Biss(.6f); bool fehl = Fehlt(); var c = Farbe;
             if (d.schirm && Random.value < .3f) { Schirm(); return; }
             Spiel.I.Spaeter(.35f, () => { if (!this || tot || friedlich) return; var z = Sp.transform.position - transform.position; z.y = 0; z = Quaternion.Euler(0, fehl ? Random.Range(-35, 35) : 0, 0) * z.normalized; int n = web && elite != null ? 3 : 1; bool speer = (!spinne || Schuppig) && !web; if (spinne is Echse e) e.Wirf(); for (int i = 0; i < n; i++) Geschoss.WirfFeind(this, transform.position + Vector3.up * (spinne ? spinne.Hoehe : 1.4f) + z * .6f, Quaternion.Euler(0, (i - (n - 1) / 2f) * 16, 0) * z, schaden, web ? 9.5f : speer ? 14 : 8, c, string.IsNullOrEmpty(d.schuss) ? null : d.schuss, bogen ? .3f : .4f, speer); Ton.Spiele(web ? "Zauber_" + d.schuss : bogen ? "Bogen" : speer ? "Wurfspeer" : "Speien", transform.position, .6f); });
         }
@@ -99,11 +102,11 @@ namespace Nachtjahre
         void Brandtopf()
         {
             pause = d.takt * Random.Range(1f, 1.4f); tatT = .8f; if (figur) figur.Tat("Stoss", .75f); var q = Random.insideUnitCircle * (Fehlt() ? 3.5f : 1.1f); var ziel = Sp.transform.position + new Vector3(q.x, 0, q.y); if (!G.Frei(ziel)) ziel = Sp.transform.position; const float Flug = .8f; Wirkung.Zeichne(Zeichen.Warnkreis, ziel, 1.9f, new Color(1f, .34f, .14f), .35f + Flug);
-            Spiel.I.Spaeter(.35f, () => { if (!this || tot || friedlich) return; var von = transform.position + Vector3.up * 1.7f; float s = 0; Ton.Spiele("Wurfspeer", von, .5f); Spiel.I.Jeden(Flug, dt => { s = Mathf.Min(1, s + dt / Flug); Wirkung.Glut(Vector3.Lerp(von, ziel, s) + Vector3.up * Mathf.Sin(s * Mathf.PI) * 2.6f, new Color(1f, .55f, .2f), 2, .07f, .55f, .3f, .3f); });
+            Spiel.I.Spaeter(.35f, () => { if (!this || tot || friedlich) return; var von = transform.position + Vector3.up * 1.7f; float s = 0; Ton.Spiele(d.id == "kohlenschwenker" ? "Rauchfass" : "Wurfspeer", von, .5f); Spiel.I.Jeden(Flug, dt => { s = Mathf.Min(1, s + dt / Flug); Wirkung.Glut(Vector3.Lerp(von, ziel, s) + Vector3.up * Mathf.Sin(s * Mathf.PI) * 2.6f, new Color(1f, .55f, .2f), 2, .07f, .55f, .3f, .3f); });
                 Spiel.I.Spaeter(Flug, () => { if (!Spiel.I.InHalle) return; Ton.Spiele("Brandsatz", ziel, .7f); Wirkung.Glut(ziel + Vector3.up * .3f, new Color(1f, .5f, .16f), 16, .8f, .9f, .7f, 2); Wirkung.Splitter(ziel, new Color(.40f, .22f, .14f), 8, 4); Zone.LegeFeind(ziel, 1.9f, 3.2f, schaden * .28f, new Color(1f, .42f, .12f), false); Jeder(() => { var z = Sp.transform.position - ziel; z.y = 0; if (this && z.magnitude < 2) Verletze(.8f, z.normalized * 3); }); }); });
         }
         /// Priesterinnen heilen und schützen die Ihren
-        void Schirm() { Ton.Spiele(Ork ? "Trommel" : "Schirm", transform.position, .7f); Wirkung.Zeichne(Zeichen.Siegel, transform.position, 6, Farbe * 1.2f, 1); foreach (var g in Alle) if (g != this && !g.tot && g.wach && !g.friedlich && (g.transform.position - transform.position).magnitude < 6) { g.leben = Mathf.Min(g.maxLeben, g.leben + g.maxLeben * .25f); Wirkung.Glut(g.Brust, Farbe, 6, .4f, .7f, .6f); } }
+        void Schirm() { Ton.Spiele(Ork ? "Trommel" : d.id == "vorbeterin" ? "Vorgesang" : "Schirm", transform.position, .7f); Wirkung.Zeichne(Zeichen.Siegel, transform.position, 6, Farbe * 1.2f, 1); foreach (var g in Alle) if (g != this && !g.tot && g.wach && !g.friedlich && (g.transform.position - transform.position).magnitude < 6) { g.leben = Mathf.Min(g.maxLeben, g.leben + g.maxLeben * .25f); Wirkung.Glut(g.Brust, Farbe, 6, .4f, .7f, .6f); } }
         void Sprung(Vector3 r, float ab)
         {
             pause = d.takt * 1.8f; float warte = .5f; tatT = warte + .55f; blick = r; float weit = Mathf.Min(ab + .6f, 8); var von = transform.position; Wirkung.Zeichne(Zeichen.Warnbahn, von + r * weit / 2, .75f, new Color(1f, .22f, .18f), warte, Quaternion.LookRotation(r).eulerAngles.y, 0, weit / 2); if (figur) figur.Lauf("Lauern"); if (spinne) spinne.Ducke(warte); var traf = new HashSet<Kaempe>();
@@ -111,13 +114,13 @@ namespace Nachtjahre
         }
 
         // ------------------------------------------------------------ Treffer und Ende
-        protected override void NachTreffer(float s, Schlag q) { if (fern) { if (figur) figur.Blitz(); if (spinne) spinne.Blitz(); if (anfuehrer) Spiel.I.ui.Anfuehrer(this); return; } if (!wach) Wecke(); if (dach) Stuerze(); if (getarnt) Tarne(false); if (figur) { figur.Blitz(); if (tatT <= 0 && s > maxLeben * .12f && elite == null) { figur.Tat("Getroffen", .35f); tatT = .25f; } } if (spinne) spinne.Blitz(); if (anfuehrer) Spiel.I.ui.Anfuehrer(this); }
+        protected override void NachTreffer(float s, Schlag q) { if (fern) { if (figur) figur.Blitz(); if (spinne) spinne.Blitz(); if (anfuehrer) Spiel.I.ui.Anfuehrer(this); return; } if (!wach) Wecke(); if (dach) Stuerze(); if (getarnt) Tarne(false); AusDemTakt(s); if (figur) { figur.Blitz(); if (tatT <= 0 && s > maxLeben * .12f && elite == null) { figur.Tat("Getroffen", .35f); tatT = .25f; } } if (spinne) spinne.Blitz(); if (anfuehrer) Spiel.I.ui.Anfuehrer(this); if (gibtNach > 0 && leben > 0 && leben < maxLeben * gibtNach) LassLos(); }
         protected override void Sterbe(Schlag s)
         {
             Spiel.I.Besiegt(this); wegsein = figur ? 4.5f : 3; if (Elb && !Schwoert) { GibAuf(); return; } if (Elb) Spiel.I.held.elbenblut++; bool nebel = Geist || d.figur == "Kobold"; if (nebel) Verwehe(); else Wirkung.Splitter(Brust, d.figur == "Krebs" ? new Color(.20f, .42f, .50f) : Schuppig ? new Color(.12f, .16f, .05f) : d.figur == "Reisser" || Ork ? new Color(.26f, .045f, .03f) : spinne ? new Color(.45f, .8f, .3f) : new Color(.45f, .06f, .08f), 12, 5); if (nebel) wegsein = 1.3f; if (figur) { figur.Tat("Tod", 1.1f); figur.animator.cullingMode = AnimatorCullingMode.AlwaysAnimate; } if (spinne) spinne.Stirb(); Ton.Spiele(d.tod, transform.position, .8f);
             if (elite?.id == "gift") Zone.LegeFeind(transform.position, 2.8f, 4, schaden * .4f, new Color(.5f, 1f, .25f), false); Herrenlos();
         }
-        void Herrenlos() { if (d.schirm) foreach (var g in Alle.ToArray()) if (g.herrin == this && !g.tot) g.Ergib(); }
+        void Herrenlos() { Austragen(); if (d.schirm) foreach (var g in Alle.ToArray()) if (g.herrin == this && !g.tot) g.Ergib(); }
         /// Elben töten in diesem Jahrhundert keine Elben. Wer geschlagen ist, lässt die Waffe fallen, geht in die Knie und läuft davon.
         void GibAuf()
         {

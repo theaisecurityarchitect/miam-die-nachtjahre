@@ -10,7 +10,7 @@ namespace Nachtjahre
     public class Klingenherr : Endgegner
     {
         protected bool aus; protected int vorher = -1; bool vetter, erklaertBanner, erklaertParade; int abschnitt = 1; float bannerT, pariertT, bannerRuhe = 6; Vector3 bannerOrt; GameObject bannerBild; object bannerKreis; readonly List<Transform> bilder = new(); readonly List<Figur> bildfiguren = new();
-        protected int Teil => leben > maxLeben * .66f ? 1 : leben > maxLeben * .33f ? 2 : 3; protected bool Geht => this && !tot && !friedlich && !aus; protected virtual string El5 => vetter ? "dunkel" : "feuer"; protected override bool Schwoert => !vetter;
+        protected int Teil => leben > maxLeben * .66f ? 1 : leben > maxLeben * .33f ? 2 : 3; protected bool Geht => this && !tot && !friedlich && !aus; protected virtual string El5 => vetter ? "dunkel" : "feuer"; protected virtual string Wellenart => El5; protected override bool Schwoert => !vetter;
         static readonly Color Daemmer = new(.42f, .46f, 1f), Blut = new(1f, .26f, .14f);
 
         public static Klingenherr Stelle(Raum r)
@@ -76,7 +76,7 @@ namespace Nachtjahre
         protected override void Denke(float dt, Vector3 zu, float ab)
         {
             if (weg > 0) return; int t = Teil; tatT -= dt; pause -= dt * Spiel.I.N.takt * (t == 3 ? 1.5f : t == 2 ? 1.2f : 1); fesselT = wankT = 0; var r = ab > .1f ? zu / ab : blick; Halten(dt); Eigen(dt, t); if (tot || aus) return;
-            if (t > abschnitt) { abschnitt = t; pause = .4f; vorher = -1; Spiel.I.ui.Hinweis(Wechsel(t)); Spieler.Welle(transform.position, 8, zauber, El5); Spiel.I.Wackle(.7f); Ton.Spiele(ruf, transform.position); Hole(t + 1); }
+            if (t > abschnitt) { abschnitt = t; pause = .4f; vorher = -1; Spiel.I.ui.Hinweis(Wechsel(t)); Spieler.Welle(transform.position, 8, zauber, Wellenart); Spiel.I.Wackle(.7f); Ton.Spiele(ruf, transform.position); Hole(t + 1); }
             if (pariertT > 0) { pariertT -= dt; blick = Vector3.Slerp(blick, r, dt * 8); Dreh(dt); if (pariertT <= 0) { schockT = 2.2f; tatT = 2.2f; figur.Lauf("Lauern"); Spiel.I.ui.Zahl(Brust + Vector3.up, "offen", new Color(1, .85f, .5f), true); } return; }
             if (tatT > 0 || Sp.tot) { Dreh(dt); return; } blick = Vector3.Slerp(blick, r, dt * 5); if (pause <= 0) { Waehle(r, ab, t); return; }
             if (ab > 3) { var v = (G.Bahn(transform.position, Sp.transform.position, .8f) ? r : G.Richtung(transform.position)) * d.tempo * (frostT > 0 ? .75f : 1) * (t == 3 ? 1.35f : 1); transform.position = G.Bewege(transform.position, v * dt, .7f); figur.Lauf("Gehen", Mathf.Clamp(v.magnitude / 2.2f, .7f, 1.8f)); } else figur.Lauf("Bereit"); Dreh(dt);

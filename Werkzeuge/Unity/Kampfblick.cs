@@ -1,0 +1,4 @@
+using System.Linq; using UnityEngine; using Nachtjahre;
+/// Ein Blick in den laufenden Kampf: wer steht wo, wie viel Leben, welche Diener.
+public static class Kampfblick { public static string Jetzt() { var s = Spiel.I; var b = Gegner.Alle.OfType<Endgegner>().FirstOrDefault(); if (!s.spieler || !b) return "kein Kampf"; var p = s.spieler;
+  return $"t {s.laufzeit:0} Boss {b.transform.position:0.0} {b.leben:0}/{b.maxLeben:0} friedlich {b.friedlich} wach {b.wach} | Held {p.transform.position:0.0} {p.leben:0}/{p.maxLeben:0} Kraft {p.kraft:0} | andere {string.Join(" ", Gegner.Alle.Where(x => x != b && !x.tot).Select(x => x.name + (x.friedlich ? "(f)" : "") + $"{(x.transform.position - p.transform.position).magnitude:0}"))} | Diener {string.Join(" ", Object.FindObjectsByType<Diener>().Select(d => d.name + $" {d.transform.position:0} {(d.transform.position - b.transform.position).magnitude:0.0}"))}"; } }

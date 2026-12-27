@@ -643,12 +643,136 @@
    ]
   },
   {
+   "feinde": "tempel",
+   "vorlauf": 0,
+   "id": "tempel",
+   "akt": "Akt VII · Glutzeit",
+   "jahr": "Im Jahr 2600",
+   "von": 13,
+   "zahl": 1,
+   "orte": [
+    "Der Tempel der Ersten Flamme"
+   ],
+   "vorsilbe": "G_",
+   "ziel": "Entzünde drei Herde. Dort darf sich jeder wärmen, auch die von unten.",
+   "zielkopf": "Herde",
+   "entzuenden": "Den Herd entzünden",
+   "rasten": "Am Herd rasten",
+   "erwachen": "Am letzten Herd erwachen",
+   "halten": "Halte die Stellung, bis der Herd zieht",
+   "torOffen": "Das Tor zur Großen Flamme öffnet sich",
+   "torText": [
+    "Dahinter singt noch einer."
+   ],
+   "zweig": [
+    "Ein Herd brennt",
+    "Zwei Herde brennen"
+   ],
+   "rest": [
+    "Zwei Herde sind noch kalt. Unter dem Boden wird geschaufelt.",
+    "Ein Herd ist noch kalt. Das Schaufeln wird langsamer."
+   ],
+   "sieg": [
+    "Die Große Flamme ist aus"
+   ],
+   "siegText": [
+    "Niemand hat sie gelöscht. Es hat nur keiner mehr geschaufelt."
+   ],
+   "weiter": [
+    "Zweihundertfünfzig Jahre weiter"
+   ],
+   "musik": "Musik Tempel",
+   "musikBoss": "Musik Große Flamme",
+   "klang": "Tempelglut",
+   "schritt": "Schritt",
+   "stimmeAnfang": [
+    "Stimme Tempel"
+   ],
+   "textAnfang": [
+    "Nandemar, am Abend vor dem Fest. Das Feuer im Tempel ist seit Jahrhunderten nicht ausgegangen. Unter dem Boden schaufelt jemand Kohle. Entzünde die Herde. Dort darf sich jeder wärmen, auch die von unten."
+   ],
+   "stimmeBoss": [
+    "Stimme Glutwahrer"
+   ],
+   "textBoss": [
+    "Als Nandemar im ersten Kriegsjahr brannte, stand er im Brunnen, bis zum Hals im Wasser. Seitdem hütet er das Feuer. Er glaubt, was man anbetet, kommt nicht zurück."
+   ],
+   "stimmeSieg": [
+    "Stimme Tempel2"
+   ],
+   "textSieg": [
+    "Im Rat verlangen die Glutwahrer, dass nur noch zu den Drachen gebetet wird. Sechs Häuser sind dafür, acht dagegen. Von denen unter dem Boden spricht keiner der vierzehn. Du hast mitgezählt."
+   ]
+  },
+  {
+   "feinde": "fron",
+   "vorlauf": 0,
+   "id": "fron",
+   "akt": "Akt VII · Glutzeit",
+   "jahr": "Im Jahr 2850",
+   "von": 14,
+   "zahl": 1,
+   "orte": [
+    "Der untere Grund"
+   ],
+   "vorsilbe": "D_",
+   "ziel": "Entzünde drei Lichter vor den Händen an der Wand.",
+   "zielkopf": "Lichter",
+   "entzuenden": "Das Licht entzünden",
+   "rasten": "Am Licht rasten",
+   "erwachen": "Am letzten Licht erwachen",
+   "halten": "Halte die Stellung, bis das Licht ruhig brennt",
+   "torOffen": "Die Zählhalle ist offen",
+   "torText": [
+    "Dahinter kratzt eine Feder."
+   ],
+   "zweig": [
+    "Ein Licht brennt",
+    "Zwei Lichter brennen"
+   ],
+   "rest": [
+    "Zwei Wände liegen noch im Dunkeln. An jeder sind Hände.",
+    "Eine Wand liegt noch im Dunkeln. Die Hände dort sind klein."
+   ],
+   "sieg": [
+    "Keiner heißt mehr Diener"
+   ],
+   "siegText": [
+    "Auch dein Haus stand dabei."
+   ],
+   "weiter": [
+    "Der Zeit folgen"
+   ],
+   "musik": "Musik Fron",
+   "musikBoss": "Musik Zählmeister",
+   "klang": "Grabung",
+   "schritt": "Schritt",
+   "stimmeAnfang": [
+    "Stimme Fron"
+   ],
+   "textAnfang": [
+    "Unter Hísilondë wird wieder gegraben. Sklaven gibt es seit zwölfhundert Jahren nicht mehr, so steht es im Gesetz. Die hier heißen Diener. Löse ihre Ketten, und zünde Lichter an vor den Händen an der Wand."
+   ],
+   "stimmeBoss": [
+    "Stimme Zählmeister"
+   ],
+   "textBoss": [
+    "Er hat nie eine Peitsche gehalten. Er schreibt auf, welches Haus wie viele schickt, und zieht unter jede Seite einen sauberen Strich. Fremde stehen nicht auf seiner Liste. Auch dein Haus steht dabei."
+   ],
+   "stimmeSieg": [
+    "Stimme Fron2"
+   ],
+   "textSieg": [
+    "Tinwëril liest die Liste im Stehen. Am Abend heißt keiner mehr Diener. Sie gehen heim in ihre Gruben. Im selben Jahr findet ein Kundschafter einen Riss in einem Siegel. Er kommt von innen."
+   ]
+  },
+  {
    "feinde": "hallen",
    "vorlauf": 0,
    "id": "hallen",
    "akt": "Akt VIII · Die Nacht der Fäden",
    "jahr": "Im Jahr 3000",
-   "von": 13,
+   "von": 15,
    "zahl": 0,
    "orte": [
     "Die Tiefen Hallen"
@@ -38976,6 +39100,286 @@
    "tod": "ElbAufgabe"
   },
   {
+   "id": "rauchkobold",
+   "name": "Rauchkobold",
+   "figur": "Kobold",
+   "verhalten": "ruecken",
+   "leben": 50,
+   "schaden": 14,
+   "tempo": 5.6,
+   "reichweite": 1.5,
+   "takt": 1.0,
+   "ep": 15,
+   "groesse": 0.95,
+   "text": "Wohnt im Rauchabzug und zählt, wer betet und wer nur die Lippen bewegt. Wem er es erzählt, sagt er nicht.",
+   "element": "feuer",
+   "abHalle": 1,
+   "gewicht": 22,
+   "rudel": 4,
+   "gebiet": "tempel",
+   "herrin": "",
+   "gang": "Schleichen",
+   "gangTempo": 2.0,
+   "ruhe": "Lauern",
+   "farbe": "#FFB070",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "KoboldAngriff",
+   "tod": "KoboldTod"
+  },
+  {
+   "id": "kohlenschwenker",
+   "name": "Kohlenschwenker",
+   "figur": "Kohlenschwenker",
+   "verhalten": "fern",
+   "leben": 96,
+   "schaden": 23,
+   "tempo": 3.5,
+   "reichweite": 10,
+   "takt": 2.4,
+   "ep": 26,
+   "groesse": 1,
+   "text": "Schwenkt das Räucherfass über den Köpfen der Betenden. Heute macht er es auf. Schweigt die Vorbeterin, stellt er es hin.",
+   "element": "feuer",
+   "abHalle": 1,
+   "gewicht": 14,
+   "rudel": 2,
+   "gebiet": "tempel",
+   "herrin": "vorbeterin",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#FF9A48",
+   "schirm": false,
+   "schuss": "feuer",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "tempelwacht",
+   "name": "Tempelwacht",
+   "figur": "Hofwache",
+   "verhalten": "schild",
+   "leben": 220,
+   "schaden": 24,
+   "tempo": 3.5,
+   "reichweite": 2.2,
+   "takt": 2.3,
+   "ep": 40,
+   "groesse": 1,
+   "text": "Lässt jeden hinein. Hinaus lässt sie nur, wer die Hände sauber hat.",
+   "element": "erde",
+   "abHalle": 1,
+   "gewicht": 14,
+   "rudel": 2,
+   "gebiet": "tempel",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#E8D0A0",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "flammentaenzerin",
+   "name": "Flammentänzerin",
+   "figur": "Flammentaenzerin",
+   "verhalten": "tanz",
+   "leben": 188,
+   "schaden": 32,
+   "tempo": 5.0,
+   "reichweite": 2.4,
+   "takt": 1.6,
+   "ep": 46,
+   "groesse": 1,
+   "text": "Geht in eine Glutrinne hinein und aus einer anderen heraus. Ist die Rinne kalt, muss sie laufen wie alle.",
+   "element": "feuer",
+   "abHalle": 1,
+   "gewicht": 14,
+   "rudel": 1,
+   "gebiet": "tempel",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#FF6A2C",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "vorbeterin",
+   "name": "Vorbeterin",
+   "figur": "Vorbeterin",
+   "verhalten": "zauber",
+   "leben": 164,
+   "schaden": 24,
+   "tempo": 3.2,
+   "reichweite": 11,
+   "takt": 2.4,
+   "ep": 48,
+   "groesse": 1,
+   "text": "Singt den Drachen Namen vor, die sie sich nie gegeben haben. Zuerst zum Schweigen bringen.",
+   "element": "feuer",
+   "abHalle": 1,
+   "gewicht": 7,
+   "rudel": 1,
+   "gebiet": "tempel",
+   "herrin": "",
+   "gang": "Gehen",
+   "gangTempo": 1.7,
+   "ruhe": "Bereit",
+   "farbe": "#FFD070",
+   "schirm": true,
+   "schuss": "feuer",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "erstbrut",
+   "name": "Erstbrut",
+   "figur": "Spinne",
+   "verhalten": "nah",
+   "leben": 56,
+   "schaden": 16,
+   "tempo": 5.3,
+   "reichweite": 1.5,
+   "takt": 1.0,
+   "ep": 16,
+   "groesse": 0.3,
+   "text": "Bleich und fast blind. In den Listen steht dafür das Wort Ungeziefer.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 22,
+   "rudel": 5,
+   "gebiet": "fron",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Stehen",
+   "farbe": "#E8E4F0",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Biss",
+   "tod": "SpinneTod"
+  },
+  {
+   "id": "lotwerfer",
+   "name": "Lotwerfer",
+   "figur": "Stollenschuetze",
+   "verhalten": "fern",
+   "leben": 100,
+   "schaden": 25,
+   "tempo": 3.7,
+   "reichweite": 11,
+   "takt": 2.3,
+   "ep": 28,
+   "groesse": 1,
+   "text": "Prüft mit dem Bleilot, ob eine Wand gerade steht. Er wirft es genauso genau.",
+   "element": "erde",
+   "abHalle": 1,
+   "gewicht": 12,
+   "rudel": 2,
+   "gebiet": "fron",
+   "herrin": "schuldschreiberin",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#C0B8A8",
+   "schirm": false,
+   "schuss": "",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "hausklinge",
+   "name": "Hausklinge",
+   "figur": "Hausklinge",
+   "verhalten": "sprung",
+   "leben": 206,
+   "schaden": 33,
+   "tempo": 4.9,
+   "reichweite": 2.5,
+   "takt": 1.6,
+   "ep": 50,
+   "groesse": 1,
+   "text": "Trägt Farben, die du kennst. Sie bewacht hier eine Lieferung, mehr hat man ihr nicht gesagt.",
+   "element": "erde",
+   "abHalle": 1,
+   "gewicht": 14,
+   "rudel": 1,
+   "gebiet": "fron",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#D9DDE6",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "antreiber",
+   "name": "Antreiber",
+   "figur": "Antreiber",
+   "verhalten": "antreiber",
+   "leben": 216,
+   "schaden": 27,
+   "tempo": 3.6,
+   "reichweite": 2.4,
+   "takt": 2.6,
+   "ep": 48,
+   "groesse": 1,
+   "text": "Schlägt den Takt. Er trifft niemanden damit, sagt er. Fehlt der Takt, hören sie auf zu graben.",
+   "element": "erde",
+   "abHalle": 1,
+   "gewicht": 11,
+   "rudel": 1,
+   "gebiet": "fron",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#C8A070",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
+   "id": "schuldschreiberin",
+   "name": "Schuldschreiberin",
+   "figur": "Schuldschreiberin",
+   "verhalten": "zaehl",
+   "leben": 166,
+   "schaden": 25,
+   "tempo": 3.2,
+   "reichweite": 11,
+   "takt": 2.5,
+   "ep": 50,
+   "groesse": 1,
+   "text": "Wen sie lange genug ansieht, der steht im Buch. Zuerst zum Aufhören bringen.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 7,
+   "rudel": 1,
+   "gebiet": "fron",
+   "herrin": "",
+   "gang": "Gehen",
+   "gangTempo": 1.7,
+   "ruhe": "Bereit",
+   "farbe": "#A890E0",
+   "schirm": true,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "ElbAufgabe"
+  },
+  {
    "id": "brut",
    "name": "Netzbrut",
    "figur": "Spinne",
@@ -46195,6 +46599,98 @@
    "macht": "kippkraft",
    "text": "Innen steht ein Satz. Man muss den Ring abnehmen, um ihn zu lesen.",
    "gebiet": "schlund"
+  },
+  {
+   "name": "Glut vom kleinen Herd",
+   "id": "glut_vom_kleinen_herd",
+   "platz": "Amulett",
+   "aussehen": "glut",
+   "werte": [
+    {
+     "wert": "feuer",
+     "zahl": 0.22
+    },
+    {
+     "wert": "licht",
+     "zahl": 0.14
+    },
+    {
+     "wert": "regen",
+     "zahl": 5
+    }
+   ],
+   "macht": "grubenlicht",
+   "text": "Sie reicht für zwei Hände. Mehr wollte nie jemand.",
+   "gebiet": "tempel"
+  },
+  {
+   "name": "Mantel ohne Schuppen",
+   "id": "mantel_ohne_schuppen",
+   "platz": "Rüstung",
+   "aussehen": "tuch",
+   "werte": [
+    {
+     "wert": "leben",
+     "zahl": 60
+    },
+    {
+     "wert": "widFeuer",
+     "zahl": 0.16
+    },
+    {
+     "wert": "ruestung",
+     "zahl": 24
+    }
+   ],
+   "macht": "aufgestaut",
+   "text": "Er hat alles hineingeworfen, was daran glänzte. Der Rest hält warm.",
+   "gebiet": "tempel"
+  },
+  {
+   "name": "Ring der vierzehn Zeilen",
+   "id": "ring_der_vierzehn_zeilen",
+   "platz": "Ring",
+   "aussehen": "silber",
+   "werte": [
+    {
+     "wert": "schaden",
+     "zahl": 0.12
+    },
+    {
+     "wert": "fund",
+     "zahl": 0.18
+    },
+    {
+     "wert": "krit",
+     "zahl": 0.03
+    }
+   ],
+   "macht": "zins",
+   "text": "Er hat sich nie verrechnet. Das war das Schlimme daran.",
+   "gebiet": "fron"
+  },
+  {
+   "name": "Hände aus Ruß",
+   "id": "haende_aus_russ",
+   "platz": "Handschuhe",
+   "aussehen": "leder",
+   "werte": [
+    {
+     "wert": "schaden",
+     "zahl": 0.12
+    },
+    {
+     "wert": "leben",
+     "zahl": 44
+    },
+    {
+     "wert": "erde",
+     "zahl": 0.16
+    }
+   ],
+   "macht": "nach_oben",
+   "text": "Wer sie anzieht, hinterlässt überall denselben Abdruck.",
+   "gebiet": "fron"
   }
  ],
  "stufen": [
@@ -50539,7 +51035,7 @@
      "rang": "Offene Tür",
      "stufe": 20,
      "ort": "Glutschrein von Nandemar",
-     "gebiet": "",
+     "gebiet": "tempel",
      "strecke": 0,
      "akt": "VII",
      "jahr": 2600,
@@ -50548,8 +51044,8 @@
      "text": "Die einen wollen, dass nur noch zu den Drachen gebetet wird. Die anderen schließen den Schrein lieber zu, als das zu erleben. Du hast den ersten angezündet, damals, aus nassem Holz. Es fragt dich nur keiner danach.",
      "ziel": "Sprich mit allen dreien. Das Kind zuletzt.",
      "schluss": "Das Kind sagt, es wollte sich nur aufwärmen.",
-     "ersatz": "Am Glutschrein in der Tiefe hörst du noch einmal zwei Stimmen, die sich nicht einig wurden.",
-     "ersatzort": "hallen",
+     "ersatz": "",
+     "ersatzort": "",
      "leihe": "",
      "lehre": 1,
      "ersetzt": "",
@@ -57021,6 +57517,16 @@
    "gegner": "ausgehungerter"
   },
   {
+   "rolle": "schwarm",
+   "gebiet": "tempel",
+   "gegner": "rauchkobold"
+  },
+  {
+   "rolle": "schwarm",
+   "gebiet": "fron",
+   "gegner": "erstbrut"
+  },
+  {
    "rolle": "fern",
    "gebiet": "kueste",
    "gegner": "salz"
@@ -57069,6 +57575,16 @@
    "rolle": "fern",
    "gebiet": "schlund",
    "gegner": "stollenschuetze"
+  },
+  {
+   "rolle": "fern",
+   "gebiet": "tempel",
+   "gegner": "kohlenschwenker"
+  },
+  {
+   "rolle": "fern",
+   "gebiet": "fron",
+   "gegner": "lotwerfer"
   },
   {
    "rolle": "schar",
@@ -57121,6 +57637,16 @@
    "gegner": "schwurbruder"
   },
   {
+   "rolle": "schar",
+   "gebiet": "tempel",
+   "gegner": "tempelwacht"
+  },
+  {
+   "rolle": "schar",
+   "gebiet": "fron",
+   "gegner": "hausklinge"
+  },
+  {
    "rolle": "springer",
    "gebiet": "kueste",
    "gegner": "ertrunkener"
@@ -57169,6 +57695,16 @@
    "rolle": "springer",
    "gebiet": "schlund",
    "gegner": "tiefenklinge"
+  },
+  {
+   "rolle": "springer",
+   "gebiet": "tempel",
+   "gegner": "flammentaenzerin"
+  },
+  {
+   "rolle": "springer",
+   "gebiet": "fron",
+   "gegner": "hausklinge"
   },
   {
    "rolle": "herrin",
@@ -57221,6 +57757,16 @@
    "gegner": "schwursprecherin"
   },
   {
+   "rolle": "herrin",
+   "gebiet": "tempel",
+   "gegner": "vorbeterin"
+  },
+  {
+   "rolle": "herrin",
+   "gebiet": "fron",
+   "gegner": "schuldschreiberin"
+  },
+  {
    "rolle": "gross",
    "gebiet": "kueste",
    "gegner": "sturmkrebs"
@@ -57264,6 +57810,11 @@
    "rolle": "gross",
    "gebiet": "schlund",
    "gegner": "stuetzenbrecher"
+  },
+  {
+   "rolle": "gross",
+   "gebiet": "fron",
+   "gegner": "antreiber"
   }
  ],
  "buergen": {

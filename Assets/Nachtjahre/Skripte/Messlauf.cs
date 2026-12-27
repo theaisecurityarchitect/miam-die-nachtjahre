@@ -44,7 +44,7 @@ namespace Nachtjahre
         /// „-messlauf kurz [Hallen]“: Startet der fertige Bau? Vier Hallen oder die genannten, je ein Bild und die Bildrate, unter einer Minute.
         IEnumerator Kurz()
         {
-            var s = Spiel.I; var wahl = System.Environment.GetCommandLineArgs().SkipWhile(a => a != "kurz").Skip(1).TakeWhile(a => int.TryParse(a, out _)).Select(int.Parse).ToArray(); foreach (int halle in wahl.Length > 0 ? wahl : new[] { 1, 11, 12, 13 })
+            var s = Spiel.I; var wahl = System.Environment.GetCommandLineArgs().SkipWhile(a => a != "kurz").Skip(1).TakeWhile(a => int.TryParse(a, out _)).Select(int.Parse).ToArray(); foreach (int halle in wahl.Length > 0 ? wahl : new[] { 1, 13, 14, 15 })
             {
                 if (s.held.halle != halle) { s.held.halle = halle; s.Betrete(4711); } Grafik.Setze(1, 0, 1, true, false); yield return new WaitForSecondsRealtime(5); bild.Clear(); karte.Clear(); cpu.Clear(); yield return new WaitForSecondsRealtime(3);
                 float M(List<float> l) => l.Count > 0 ? l.OrderBy(x => x).ElementAt(l.Count / 2) : 0;
@@ -54,19 +54,20 @@ namespace Nachtjahre
         /// „-messlauf hallen“: Fingerabdruck jeder Halle aus einer festen Zahl, in netz-hallen.txt. Muss auf Mac, Windows und Linux gleich sein, sonst stehen im gemeinsamen Spiel die Wände verschieden.
         IEnumerator Fingerabdruck()
         {
-            var s = Spiel.I; bericht.Clear(); for (int h = 1; h <= 13; h++) for (int n = 0; n < 3; n++)
+            var s = Spiel.I; bericht.Clear(); for (int h = 1; h <= 15; h++) for (int n = 0; n < 3; n++)
             {
                 s.held.halle = h; s.Betrete(4711 + n * 977); yield return null; var g = s.hallen.gitter; uint f = 2166136261; int frei = 0; for (int y = 0; y < 400; y++) for (int x = 0; x < 400; x++) { bool da = g.Frei(x, y); if (da) frei++; f = (f ^ (da ? 1u : 2u)) * 16777619; }
                 uint d = 2166136261; foreach (var c in s.hallen.schreine) { d = (d ^ (uint)Mathf.RoundToInt(c.transform.position.x * 4)) * 16777619; d = (d ^ (uint)Mathf.RoundToInt(c.transform.position.z * 4)) * 16777619; } bericht.Add($"{h}/{n} frei {frei} Boden {f:x8} Lichter {d:x8}");
             }
             File.WriteAllLines(Path.Combine(Application.persistentDataPath, "netz-hallen.txt"), bericht);
         }
-        /// „-messlauf wirt“ öffnet eine Halle über das Internet, „-messlauf gast CODE“ tritt bei. Beide schreiben auf, was sie sehen, in netz-wirt.txt und netz-gast.txt. Die letzte Zeile ist „ok“ oder „FEHLER“.
+        /// „-messlauf wirt [Halle]“ öffnet eine Halle über das Internet, „-messlauf gast CODE“ tritt bei. Beide schreiben auf, was sie sehen, in netz-wirt.txt und netz-gast.txt. Die letzte Zeile ist „ok“ oder „FEHLER“.
         IEnumerator Gemeinsam(string code)
         {
-            bool wirt = code == null; var datei = Path.Combine(Application.persistentDataPath, wirt ? "netz-wirt.txt" : "netz-gast.txt"); bericht.Clear(); void Sag(string t) { bericht.Add(t); File.WriteAllLines(datei, bericht); } var s = Spiel.I; Grafik.Setze(0, 0, 1, true, false); if (wirt) s.OeffneHalle(true); else Netz.TrittBei(code);
+            bool wirt = code == null; var datei = Path.Combine(Application.persistentDataPath, wirt ? "netz-wirt.txt" : "netz-gast.txt"); bericht.Clear(); void Sag(string t) { bericht.Add(t); File.WriteAllLines(datei, bericht); } var s = Spiel.I; Grafik.Setze(0, 0, 1, true, false); if (wirt) { if (int.TryParse(System.Environment.GetCommandLineArgs().SkipWhile(a => a != "wirt").Skip(1).FirstOrDefault(), out int h)) { s.held.halle = h; s.Betrete(4711); } s.OeffneHalle(true); } else Netz.TrittBei(code);
             float t = 0; while (!(Netz.An && Netz.Code != "") && t < 45) { t += Time.unscaledDeltaTime; yield return null; } Sag($"Code {Netz.Code}"); if (!Netz.An) { Sag("FEHLER " + Netz.Fehler + Netz.Lage); yield break; } while (Kaempe.Alle.Count < 2 && t < 150) { t += Time.unscaledDeltaTime; yield return null; }
             bool da = Kaempe.Alle.Count > 1, tot = false; for (int i = 0; da && i < 5; i++) { yield return new WaitForSecondsRealtime(2); if (!Netz.An) { tot = true; break; } var m = Kaempe.Alle.OfType<Mitspieler>().FirstOrDefault(); if (wirt && i == 2) foreach (var g in Gegner.Alle.Take(5).ToArray()) g.Treffe(new Schlag { schaden = 1e7f, von = s.spieler }); Sag($"{i} Halle {s.held.halle}, Feinde {Gegner.Alle.Count(g => !g.tot)}, ich {s.spieler.transform.position}, dort {(m ? m.transform.position.ToString() : "niemand")}, gesendet {Netz.Gesendet / 1024} KB, empfangen {Netz.Empfangen / 1024} KB"); }
+            if (da && !Application.isBatchMode) { ScreenCapture.CaptureScreenshot(Path.ChangeExtension(datei, ".png")); yield return new WaitForSecondsRealtime(1); }
             Sag(da && !tot ? "ok" : "FEHLER " + (da ? "abgerissen" : "niemand kam")); if (wirt) yield return new WaitForSecondsRealtime(4); Netz.Verlasse(); yield return new WaitForSecondsRealtime(2);
         }
         IEnumerator Start()

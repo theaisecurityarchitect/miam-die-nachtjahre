@@ -56,7 +56,6 @@ namespace Nachtjahre
                 g.gleiter.Neu(g.zuletzt, g.transform.eulerAngles.y, ort, w); if ((z & 32) != 0) { var k = g.Leib; k.localPosition = new Vector3(k.localPosition.x, hoch, k.localPosition.z); if (k.gameObject.activeSelf != an) k.gameObject.SetActive(an); }
             }
         }
-        protected virtual void Fest(bool an) { }
         ref float Uhr(int i) { switch (i) { case 0: return ref brandT; case 1: return ref frostT; case 2: return ref fesselT; case 3: return ref schockT; case 4: return ref blendT; case 5: return ref wankT; default: return ref langsamT; } }
 
         /// Folgt den Meldungen. Hat ein Zauber hier etwas verschoben, wird das gemerkt und zurückgemeldet.

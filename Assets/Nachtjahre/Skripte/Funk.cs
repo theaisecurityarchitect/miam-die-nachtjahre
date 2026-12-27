@@ -19,7 +19,7 @@ namespace Nachtjahre
 
     /// Worum ein Gast die Halle bittet
     public enum Wunsch : byte { Wecken, Schrein, Hinterhalt, Helfen, Weiter }
-    public enum Anlass : byte { Besiegt, Mutter, Schrein, Endkampf, Bresche, Tiefer, Neubeginn, Aufgeholfen }
+    public enum Anlass : byte { Besiegt, Mutter, Schrein, Endkampf, Bresche, Tiefer, Neubeginn, Aufgeholfen, Glutwerk }
 
     /// Ein Bild, das länger steht und über seine Nummer wiedergefunden wird. 0 = nur hier.
     public interface IFunk { ushort Funk { get; set; } }

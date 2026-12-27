@@ -1,7 +1,7 @@
 using UnityEditor; using UnityEditor.Build; using UnityEditor.Build.Reporting;
 /// Baut die Mac-App. Läuft sie gerade, landet der Bau in Builds/macOS-neu.
 public static class Bau {
-  const string Fassung = "0.4.0";
+  const string Fassung = "0.5.0";
   /// Prüfbau, der auch im Hintergrund weiterläuft, damit man ihn ansehen kann, ohne jemanden zu stören
   public static string Probe() { PlayerSettings.runInBackground = true; try { return Baue("Builds/Probe/Nachtjahre.app"); } finally { PlayerSettings.runInBackground = false; } }
   public static string Mac() {

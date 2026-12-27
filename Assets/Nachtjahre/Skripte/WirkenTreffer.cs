@@ -199,7 +199,7 @@ namespace Nachtjahre
         float heilSumme;
         void Leben(float dt)
         {
-            float g = R("keinmorgen") > 0 ? maxLeben * .7f : maxLeben, reg = S("regen"); if (inFlaeche > 0 && R("m_heimat") > 0) reg += maxLeben * .012f; if (leben < g) leben = Mathf.Min(g, leben + reg * dt); bool ruht = R("ohneruhe") > 0 && !laeuft; if (!ruht) kraft = Mathf.Min(maxKraft, kraft + (w["kraftRegen"] * (Spiel.I.ImKampf ? 1 : 4) * (ImGleichgewicht ? 1.25f : 1) * (1 - Mathf.Min(.8f, R("zaeh"))) * (leben < maxLeben * .5f ? 1 + R("kraftnot") : 1) + SegenRegel("fluss")) * dt);
+            float g = R("keinmorgen") > 0 ? maxLeben * .7f : maxLeben, reg = S("regen"); if (inFlaeche > 0 && R("m_heimat") > 0) reg += maxLeben * .012f; if (leben < g) leben = Mathf.Min(g, leben + reg * dt); bool ruht = R("ohneruhe") > 0 && !laeuft; if (!ruht) kraft = Mathf.Min(maxKraft, kraft + (Spiel.I.Hitze >= 60 ? .5f : 1) * (w["kraftRegen"] * (Spiel.I.ImKampf ? 1 : 4) * (ImGleichgewicht ? 1.25f : 1) * (1 - Mathf.Min(.8f, R("zaeh"))) * (leben < maxLeben * .5f ? 1 + R("kraftnot") : 1) + SegenRegel("fluss")) * dt);
             if (R("ruht") > 0 && Mathf.Abs(waage) > 60) leben = Mathf.Max(1, leben - maxLeben * .02f * dt); if (nachT > 0) { float d = Mathf.Min(nachT, Mathf.Max(nachT * .35f, maxLeben * .02f) * dt); nachT -= d; if (leben - d > 1) leben -= d; else { nachDirekt = true; nachT = 0; Treffe(new Schlag { schaden = d + 5 }); nachDirekt = false; } }
         }
         /// Alle Uhren der Gaben, Pfade und Sterne

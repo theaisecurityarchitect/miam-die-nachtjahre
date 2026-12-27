@@ -31,12 +31,12 @@ namespace Nachtjahre
         public static void Sage(Spieler s)
         {
             var k = s.figur.transform; Netz.Neu(Post.Stand).V(s.transform.position).W(k.eulerAngles.y).W(Quaternion.LookRotation(s.blick).eulerAngles.y).F(k.localPosition.y).F(s.leben).F(s.maxLeben).F(s.schild)
-                .B((s.tot ? 1 : 0) | (s.Unverwundbar ? 2 : 0) | (s.Verborgen ? 4 : 0) | (s.Lautlos ? 8 : 0) | (s.figur.Zu_sehen ? 16 : 0) | (s.TierFrisst ? 32 : 0)).S(s.TierArt).Lose();
+                .B((s.tot ? 1 : 0) | (s.Unverwundbar ? 2 : 0) | (s.Verborgen ? 4 : 0) | (s.Lautlos ? 8 : 0) | (s.figur.Zu_sehen ? 16 : 0) | (s.TierFrisst ? 32 : 0)).S(s.TierArt).B(Mathf.RoundToInt(Spiel.I.Hitze)).Lose();
         }
-        public float Schild { get; private set; }
+        public float Schild { get; private set; } public float Hitze { get; private set; }
         public void Hoere(Puffer p)
         {
-            var ort = p.V(); float w = p.W(); blick = Quaternion.Euler(0, p.W(), 0) * Vector3.forward; hoch = p.F(); leben = p.F(); maxLeben = Mathf.Max(1, p.F()); Schild = p.F(); int z = p.B(); var art = p.S() ?? ""; bool lag = tot; tot = (z & 1) != 0; fest = (z & 2) != 0; bool weg = (z & 4) != 0; lautlos = (z & 8) != 0;
+            var ort = p.V(); float w = p.W(); blick = Quaternion.Euler(0, p.W(), 0) * Vector3.forward; hoch = p.F(); leben = p.F(); maxLeben = Mathf.Max(1, p.F()); Schild = p.F(); int z = p.B(); var art = p.S() ?? ""; Hitze = p.B(); bool lag = tot; tot = (z & 1) != 0; fest = (z & 2) != 0; bool weg = (z & 4) != 0; lautlos = (z & 8) != 0;
             gleiter.Neu(transform.position, figur.transform.eulerAngles.y, ort, w); wer.liegt = tot; if (lag && !tot) figur.Arme(false);
             if (weg != verborgen) { verborgen = weg; figur.Tonung(weg ? new Color(.35f, .4f, .55f) : Color.white); }
             if (art != tierArt) { tierArt = art; if (tier) { Wildtier.Gib(tier); tier = null; } if (art != "") { tier = Wildtier.Baue(art, transform, 1); if (tier) tier.folgt = figur.transform; } } bool sehen = (z & 16) != 0; if (figur.Zu_sehen != sehen) figur.Sichtbar(sehen);

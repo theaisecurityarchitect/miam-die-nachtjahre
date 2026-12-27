@@ -74,4 +74,4 @@ Gebaut mit Unity 6000.7.1f1. Rechte und Quellen: [LIZENZEN.md](LIZENZEN.md)
 
 ## Stand
 
-Frühe Fassung 0.4. Allein oder gemeinsam bis zu viert, deutsch. Spielbar sind Akt I bis VI (Jahr 0 bis 2160) und Akt VIII (Jahr 3000), mit 18 Klassen. Akt VII, IX und X fehlen noch. Fehler bitte als [Issue](../../issues) melden, unter Windows am besten mit der Datei `%USERPROFILE%\AppData\LocalLow\Miam\Miam – Die Nachtjahre\Player.log`.
+Frühe Fassung 0.5. Allein oder gemeinsam bis zu viert, deutsch. Spielbar sind Akt I bis VIII (Jahr 0 bis 3000), mit 18 Klassen. Akt IX und X fehlen noch. Fehler bitte als [Issue](../../issues) melden, unter Windows am besten mit der Datei `%USERPROFILE%\AppData\LocalLow\Miam\Miam – Die Nachtjahre\Player.log`.

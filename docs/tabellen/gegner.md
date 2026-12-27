@@ -58,6 +58,16 @@
 | Die Stollen und die Schlundpforte (Jahr 2160) | **Stützenbrecher** | stuetze | 210 | 28 | 1 | Schlägt nicht dich, sondern den Balken über dir. |
 | Die Stollen und die Schlundpforte (Jahr 2160) | **Schwurbruder** | nah | 148 | 21 | 1 | Kennt drei andere, mehr nicht. Fällt die Sprecherin, weiß er nicht mehr, auf wen er hört. |
 | Die Stollen und die Schlundpforte (Jahr 2160) | **Schwursprecherin** | zauber | 164 | 25 | 1 | Sagt den Schwur vor, damit ihn keiner vergisst. Solange sie spricht, steht jeder wieder auf. |
+| Der Tempel der Ersten Flamme (Jahr 2600) | **Rauchkobold** | ruecken | 50 | 14 | 1 | Wohnt im Rauchabzug und zählt, wer betet und wer nur die Lippen bewegt. Wem er es erzählt, sagt er nicht. |
+| Der Tempel der Ersten Flamme (Jahr 2600) | **Kohlenschwenker** | fern | 96 | 23 | 1 | Schwenkt das Räucherfass über den Köpfen der Betenden. Heute macht er es auf. Schweigt die Vorbeterin, stellt er es hin. |
+| Der Tempel der Ersten Flamme (Jahr 2600) | **Tempelwacht** | schild | 220 | 24 | 1 | Lässt jeden hinein. Hinaus lässt sie nur, wer die Hände sauber hat. |
+| Der Tempel der Ersten Flamme (Jahr 2600) | **Flammentänzerin** | tanz | 188 | 32 | 1 | Geht in eine Glutrinne hinein und aus einer anderen heraus. Ist die Rinne kalt, muss sie laufen wie alle. |
+| Der Tempel der Ersten Flamme (Jahr 2600) | **Vorbeterin** | zauber | 164 | 24 | 1 | Singt den Drachen Namen vor, die sie sich nie gegeben haben. Zuerst zum Schweigen bringen. |
+| Der untere Grund der Tiefen Hallen (Jahr 2850) | **Erstbrut** | nah | 56 | 16 | 1 | Bleich und fast blind. In den Listen steht dafür das Wort Ungeziefer. |
+| Der untere Grund der Tiefen Hallen (Jahr 2850) | **Lotwerfer** | fern | 100 | 25 | 1 | Prüft mit dem Bleilot, ob eine Wand gerade steht. Er wirft es genauso genau. |
+| Der untere Grund der Tiefen Hallen (Jahr 2850) | **Hausklinge** | sprung | 206 | 33 | 1 | Trägt Farben, die du kennst. Sie bewacht hier eine Lieferung, mehr hat man ihr nicht gesagt. |
+| Der untere Grund der Tiefen Hallen (Jahr 2850) | **Antreiber** | antreiber | 216 | 27 | 1 | Schlägt den Takt. Er trifft niemanden damit, sagt er. Fehlt der Takt, hören sie auf zu graben. |
+| Der untere Grund der Tiefen Hallen (Jahr 2850) | **Schuldschreiberin** | zaehl | 166 | 25 | 1 | Wen sie lange genug ansieht, der steht im Buch. Zuerst zum Aufhören bringen. |
 | Tiefe Hallen (3000) | **Netzbrut** | nah | 26 | 6 | 1 | Schwarmtier. Einzeln harmlos, nie einzeln. |
 | Tiefe Hallen (3000) | **Giftspeier** | fern | 44 | 11 | 1 | Bleibt auf Abstand und spuckt Gift. |
 | Tiefe Hallen (3000) | **Verschleppter Gräber** | nah | 52 | 9 | 1 | Goblins in den Ketten der Nachtelben. Tötest du ihre Herrin, legen sie die Waffen nieder. |

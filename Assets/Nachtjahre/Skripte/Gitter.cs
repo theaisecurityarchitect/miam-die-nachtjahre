@@ -97,6 +97,7 @@ namespace Nachtjahre
         {
             var aus = new List<Vector3>(); int s = Index(von), z = NaechsteFreie(nach); if (z < 0) return aus;
             if (Bahn(von, nach, r) && Frei(nach)) { aus.Add(nach); return aus; }
+            if (s == z) { if (Frei(nach)) aus.Add(nach); return aus; } // dicht an einer Säule: dasselbe Feld, aber keine freie Bahn
             g.Clear(); offen.Clear(); g[s] = 0; weg[s] = s; offen.Push(s, 0); bool da = false; int schritte = 0;
             while (offen.Count > 0 && schritte++ < 60000)
             {

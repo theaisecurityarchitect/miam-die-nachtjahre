@@ -23,12 +23,12 @@ namespace Nachtjahre
         // ------------------------------------------------------------ Welche Halle steht
         public void SchreibeHalle(Puffer p)
         {
-            p.I(saatJetzt).B(held.halle).B(held.nacht).B(held.taten.Count); foreach (var t in held.taten) p.S(t); int m = 0; for (int i = 0; i < hallen.schreine.Count; i++) if (hallen.schreine[i].brennt || hallen.schreine[i].Laedt) m |= 1 << i; p.B(m).J(hallen.tor && hallen.tor.Offen).J(mutterDa).J(sieg).V(spieler.transform.position);
+            p.I(saatJetzt).B(held.halle).B(held.nacht).B(held.taten.Count); foreach (var t in held.taten) p.S(t); int m = 0; for (int i = 0; i < hallen.schreine.Count; i++) if (hallen.schreine[i].brennt || hallen.schreine[i].Laedt) m |= 1 << i; p.B(m).J(hallen.tor && hallen.tor.Offen).J(mutterDa).J(sieg).V(spieler.transform.position); if (hallen.werk) hallen.werk.Schreibe(p);
         }
         public void BetreteGast(Puffer p)
         {
             int saat = p.I(), halle = p.B(), nacht = p.B(); var taten = new List<string>(); for (int k = p.B(); k > 0; k--) taten.Add(p.S()); int brennt = p.B(); bool offen = p.J(), kampf = p.J(), vorbei = p.J(); var ort = p.V(); if (InHalle) Sichern(); held.WerdeGast(halle, nacht, taten); Betrete(saat);
-            for (int i = 1; i < hallen.schreine.Count; i++) if ((brennt >> i & 1) != 0) hallen.schreine[i].Entfache(); if (offen) hallen.tor.Oeffne(); mutterDa = kampf; sieg = vorbei; if (vorbei) SetzeAbgang(); spieler.transform.position = Neben(ort); fokus = spieler.transform.position; passGesagt = held.Reisepass(); Netz.StelleAlle(); Leib.ZeigeAlle(-1); Netz.Neu(Post.Bereit).Fest();
+            for (int i = 1; i < hallen.schreine.Count; i++) if ((brennt >> i & 1) != 0) hallen.schreine[i].Entfache(); if (offen) hallen.tor.Oeffne(); if (hallen.werk) Glutwerk.Lies(p, hallen.werk); mutterDa = kampf; sieg = vorbei; if (vorbei) SetzeAbgang(); spieler.transform.position = Neben(ort); fokus = spieler.transform.position; passGesagt = held.Reisepass(); Netz.StelleAlle(); Leib.ZeigeAlle(-1); Netz.Neu(Post.Bereit).Fest();
         }
         Vector3 Neben(Vector3 o) => hallen.gitter.Schiebe(o + Quaternion.Euler(0, 40 + Netz.Nr * 110, 0) * Vector3.forward * 1.7f, .45f);
         void SagHalle() { if (!Netz.An || Netz.Gast) return; Netz.StelleAlle(); if (!Netz.Zuhoerer) return; SchreibeHalle(Netz.Neu(Post.Halle)); Netz.Lege(true); }
@@ -52,6 +52,7 @@ namespace Nachtjahre
                 case Anlass.Endkampf: Herein(p.V()); break;
                 case Anlass.Bresche: BrescheAnsagen(); break;
                 case Anlass.Neubeginn: Weiter(true); break;
+                case Anlass.Glutwerk: if (hallen.werk) hallen.werk.Tu((Was)p.B(), p.B(), false); break;
             }
         }
         /// Worum ein Gast bittet
@@ -129,6 +130,6 @@ namespace Nachtjahre
         /// Wer im eigenen Weg an derselben Stelle steht, kommt auch zu Hause weiter.
         public void GastSieg() { if (eigen == null || eigen.halle != halle) return; eigen.halle++; eigen.tiefste = Mathf.Max(eigen.tiefste, eigen.halle); eigen.erzaehlt = Mathf.Max(eigen.erzaehlt, halle); eigen.nachtFrei = Mathf.Max(eigen.nachtFrei, nachtFrei); }
         /// Führt etwas mit dem eigenen Stand aus, auch zu Gast
-        void MitEigenem(Action a) { if (eigen == null) { a(); return; } var gast = Stelle(); Nimm(eigen); try { a(); } finally { Nimm(gast); } }
+        public void MitEigenem(Action a) { if (eigen == null) { a(); return; } var gast = Stelle(); Nimm(eigen); try { a(); } finally { Nimm(gast); } }
     }
 }

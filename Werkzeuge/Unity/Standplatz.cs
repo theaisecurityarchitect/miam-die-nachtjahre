@@ -1,0 +1,5 @@
+using System.Linq; using UnityEngine; using Nachtjahre;
+/// Welche Felder um den Endgegner sind frei, und kommt er mit seiner Breite vom Fleck?
+public static class Standplatz { public static string Jetzt() { var s = Spiel.I; var b = Gegner.Alle.OfType<Endgegner>().FirstOrDefault(); if (!b) return "kein Boss"; var g = s.hallen.gitter; var p = b.transform.position; string a = $"Boss {p:0.00} heim {s.hallen.raeume.First(r => r.art == Raumart.Mutter).Mitte:0.0} Seite {s.hallen.ringSeite} frei {g.Frei(p)} Schiebe {g.Schiebe(p, .7f):0.00}\n";
+  for (int i = 0; i < 8; i++) { var r = Quaternion.Euler(0, i * 45, 0) * Vector3.forward; var q = p; for (int k = 0; k < 60; k++) q = g.Bewege(q, r * .05f, .7f); a += $"{i * 45}°: {(q - p).magnitude:0.0}  "; }
+  a += $"\nzum Helden: Bahn {g.Bahn(p, s.spieler.transform.position, .8f)} Richtung {g.Richtung(p)} Abstand {g.Abstand(p)}\n"; for (int y = 8; y >= -8; y--) { for (int x = -10; x <= 10; x++) { var q = p + new Vector3(x, 0, y); a += x == 0 && y == 0 ? "B" : (q - s.spieler.transform.position).sqrMagnitude < .6f ? "H" : g.Frei(q) ? "." : "#"; } a += "\n"; } return a; } }
