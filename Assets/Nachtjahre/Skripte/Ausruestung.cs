@@ -147,7 +147,7 @@ namespace Nachtjahre
             var w = new Werte(); kraefte = null;
             w.Plus(Klasse.werte); w.Plus(Haus.werte);
             w["leben"] += (stufe - 1) * 13; w["kraft"] += (stufe - 1) * 3; w["ruestung"] += (stufe - 1) * 1.5f;
-            w["regen"] += 1.2f + stufe * .15f; w["kraftRegen"] += 6 + stufe * .1f; w["krit"] += .05f; w["kritSchaden"] += .5f;
+            w["regen"] += 1.2f + stufe * .15f; w["kraftRegen"] += 2.2f + stufe * .04f; w["krit"] += .05f; w["kritSchaden"] += .5f;
             foreach (var s in an) s.Zaehle(w);
             foreach (var sa in Daten.I.saetze) { int n = Teile(sa.id); if (n >= 2) foreach (var st in sa.stufen) if (n >= st.teile) w.Plus(st.werte); }
             RechneQuest(w); RechneKoennen(w); Attribute(w);

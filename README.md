@@ -28,6 +28,10 @@ Das Spiel hat keine gekaufte Signatur. Deshalb fragen Windows und macOS einmal n
 - **Mac:** Einmal öffnen und die Meldung schließen. Dann *Systemeinstellungen → Datenschutz & Sicherheit → Dennoch öffnen*.
 - **Steam Deck:** Im Desktop-Modus installieren, dann in Steam *Spiel hinzufügen → Steam-fremdes Spiel* und „Nachtjahre“ wählen. Nur über Steam gestartet erkennt das Spiel den Controller.
 
+### Neue Fassungen
+
+Ab 0.3 holt sich das Spiel neue Fassungen selbst: Auf dem Titelbild erscheint oben rechts ein Knopf. Wer 0.1 oder 0.2 hat, installiert einmal von Hand. Helden bleiben erhalten.
+
 ## Steuerung
 
 | Maus und Tastatur | Controller | Wirkung |
@@ -59,4 +63,4 @@ Gebaut mit Unity 6000.7.1f1. Rechte und Quellen: [LIZENZEN.md](LIZENZEN.md)
 
 ## Stand
 
-Frühe Fassung 0.2. Einzelspieler, deutsch. Spielbar sind Akt I bis VI (Jahr 0 bis 2160) und Akt VIII (Jahr 3000), mit 18 Klassen. Akt VII, IX und X fehlen noch. Fehler bitte als [Issue](../../issues) melden, unter Windows am besten mit der Datei `%USERPROFILE%\AppData\LocalLow\Miam\Miam – Die Nachtjahre\Player.log`.
+Frühe Fassung 0.3. Einzelspieler, deutsch. Spielbar sind Akt I bis VI (Jahr 0 bis 2160) und Akt VIII (Jahr 3000), mit 18 Klassen. Akt VII, IX und X fehlen noch. Fehler bitte als [Issue](../../issues) melden, unter Windows am besten mit der Datei `%USERPROFILE%\AppData\LocalLow\Miam\Miam – Die Nachtjahre\Player.log`.

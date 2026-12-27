@@ -42,6 +42,21 @@ jobs:
           $f = (Select-String -Path probe\spiel.log -Pattern 'Exception|Crash!!!|shader is not supported').Count
           "Läuft nach 100 s: $lebt, Fehler im Protokoll: $f"
           if (-not $lebt -or $f -gt 0) { Select-String -Path probe\spiel.log -Pattern 'Exception|Crash|not supported' | Select-Object -First 20; exit 1 }
+      - name: Erneuert sich das Spiel selbst?
+        shell: pwsh
+        run: |
+          # Eine nachgemachte Release-Angabe (Fassung 99) zeigt auf die eben gebauten Dateien. Geprüft wird beides: installiert und aus der Zip-Datei.
+          function Angabe($datei) { $p = (Resolve-Path $datei).Path; $j = @{ tag_name='v99.0.0'; assets=@(@{ name=(Split-Path $p -Leaf); size=(Get-Item $p).Length; digest='sha256:'+(Get-FileHash $p).Hash.ToLower(); browser_download_url='file:///'+$p.Replace('\','/') }) } | ConvertTo-Json -Depth 5; $z="$PWD\angabe.json"; [IO.File]::WriteAllText($z, $j); 'file:///'+$z.Replace('\','/') }
+          function Pruefe($exe, $paket, $name) {
+            $ordner = Split-Path $exe; $ziel = Join-Path $ordner 'Nachtjahre_Data\app.info'; $gut = Get-Content $ziel -Raw; Set-Content $ziel 'alt'
+            $p = Start-Process $exe -PassThru -ArgumentList '-batchmode','-nographics','-updatequelle',(Angabe $paket),'-updatejetzt','-logFile',"$PWD\probe\update-$name.log"
+            if (-not $p.WaitForExit(240000)) { Stop-Process $p; Write-Error "$name: beendet sich nicht"; exit 1 }
+            $neu = $null; foreach ($i in 1..120) { Start-Sleep 2; $neu = Get-Process Nachtjahre -ErrorAction SilentlyContinue; if ($neu) { break } }
+            $ok = (Get-Content $ziel -Raw) -eq $gut; "${name}: ausgetauscht $ok, neu gestartet $([bool]$neu)"; if ($neu) { Stop-Process $neu -Force; Start-Sleep 3 }
+            if (-not $ok -or -not $neu) { Get-Content "$PWD\probe\update-$name.log" | Select-String 'Aktualisierung|Exception'; exit 1 } }
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Nachtjahre.exe | Select-Object -First 1).FullName
+          Pruefe $exe 'ausgabe\Nachtjahre-Windows-Setup.exe' 'installiert'
+          Pruefe "$PWD\spiel\Nachtjahre\Nachtjahre.exe" 'Nachtjahre-Windows.zip' 'zip'
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: probe, path: probe }
@@ -49,3 +64,16 @@ jobs:
         if: ${{ inputs.hochladen }}
         shell: pwsh
         run: gh release upload $env:MARKE ausgabe\Nachtjahre-Windows-Setup.exe --clobber
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", MARKE: "${{ inputs.fassung }}" }
+    steps:
+      - name: Startet das Spiel, und erneuert es sich selbst?
+        run: |
+          gh release download "$MARKE" -p Nachtjahre-Linux.tar.gz; mkdir "ein Ordner"; tar xzf Nachtjahre-Linux.tar.gz -C "ein Ordner"; O="$PWD/ein Ordner/Nachtjahre"; P="$PWD/Nachtjahre-Linux.tar.gz"
+          echo alt > "$O/Nachtjahre_Data/app.info"; echo eigenes > "$O/meine-datei.txt"
+          echo "{\"tag_name\":\"v99.0.0\",\"assets\":[{\"name\":\"Nachtjahre-Linux.tar.gz\",\"size\":$(stat -c%s "$P"),\"digest\":\"sha256:$(sha256sum "$P" | cut -d' ' -f1)\",\"browser_download_url\":\"file://$P\"}]}" > angabe.json
+          timeout 240 "$O/Nachtjahre.x86_64" -batchmode -nographics -updatequelle "file://$PWD/angabe.json" -updatejetzt -logFile "$PWD/log.txt" || true; sleep 6
+          grep -aE "Aktualisierung:|Exception" log.txt | head; pgrep -f Nachtjahre.spiel && echo "neu gestartet"; pkill -f Nachtjahre.spiel || true
+          ! grep -q '^alt$' "$O/Nachtjahre_Data/app.info" && test -f "$O/meine-datei.txt" && echo "ausgetauscht, eigene Datei noch da"

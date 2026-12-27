@@ -10,7 +10,7 @@ namespace Nachtjahre
     /// Einstellungen: Steuerung, Bild, Ton. Jede Zeile wird mit links und rechts verstellt, die Reiter wechseln mit den Schultertasten.
     public partial class Oberflaeche
     {
-        static readonly string[] Seiten = { "Steuerung", "Bild", "Ton" }; int seite; string faengt; Griff faengtBild; Label faengtText, geraetZeile; float faengtT; bool faengtFrei; int faengtZu = -9;
+        static readonly string[] Seiten = { "Steuerung", "Bild", "Ton", "Spiel" }; int seite; string faengt; Griff faengtBild; Label faengtText, geraetZeile; float faengtT; bool faengtFrei; int faengtZu = -9;
         /// Es wird gerade auf eine neue Taste gewartet: Dann darf kein Druck etwas anderes auslösen.
         bool Faengt => faengt != null || Time.frameCount <= faengtZu + 1;
 
@@ -19,7 +19,7 @@ namespace Nachtjahre
         void Einstellungen()
         {
             var t = E("tafel einstellung"); var kopf = E("einstellkopf", E("nurpad", new Griff("ReiterLinks"))); for (int i = 0; i < Seiten.Length; i++) { int n = i; var b = new Button(() => Seite(n)) { text = Seiten[i], focusable = false }; b.AddToClassList("einstellreiter"); b.EnableInClassList("an", i == seite); kopf.Add(b); } kopf.Add(E("nurpad", new Griff("ReiterRechts"))); t.Add(kopf);
-            var leib = E("einstellleib"); t.Add(leib); if (seite == 0) Steuerseite(leib); else if (seite == 1) Bildseite(leib); else Tonseite(leib);
+            var leib = E("einstellleib"); t.Add(leib); if (seite == 0) Steuerseite(leib); else if (seite == 1) Bildseite(leib); else if (seite == 2) Tonseite(leib); else Spielseite(leib);
             t.Add(E("einstellfuss", new Griffzeile("{Zurueck} Zurück", "nurpad"), E("dehner"), seite == 0 ? K("Belegung zurücksetzen", () => { Belegung.Zuruecksetzen(); Oeffne("Einstellungen"); }, "klein") : null, K("Zurück", EinstellungenZu, "klein"))); Fuehrung(t); tafel.Add(t);
         }
         void EinstellungenZu() { PlayerPrefs.Save(); if (Spiel.I.InHalle) Oeffne("Menü"); else Schliesse(); }
@@ -38,6 +38,11 @@ namespace Nachtjahre
             if (!Geraet.Deck) Wahl(l, "Fenster", new[] { "Im Fenster", "Vollbild" }, () => voll ? 1 : 0, v => { voll = v == 1; Screen.fullScreen = voll; }); voll = Screen.fullScreen;
         }
         bool voll;
+        void Spielseite(VisualElement l)
+        {
+            Wahl(l, "Nach neuen Fassungen sehen", new[] { "Aus", "An" }, () => Aktualisierung.Suchen ? 1 : 0, v => Aktualisierung.Suchen = v == 1, "Fragt beim Start bei GitHub nach. Geladen wird erst, wenn du es willst");
+            var z = L("", "infotext"); void Zeig() => Text(z, $"Du spielst Fassung {Application.version}. " + (Aktualisierung.Ist switch { Aktualisierung.Stand.Sucht => "Sehe nach …", Aktualisierung.Stand.Aktuell => "Das ist die neueste.", Aktualisierung.Stand.Nichts => Aktualisierung.Grund == "" ? "" : Aktualisierung.Grund + ".", _ => $"Fassung {Aktualisierung.Neu} ist da. Du findest sie auf dem Titelbild." })); Zeig(); z.schedule.Execute(Zeig).Every(300); l.Add(K("Jetzt nachsehen", Aktualisierung.SieheNach, "klein")); l.Add(z);
+        }
         void Tonseite(VisualElement l) { void R(string n, string k, float v, Action<float> s) { var r = new Slider(n, 0, 1) { value = v, pageSize = .1f }; r.AddToClassList("regler"); var z = L("", "reglerzahl"); void Zeig(float x) => z.text = $"{Mathf.RoundToInt(x * 100)} %"; Zeig(v); r.Add(z); r.RegisterValueChangedCallback(e => { s(e.newValue); Zeig(e.newValue); PlayerPrefs.SetFloat(k, e.newValue); }); l.Add(r); } R("Musik", "musik", Ton.LautMusik, v => Ton.LautMusik = v); R("Klänge", "klang", Ton.LautKlang, v => Ton.LautKlang = v); R("Stimme", "stimme", Ton.LautStimme, v => Ton.LautStimme = v); }
 
         // ------------------------------------------------------------ Steuerung

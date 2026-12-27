@@ -40,3 +40,13 @@ Ein Glutschrein muss entzündet und einige Sekunden gehalten werden, während di
 ## Treffergefühl
 
 Kurzer Stillstand (35 bis 50 ms), Funken in der Farbe des Elements, Rückstoß nach Gewicht, Aufblitzen, Zahl, eigener Klang für Volltreffer, leichtes Rütteln. Alles liegt in `Spieler.Triff` und `Wirkung`.
+
+## Kraft
+
+Bis Fassung 0.2 floss Kraft so schnell nach, dass die blaue Anzeige voll blieb. Seit 0.3 gilt:
+
+- **Nachfluss:** 2,2 je Sekunde, dazu 0,04 je Stufe und die Werte der Ausrüstung. Im Gleichgewicht ein Viertel mehr, außerhalb des Kampfes das Vierfache.
+- **Grundangriff:** Trifft er, gibt er einmal 1,5 Kraft zurück. Wer leer ist, schlägt sich wieder frei.
+- **Kosten:** Je Klasse ein Faktor `KRAFTMAL` in `Werkzeuge/daten.py`, damit alle Klassen ähnlich haushalten müssen.
+- **Ziel:** Im Endkampf im Schnitt 40 bis 70 % Kraft, zwischendurch fast leer. `boss.sh` misst es in den Spalten Kraft, tiefst und zu wenig. Gemessen (18 Klassen, Hallen 2 und 12): Ø 61 %, tiefst 33 %, 29 von 36 Kämpfen gewonnen.
+- Manche Gaben zahlen mit Leben statt Kraft (`blutpreis`). Dann bleibt die Anzeige mit Absicht voll.

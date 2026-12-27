@@ -68,6 +68,8 @@ namespace Nachtjahre
         void Aufprall(Gegner g, Faehigkeit f, Vector3 r) => Spiel.I.Spaeter(.22f, () => { if (!g || g.tot || G.Frei(g.transform.position + r * (g.radius + .9f))) return; g.wankT = Mathf.Max(g.wankT, 1.1f / Mathf.Max(1, Mathf.Sqrt(g.schwere))); Wirkung.Splitter(g.Brust, new Color(.45f, .4f, .36f), 9, 5); Ton.Spiele("Einschlag_erde", g.transform.position, .6f); Triff(g, f.Neben, .5f, Vector3.zero, 0); });
 
         // ------------------------------------------------------------ Folgen
+        /// Ein Grundangriff, der trifft, gibt einmal Kraft zurück. So kommt man auch leer wieder ins Spiel.
+        const float Grundkraft = 1.5f; bool grundVoll;
         void Folgen(Gegner g, Faehigkeit f, float ist, bool voll, float zustand, bool diener, bool grund)
         {
             var p = g.transform.position; float schwer = Mathf.Max(1, Mathf.Sqrt(g.schwere)), z; float lang = 1 + R("knoten");
@@ -81,6 +83,7 @@ namespace Nachtjahre
             if ((z = f.R("sprengbiss")) > 0) Sprenge(p, 2.2f, f, z); if ((z = f.R("funken")) > 0) Springe(g, f, Mathf.RoundToInt(z), .45f); if ((z = f.R("zehrung")) > 0) { Heile(maxLeben * z, true); if (z >= .015f && Random.value < .5f) Wirkung.Glut(Brust, new Color(1f, .45f, .5f), 2, .3f, .4f, .5f, 1.4f); } if ((z = f.R("naehrt")) > 0) Heile(z, true); if ((z = f.R("kraftzurueck")) > 0) kraft = Mathf.Min(maxKraft, kraft + z);
             if (g.tot) { if ((z = f.R("nachlass")) > 0) Kuerze(z, f.platz); if ((z = f.R("erntet")) > 0) Heile(maxLeben * z); }
             SchuldFolgen(g, f, ist, voll); GestaltFolgen(g, f, ist); SchwurFolgen(g, f, ist, grund); TuerFolgen(g, f, ist, voll, diener); WinterFolgen(g, f, ist, diener); LiedFolgen(g, f, ist, diener, grund); SchmiedFolgen(g, f, ist, voll, diener, grund); GlutFolgen(g, f, diener, grund); SegelFolgen(g, f, ist, diener, grund); GrundFolgen(g, f, diener, grund);
+            if (grund && !diener && grundVoll) { grundVoll = false; kraft = Mathf.Min(maxKraft, kraft + Grundkraft); }
             // Gaben, Pfade, Sterne
             if ((z = R("uebertragen")) > 0 && zustand > 0 && Random.value < z) { int n = 0; var l = Hol(p, 3.4f); foreach (var x in l) if (x != g && n++ < 3) { x.Zustand(f.element, .8f, ist * .5f); Wirkung.Band(g.Brust, x.Brust, .10f, f.Farbe * 1.4f, .25f); } Gib(l); }
             if ((z = R("funke")) > 0 && Random.value < z) Springe(g, f, 1, .6f); if (voll) { if ((z = R("vollzeit")) > 0) Kuerze(z); if ((z = R("sonne")) > 0 && sonneT <= 0) { sonneT = .5f; Pracht.Saeule(f, p, .7f, new Color(1, .86f, .5f) * 2, .35f, 0, 0, 5); Sprenge(p, 2.6f, f, z / Mathf.Max(.3f, f.schaden)); } }
@@ -196,7 +199,7 @@ namespace Nachtjahre
         float heilSumme;
         void Leben(float dt)
         {
-            float g = R("keinmorgen") > 0 ? maxLeben * .7f : maxLeben, reg = S("regen"); if (inFlaeche > 0 && R("m_heimat") > 0) reg += maxLeben * .012f; if (leben < g) leben = Mathf.Min(g, leben + reg * dt); bool ruht = R("ohneruhe") > 0 && !laeuft; if (!ruht) kraft = Mathf.Min(maxKraft, kraft + (w["kraftRegen"] * (ImGleichgewicht ? 1.6f : 1) * (1 - Mathf.Min(.8f, R("zaeh"))) * (leben < maxLeben * .5f ? 1 + R("kraftnot") : 1) + SegenRegel("fluss")) * dt);
+            float g = R("keinmorgen") > 0 ? maxLeben * .7f : maxLeben, reg = S("regen"); if (inFlaeche > 0 && R("m_heimat") > 0) reg += maxLeben * .012f; if (leben < g) leben = Mathf.Min(g, leben + reg * dt); bool ruht = R("ohneruhe") > 0 && !laeuft; if (!ruht) kraft = Mathf.Min(maxKraft, kraft + (w["kraftRegen"] * (Spiel.I.ImKampf ? 1 : 4) * (ImGleichgewicht ? 1.25f : 1) * (1 - Mathf.Min(.8f, R("zaeh"))) * (leben < maxLeben * .5f ? 1 + R("kraftnot") : 1) + SegenRegel("fluss")) * dt);
             if (R("ruht") > 0 && Mathf.Abs(waage) > 60) leben = Mathf.Max(1, leben - maxLeben * .02f * dt); if (nachT > 0) { float d = Mathf.Min(nachT, Mathf.Max(nachT * .35f, maxLeben * .02f) * dt); nachT -= d; if (leben - d > 1) leben -= d; else { nachDirekt = true; nachT = 0; Treffe(new Schlag { schaden = d + 5 }); nachDirekt = false; } }
         }
         /// Alle Uhren der Gaben, Pfade und Sterne

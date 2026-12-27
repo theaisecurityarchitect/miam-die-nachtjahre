@@ -13,9 +13,21 @@ namespace Nachtjahre
         {
             Vergiss(); wahlNacht = Nacht.Normal; heldInfo = null; platzNr = -1; if (puppe) { Destroy(puppe.gameObject); puppe = null; } var h = Spiel.I.held; var s = E("titelseite"); s.Add(L("Miam", "obertitel")); s.Add(L("Die Nachtjahre", "haupttitel")); s.Add(E("zierlinie links")); s.Add(L("Es beginnt im Jahr 0, vor dem ersten Mond. Sieben Schiffe, eine fremde Küste und die Gesichter derer, die ihr erschlagen habt.", "vorspann"));
             if (h != null) { s.Add(K("Weiterspielen", () => Spiel.I.Betrete(), "gross")); s.Add(E("heldzeile", new Wappen(h.Haus), L($"{h.Hauszeile(h.name)}{(h.Titelzeile is { Length: > 0 } rt ? $"\n<color=#FFD68C>{rt}</color>" : "")}\n<size=90%>{h.Klasse.name} · Stufe {h.stufe}\n{h.Ort}</size>", "heldname"))); }
-            int da = Enumerable.Range(1, Held.Heldenzahl).Count(Held.Belegt); if (da > 0) s.Add(K($"Helden · {da} von {Held.Heldenzahl}", () => Zeige("Helden"), h == null ? "gross" : null)); s.Add(K("Neuer Held", () => NeuerPlatz(Held.Frei()), da == 0 ? "gross" : null)); s.Add(Rueck("Einstellungen", K("Einstellungen", () => Oeffne("Einstellungen")))); s.Add(K("Beenden", Application.Quit)); schirm.Add(new Schleier()); var ohne = L("Das Spiel sieht keinen Controller. Starte es über Steam, dann erkennt es die Tasten des Decks.", "ohnesteam"); ohne.style.display = DisplayStyle.None; ohne.schedule.Execute(() => ohne.style.display = Geraet.OhneSteam ? DisplayStyle.Flex : DisplayStyle.None).StartingIn(1500).Every(1000); s.Add(ohne); schirm.Add(s); schirm.Add(L("Musik, Stimme und Geräusche: ElevenLabs · Modelle und Stoffe: Quaternius, Poly Haven, eigene Schmiede", "fusszeile"));
+            int da = Enumerable.Range(1, Held.Heldenzahl).Count(Held.Belegt); if (da > 0) s.Add(K($"Helden · {da} von {Held.Heldenzahl}", () => Zeige("Helden"), h == null ? "gross" : null)); s.Add(K("Neuer Held", () => NeuerPlatz(Held.Frei()), da == 0 ? "gross" : null)); s.Add(Rueck("Einstellungen", K("Einstellungen", () => Oeffne("Einstellungen")))); s.Add(K("Beenden", Application.Quit)); schirm.Add(new Schleier()); var ohne = L("Das Spiel sieht keinen Controller. Starte es über Steam, dann erkennt es die Tasten des Decks.", "ohnesteam"); ohne.style.display = DisplayStyle.None; ohne.schedule.Execute(() => ohne.style.display = Geraet.OhneSteam ? DisplayStyle.Flex : DisplayStyle.None).StartingIn(1500).Every(1000); s.Add(ohne); schirm.Add(s); var neu = Neufassung(); schirm.Add(neu);
+            // Mit dem Steuerkreuz: rechts zur neuen Fassung, jede andere Richtung zurück
+            void Geh(NavigationMoveEvent e, VisualElement hin) { if (hin == null) return; e.StopPropagation(); w.focusController.IgnoreEvent(e); hin.Focus(); }
+            s.RegisterCallback<NavigationMoveEvent>(e => { if (e.direction == NavigationMoveEvent.Direction.Right && neu.resolvedStyle.display == DisplayStyle.Flex) Geh(e, neu.Q<Button>()); }); neu.RegisterCallback<NavigationMoveEvent>(e => Geh(e, s.Q<Button>()));
+             schirm.Add(L("Fassung " + Application.version, "spielfassung")); schirm.Add(L("Musik, Stimme und Geräusche: ElevenLabs · Modelle und Stoffe: Quaternius, Poly Haven, eigene Schmiede", "fusszeile"));
         }
 
+
+        /// Steht nur da, wenn es bei GitHub eine neuere Fassung gibt. Der Knopf lädt, bricht ab oder baut ein.
+        static VisualElement Neufassung()
+        {
+            var zeile = L("", "neutext"); var knopf = K("", Aktualisierung.Weiter, "neuknopf"); knopf.name = "neufassung"; var balken = E("neubalken"); var voll = E("neuvoll"); balken.Add(voll); var e = E("neufassung", zeile, knopf, balken);
+            void Zeig() { var t = Aktualisierung.Text; e.style.display = t == "" ? DisplayStyle.None : DisplayStyle.Flex; if (t == "") return; Text(knopf, t); knopf.SetEnabled(Aktualisierung.Ist != Aktualisierung.Stand.Prueft); var h = Aktualisierung.Hinweis; Text(zeile, h); zeile.style.display = h == "" ? DisplayStyle.None : DisplayStyle.Flex; balken.style.display = Aktualisierung.Ist == Aktualisierung.Stand.Laedt ? DisplayStyle.Flex : DisplayStyle.None; voll.style.width = Length.Percent(Aktualisierung.Anteil * 100); }
+            Zeig(); e.schedule.Execute(Zeig).Every(250); return e;
+        }
 
         // ------------------------------------------------------------ Haus und Klasse
         Haus haus; KlasseD klasse; VisualElement hausInfo, klasseInfo; Button los; TextField nameFeld; Label wahlName; readonly List<(Haus h, VisualElement e)> hausKn = new(); readonly List<(KlasseD k, VisualElement e)> klasseKn = new();

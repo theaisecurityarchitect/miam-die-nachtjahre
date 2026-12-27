@@ -104,7 +104,7 @@ namespace Nachtjahre
             if (!Spiel.I.InHalle) return; if (ein["Menue"].WasPressedThisFrame()) { if (Offen && offen is not ("Gefallen" or "Frage")) Schliesse(); else if (!Offen && !EbenZu) Oeffne("Menü"); } if (offen is not ("Gefallen" or "Frage") && !(Offen && Geraet.Pad)) { if (ein["Rucksack"].WasPressedThisFrame()) Wechsle("Rucksack"); if (ein["Koennen"].WasPressedThisFrame()) Wechsle("Können"); if (ein["Sterne"].WasPressedThisFrame()) Wechsle("Sterne"); if (ein["Weg"].WasPressedThisFrame()) Wechsle("Weg"); } if (ein["Karte"].WasPressedThisFrame()) { gross = !gross; karte.EnableInClassList("gross", gross); }
             titelT -= dt; titelBox.style.opacity = Mathf.Clamp01(titelT) * Mathf.Clamp01((4.2f - titelT) * 2.2f); hinweisT -= dt; Blende(hinweis, hinweisT); hinweis.style.bottom = spruchT > 0 && sprechTafel.layout.height > 0 ? Mathf.Max(330, hud.layout.height - sprechTafel.layout.yMin + (nutzHoch ? 54 : 12)) : 330; spruchT -= dt; Blende(sprechTafel, spruchT); blut = Mathf.MoveTowards(blut, 0, dt * 1.5f); float not = S.leben / S.maxLeben; blutrand.style.opacity = Mathf.Max(blut * .55f, not < .3f && !S.tot ? .28f + .14f * Mathf.Sin(Time.unscaledTime * 6) : 0); Kampf(); Welt();
         }
-        static void Text(Label l, string t) { if (l.text != t) l.text = t; }
+        static void Text(TextElement l, string t) { if (l.text != t) l.text = t; }
 
         // Zahlen werden nur dann neu geschrieben, wenn sie sich ändern: Im Kampf fordert die Anzeige keinen Speicher an.
         static readonly string[] ziffern = new string[2048], zehntel = { "0,0", "0,1", "0,2", "0,3", "0,4", "0,5", "0,6", "0,7", "0,8", "0,9", "1,0" }; static string Ziffer(int n) => n < 0 ? "0" : n >= ziffern.Length ? n.ToString() : ziffern[n] ??= n.ToString();
