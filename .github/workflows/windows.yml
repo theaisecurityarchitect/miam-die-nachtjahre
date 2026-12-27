@@ -94,7 +94,7 @@ jobs:
           for n in wirt gast; do test "$(tail -1 "$(finde netz-$n.txt)")" = ok; done; rm -rf netz "$HOME/.config/unity3d"
       - name: Startet das Spiel, und erneuert es sich selbst?
         run: |
-          gh release download "$MARKE" -p Nachtjahre-Linux.tar.gz; mkdir "ein Ordner"; tar xzf Nachtjahre-Linux.tar.gz -C "ein Ordner"; O="$PWD/ein Ordner/Nachtjahre"; P="$PWD/Nachtjahre-Linux.tar.gz"
+          gh release download "$MARKE" -p Nachtjahre-Linux.tar.gz --skip-existing; mkdir "ein Ordner"; tar xzf Nachtjahre-Linux.tar.gz -C "ein Ordner"; O="$PWD/ein Ordner/Nachtjahre"; P="$PWD/Nachtjahre-Linux.tar.gz"
           echo alt > "$O/Nachtjahre_Data/app.info"; echo eigenes > "$O/meine-datei.txt"
           echo "{\"tag_name\":\"v99.0.0\",\"assets\":[{\"name\":\"Nachtjahre-Linux.tar.gz\",\"size\":$(stat -c%s "$P"),\"digest\":\"sha256:$(sha256sum "$P" | cut -d' ' -f1)\",\"browser_download_url\":\"file://$P\"}]}" > angabe.json
           timeout 240 "$O/Nachtjahre.x86_64" -batchmode -nographics -updatequelle "file://$PWD/angabe.json" -updatejetzt -logFile "$PWD/log.txt" || true
