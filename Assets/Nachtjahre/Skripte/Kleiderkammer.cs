@@ -17,6 +17,8 @@ namespace Nachtjahre
             ["Zweiundvierzigster"] = ("Türschatten", "#6A6660"), ["Neunzehnter"] = ("Klinge", "#6E6250"), ["Marschierer"] = ("Wache", "#14161E"), ["Hinabgehender"] = ("Heilerin", "#3A3630"),
             ["Kohlenschwenker"] = ("Heilerin", "#C8702C"), ["Flammentaenzerin"] = ("Fackelklinge", "#D8501C"), ["Vorbeterin"] = ("Priesterin", "#E0B048"), ["Hausklinge"] = ("Klinge", "#8A92A0"), ["Antreiber"] = ("Schwurhüter", "#5A5048"), ["Schuldschreiberin"] = ("Heilerin", "#5C5870"),
             ["ErsterGlutwahrer"] = ("Glutwahrerin", "#D8A038"), ["Zaehlmeister"] = ("Magier", "#8A8478"), ["Almaron"] = ("Magier", "#EDE6D2"), ["Schuerer"] = ("Goblin", "#3A3634"), ["Diener"] = ("Goblin", "#8A8272"), ["Alte"] = ("Goblin", "#8E7F92"), ["Lehrling"] = ("Klinge", "#8A92A0"), ["Orkdiener"] = ("Ork", "#6E6658"),
+            ["Nachtschuetze"] = ("Nachtelbschuetze", ""), ["Nachtreiter"] = ("Nachtelbschuetze", "#3A2C5C"), ["Dunkelweberin"] = ("Nachtelbweberin", ""), ["VersunkenerSornion"] = ("Versunkener", "#5B4A2E"),
+            ["Scherbenwerfer"] = ("Nachtelbklinge", "#3E5A7C"), ["Fadenruferin"] = ("Nachtelbweberin", "#4C6CB0"), ["HeerNarendur"] = ("Wache", "#A3261C"), ["HeerSornion"] = ("Klinge", "#5B4A2E"),
         };
         public static bool Kennt(string n) => ersatz.ContainsKey(n);
         public static GameObject Vorlage(string n, out string farbe) { farbe = ""; var f = Array.Find(Bestand.I.figuren, x => x && x.name == n); if (f || !ersatz.TryGetValue(n, out var e)) return f ? f : Bestand.I.Figur(n); farbe = e.farbe; return Bestand.I.Figur(e.figur); }

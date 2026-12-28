@@ -94,8 +94,8 @@ namespace Nachtjahre
             if (f.element == "feuer" && R("brandmitte") > 0) waage = Mathf.MoveTowards(waage, 0, Mathf.Abs(f.waage)); else if (!wende) Waage(f.element == "licht" ? f.waage * (1 - Mathf.Min(.9f, R("lichtwaage"))) : f.waage); if (f.R("mittig") > 0) { waage = 0; Spiel.I.ui.Hinweis("Ausgeglichen."); } if ((z = f.R("kuerzt")) > 0) for (int i = 0; i < abkling.Length; i++) if (i != platz) Kuerze(z, i); Maechte.Gewirkt(this, ganz, ort); return true;
         }
         float Tatdauer(Faehigkeit f) { if (f.art is "wirbel") return f.dauer; if (f.art is "strahl") return f.dauer; float d = f.art switch { "hieb" => .46f, "geschoss" or "wurf" => f.IstGrund ? .44f : .5f, "sprung" => .38f, "segen" or "aura" or "falle" or "unsichtbar" => .45f, "kette" => f.R("selbst") > 0 ? .2f + .15f * f.anzahl : .46f, _ => .55f }; if (f.R("selbst") > 0) return d; return d * (1 - Mathf.Min(.5f, f.R("eilig"))) / Mathf.Max(.4f, f.IstGrund && f.tempo < 16 && f.art == "hieb" ? f.tempo / 16 * Tempo : Tempo); }
-        static bool Wiederholbar(Faehigkeit f) => f.art is "hieb" or "geschoss" or "wurf" or "nova" or "linie" or "regen" or "zone" or "sog" or "fluch" || f.art == "kette" && f.R("selbst") <= 0;
-        void Wiederhole(Faehigkeit f, Vector3 ort, float mal, float spaeter) { if (!Wiederholbar(f)) return; var e = f.Echo(mal); Spiel.I.Spaeter(spaeter, () => { if (this && !tot) Form(e, ort, Zu(ort), .08f, .2f); }); }
+        internal static bool Wiederholbar(Faehigkeit f) => f.art is "hieb" or "geschoss" or "wurf" or "nova" or "linie" or "regen" or "zone" or "sog" or "fluch" || f.art == "kette" && f.R("selbst") <= 0;
+        internal void Wiederhole(Faehigkeit f, Vector3 ort, float mal, float spaeter) { if (!Wiederholbar(f)) return; var e = f.Echo(mal); Spiel.I.Spaeter(spaeter, () => { if (this && !tot) Form(e, ort, Zu(ort), .08f, .2f); }); }
         /// Leben als Preis. Tötet nie.
         void Opfere(float d) { if (d <= 0) return; d = Mathf.Min(d, leben - 1); if (d <= 0) return; leben -= d; Rechne_gegen(d); Wirkung.Funken(Brust, new Color(.95f, .12f, .12f), 8, 3); if (R("m_blutpfand") > 0) SchildPlus(d * R("m_blutpfand"), maxLeben * .3f); }
 

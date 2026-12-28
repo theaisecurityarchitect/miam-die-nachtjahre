@@ -35,7 +35,7 @@ namespace Nachtjahre
         {
             Wahl(l, "Grafik", Grafik.Stufen, () => Grafik.Stufe, v => Grafik.Setze(v, Grafik.Takt, Grafik.Schrift, Grafik.Halten), "Ausgewogen passt zum Steam Deck"); Wahl(l, "Bildrate", Grafik.Takte, () => Grafik.Takt, v => Grafik.Setze(Grafik.Stufe, v, Grafik.Schrift, Grafik.Halten), "Weniger Bilder sparen Akku");
             Wahl(l, "Bildrate halten", new[] { "Aus", "An" }, () => Grafik.Halten ? 1 : 0, v => Grafik.Setze(Grafik.Stufe, Grafik.Takt, Grafik.Schrift, v == 1), "Macht das Bild gröber, bevor es ruckelt"); Wahl(l, "Schrift", Grafik.Schriften, () => Grafik.Schrift, v => { Grafik.Setze(Grafik.Stufe, Grafik.Takt, v, Grafik.Halten); Masstab(); });
-            if (!Geraet.Deck) Wahl(l, "Fenster", new[] { "Im Fenster", "Vollbild" }, () => voll ? 1 : 0, v => { voll = v == 1; Screen.fullScreen = voll; }); voll = Screen.fullScreen;
+            Wahl(l, "Dunkelheit aufhellen", new[] { "Aus", "An" }, () => Grafik.Aufhellen ? 1 : 0, v => Grafik.Aufhellen = v == 1, "Für helle Zimmer und müde Augen. Wirkt in den Nachtjahren"); if (!Geraet.Deck) Wahl(l, "Fenster", new[] { "Im Fenster", "Vollbild" }, () => voll ? 1 : 0, v => { voll = v == 1; Screen.fullScreen = voll; }); voll = Screen.fullScreen;
         }
         bool voll;
         void Spielseite(VisualElement l)

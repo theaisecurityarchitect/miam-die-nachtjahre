@@ -3,6 +3,8 @@
   {
    "feinde": "kueste",
    "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
    "id": "kueste",
    "akt": "Akt I · Die Lange Nacht",
    "jahr": "Im Jahr 0",
@@ -76,6 +78,8 @@
   {
    "feinde": "fluss",
    "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
    "id": "fluss",
    "akt": "Akt II · Der Fluss",
    "jahr": "Im Jahr 12",
@@ -149,6 +153,8 @@
   {
    "feinde": "feste",
    "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
    "id": "feste",
    "akt": "Akt III · Neunstamm",
    "jahr": "Im Jahr 72",
@@ -211,6 +217,8 @@
   {
    "feinde": "feste",
    "vorlauf": 1,
+   "ab": 0,
+   "abzug": 0,
    "id": "heer",
    "akt": "Akt III · Neunstamm",
    "jahr": "In derselben Nacht",
@@ -273,6 +281,8 @@
   {
    "feinde": "berg",
    "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
    "id": "berg",
    "akt": "Akt IV · Der Frevel",
    "jahr": "Im Jahr 98",
@@ -335,6 +345,8 @@
   {
    "feinde": "taurosto",
    "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
    "id": "taurosto",
    "akt": "Akt IV · Der Frevel",
    "jahr": "Im Jahr 100",
@@ -397,6 +409,8 @@
   {
    "feinde": "messer",
    "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
    "id": "messer",
    "akt": "Akt V · Die Jahre der Messer",
    "jahr": "Im Jahr 1500",
@@ -459,6 +473,8 @@
   {
    "feinde": "hof",
    "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
    "id": "hof",
    "akt": "Akt V · Die Jahre der Messer",
    "jahr": "Im Jahr 1598",
@@ -521,6 +537,8 @@
   {
    "feinde": "mornosto",
    "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
    "id": "mornosto",
    "akt": "Akt VI · Die Stillen",
    "jahr": "Im Jahr 2152",
@@ -583,6 +601,8 @@
   {
    "feinde": "schlund",
    "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
    "id": "schlund",
    "akt": "Akt VI · Die Stillen",
    "jahr": "Im Jahr 2160",
@@ -645,6 +665,8 @@
   {
    "feinde": "tempel",
    "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
    "id": "tempel",
    "akt": "Akt VII · Glutzeit",
    "jahr": "Im Jahr 2600",
@@ -707,6 +729,8 @@
   {
    "feinde": "fron",
    "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
    "id": "fron",
    "akt": "Akt VII · Glutzeit",
    "jahr": "Im Jahr 2850",
@@ -769,10 +793,268 @@
   {
    "feinde": "hallen",
    "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
    "id": "hallen",
    "akt": "Akt VIII · Die Nacht der Fäden",
    "jahr": "Im Jahr 3000",
    "von": 15,
+   "zahl": 1,
+   "orte": [
+    "Die Tiefen Hallen"
+   ],
+   "vorsilbe": "",
+   "ziel": "Entzünde drei Glutschreine. Dann öffnet sich das Siegel.",
+   "zielkopf": "Glutschreine",
+   "entzuenden": "Die Flamme entzünden",
+   "rasten": "Am Schrein rasten",
+   "erwachen": "Am letzten Schrein erwachen",
+   "halten": "Halte die Stellung, bis die Flamme trägt",
+   "torOffen": "Das Siegel öffnet sich",
+   "torText": [
+    "Die Mutterhalle liegt offen."
+   ],
+   "zweig": [
+    "Eine Flamme brennt",
+    "Zwei Flammen brennen"
+   ],
+   "rest": [
+    "Zwei Schreine liegen noch im Dunkeln.",
+    "Ein Schrein liegt noch im Dunkeln."
+   ],
+   "sieg": [
+    "Die Webmutter weicht"
+   ],
+   "siegText": [
+    "Ein Abgang führt tiefer."
+   ],
+   "weiter": [
+    "Zwölf Jahre weiter"
+   ],
+   "musik": "Musik Tiefe Hallen",
+   "musikBoss": "Musik Webmutter",
+   "klang": "Hoehle",
+   "schritt": "Schritt",
+   "stimmeAnfang": [
+    "Stimme Tiefe"
+   ],
+   "textAnfang": [
+    "Diese Hallen haben Sklaven gegraben, in den Feuerjahren, mit Händen, deren Namen keiner aufschrieb. Wir haben sie vergessen. Das Netz hat sie nicht vergessen."
+   ],
+   "stimmeBoss": [
+    "Stimme Mutter"
+   ],
+   "textBoss": [
+    "Sie hat achthundert Jahre im Dunkeln gewebt. Du bist der Erste, der an ihren Fäden zieht."
+   ],
+   "stimmeSieg": [
+    "Stimme Sieg"
+   ],
+   "textSieg": [
+    "Eine Flamme brennt wieder. Merk dir ihr Licht. Die nächste Nacht kommt bestimmt."
+   ]
+  },
+  {
+   "feinde": "nandemar",
+   "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
+   "id": "nandemar",
+   "akt": "Akt IX · Die Nachtjahre",
+   "jahr": "Im Jahr 3012",
+   "von": 16,
+   "zahl": 1,
+   "orte": [
+    "Nandemar bei Nacht"
+   ],
+   "vorsilbe": "E_",
+   "ziel": "Halte drei Feuer am Leben, bis der Ring brennt.",
+   "zielkopf": "Feuer",
+   "entzuenden": "Das Feuer entzünden",
+   "rasten": "Am Feuer rasten",
+   "erwachen": "Am letzten Feuer erwachen",
+   "halten": "Halte die Stellung, bis das Holz trägt",
+   "torOffen": "Der Ring brennt",
+   "torText": [
+    "Nur im alten Tempel ist es noch finster."
+   ],
+   "zweig": [
+    "Ein Feuer brennt",
+    "Zwei Feuer brennen"
+   ],
+   "rest": [
+    "Zwei Holzstöße sind noch kalt. Draußen sammeln sie sich.",
+    "Ein Holzstoß ist noch kalt. Es ist sehr still geworden."
+   ],
+   "sieg": [
+    "Die Nacht ist vorbei"
+   ],
+   "siegText": [
+    "Zum ersten Mal seit zwölf Jahren schläft Nandemar bei offenen Türen."
+   ],
+   "weiter": [
+    "Sechsundzwanzig Jahre weiter"
+   ],
+   "musik": "Musik Nandemar",
+   "musikBoss": "Musik Löscherin",
+   "klang": "Nandemarnacht",
+   "schritt": "Schritt",
+   "stimmeAnfang": [
+    "Stimme Nandemar"
+   ],
+   "textAnfang": [
+    "Zwölf Jahre lang gehört uns der Tag und ihnen die Nacht. König Hrívaron lässt tausend Holzstöße um das Dorf schichten und die Tore unbewacht. Es soll aussehen, als hätten wir aufgegeben. Halte drei Feuer am Leben, bis der Ring brennt."
+   ],
+   "stimmeBoss": [
+    "Stimme Loescherin"
+   ],
+   "textBoss": [
+    "In der ersten Nacht ging sie von Schrein zu Schrein und nahm sich für jeden Zeit. Sie hat nichts zerstört. Sie hat zugedeckt, wie man ein Kind zudeckt."
+   ],
+   "stimmeSieg": [
+    "Stimme Nandemar2"
+   ],
+   "textSieg": [
+    "Die Drachen fliegen über das Feuer, und die Nacht wird zum Tag. Tausende kommen nicht mehr nach Hause. Wir haben gesungen. Erst am Morgen haben wir gesehen, wie jung sie waren."
+   ]
+  },
+  {
+   "feinde": "spiegel",
+   "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
+   "id": "spiegel",
+   "akt": "Akt IX · Die Nachtjahre",
+   "jahr": "Im Jahr 3038",
+   "von": 17,
+   "zahl": 1,
+   "orte": [
+    "Die Halle der Spiegel"
+   ],
+   "vorsilbe": "V_",
+   "ziel": "Finde drei Banner. Bei jedem könnte noch jemand stehen.",
+   "zielkopf": "Banner",
+   "entzuenden": "Ein Licht an das Banner stellen",
+   "rasten": "Beim Banner rasten",
+   "erwachen": "Beim letzten Banner erwachen",
+   "halten": "Halte die Stellung, bis sie bei dir sind",
+   "torOffen": "Das Wasser wird still",
+   "torText": [
+    "Jemand trägt dein Gesicht."
+   ],
+   "zweig": [
+    "Ein Banner steht",
+    "Zwei Banner stehen"
+   ],
+   "rest": [
+    "Zwei Banner fehlen noch. Das Singen hat aufgehört.",
+    "Ein Banner fehlt noch. Etwas singt weiter, aber es sind nicht sie."
+   ],
+   "sieg": [
+    "Der Spiegel ist blind"
+   ],
+   "siegText": [
+    "Hinunter ist ein Heer gegangen. Hinauf geht, wen du gefunden hast."
+   ],
+   "weiter": [
+    "An die Schlundpforte"
+   ],
+   "musik": "Musik Spiegel",
+   "musikBoss": "Musik Spiegelkönigin",
+   "klang": "Spiegelhoehle",
+   "schritt": "SchrittWasser",
+   "stimmeAnfang": [
+    "Stimme Spiegel"
+   ],
+   "textAnfang": [
+    "Die Häuser Nárendur und Sornion gehen voran. Sie haben seit Jahren keine Schlacht verloren. Sie singen im Gehen, und die Höhle singt zurück, einen halben Ton tiefer."
+   ],
+   "stimmeBoss": [
+    "Stimme Spiegelkoenigin"
+   ],
+   "textBoss": [
+    "Sie hat kein eigenes Gesicht. Wer zu ihr kam, brachte immer eines mit."
+   ],
+   "stimmeSieg": [
+    "Stimme Spiegel2"
+   ],
+   "textSieg": [
+    "Der König hört die Zahl und fragt kein zweites Mal. An diesem Abend begreift er, dass wir dort unten nicht siegen werden. Er sagt es niemandem. Er lässt nur keine Lieder mehr schreiben."
+   ]
+  },
+  {
+   "feinde": "ungwemar",
+   "vorlauf": 0,
+   "ab": 0,
+   "abzug": 0,
+   "id": "ungwemar",
+   "akt": "Akt IX · Die Nachtjahre",
+   "jahr": "Im Jahr 3055",
+   "von": 18,
+   "zahl": 1,
+   "orte": [
+    "Ungwemar, die Stadt im Netz"
+   ],
+   "vorsilbe": "W_",
+   "ziel": "Lösche drei Laternen, damit dich niemand kommen sieht.",
+   "zielkopf": "Laternen",
+   "entzuenden": "Die Laterne löschen",
+   "rasten": "Im Dunkeln rasten",
+   "erwachen": "Unter der letzten Laterne erwachen",
+   "halten": "Bleib in der Nähe, bis es dunkel ist",
+   "torOffen": "Der Weg zum Schlafsaal ist dunkel",
+   "torText": [
+    "Dahinter singt jemand ein Wiegenlied."
+   ],
+   "zweig": [
+    "Eine Laterne ist aus",
+    "Zwei Laternen sind aus"
+   ],
+   "rest": [
+    "Zwei Laternen brennen noch. Auf den Brücken gehen Wachen.",
+    "Eine Laterne brennt noch. Irgendwo hängt eine Glocke."
+   ],
+   "sieg": [
+    "Das Lied hört auf"
+   ],
+   "siegText": [
+    "Oben warten sie auf einen Beweis. Er hält deine Hand."
+   ],
+   "weiter": [
+    "Der Zeit folgen"
+   ],
+   "musik": "Musik Ungwemar",
+   "musikBoss": "Musik Amme",
+   "klang": "Netzstadt",
+   "schritt": "Schritt",
+   "stimmeAnfang": [
+    "Stimme Ungwemar"
+   ],
+   "textAnfang": [
+    "Morniel hat dir den Weg aufgezeichnet und an drei Stellen den Stift abgesetzt. Dort wohnt jemand, den sie kennt. Lösche drei Laternen. Und sieh hin, hat sie gesagt. Bitte sieh richtig hin."
+   ],
+   "stimmeBoss": [
+    "Stimme Amme"
+   ],
+   "textBoss": [
+    "Jedes Kind in dieser Stadt kennt ihr Lied. Wer dabei einschläft, gehört dem Netz. Wer wach bleibt, wird am Morgen gefragt, warum."
+   ],
+   "stimmeSieg": [
+    "Stimme Ungwemar2"
+   ],
+   "textSieg": [
+    "Zehn Jahre reden sie noch. Dann bricht ein weiteres Siegel, und der älteste der Drachen sagt, dass er sich geirrt hat. Der Rat stimmt ab. Elf dafür, drei dagegen. Niemand jubelt."
+   ]
+  },
+  {
+   "feinde": "hallen",
+   "vorlauf": 0,
+   "ab": 1,
+   "abzug": 3,
+   "id": "abstieg",
+   "akt": "Der Abstieg",
+   "jahr": "In einer Nacht ohne Jahr",
+   "von": 19,
    "zahl": 0,
    "orte": [
     "Die Tiefen Hallen"
@@ -797,7 +1079,6 @@
     "Ein Schrein liegt noch im Dunkeln."
    ],
    "sieg": [
-    "Die Webmutter ist gefallen",
     "Die Halle ist frei"
    ],
    "siegText": [
@@ -810,18 +1091,10 @@
    "musikBoss": "Musik Webmutter",
    "klang": "Hoehle",
    "schritt": "Schritt",
-   "stimmeAnfang": [
-    "Stimme Tiefe"
-   ],
-   "textAnfang": [
-    "Diese Hallen haben Sklaven gegraben, in den Feuerjahren, mit Händen, deren Namen keiner aufschrieb. Wir haben sie vergessen. Das Netz hat sie nicht vergessen."
-   ],
-   "stimmeBoss": [
-    "Stimme Mutter"
-   ],
-   "textBoss": [
-    "Sie hat achthundert Jahre im Dunkeln gewebt. Du bist der Erste, der an ihren Fäden zieht."
-   ],
+   "stimmeAnfang": [],
+   "textAnfang": [],
+   "stimmeBoss": [],
+   "textBoss": [],
    "stimmeSieg": [
     "Stimme Sieg"
    ],
@@ -4940,7 +5213,7 @@
    "werte": [
     {
      "wert": "leben",
-     "zahl": 115
+     "zahl": 142
     },
     {
      "wert": "kraft",
@@ -4948,7 +5221,7 @@
     },
     {
      "wert": "ruestung",
-     "zahl": 18
+     "zahl": 40
     },
     {
      "wert": "krit",
@@ -4957,6 +5230,18 @@
     {
      "wert": "tempo",
      "zahl": 0.12
+    },
+    {
+     "wert": "lebenP",
+     "zahl": 0.35
+    },
+    {
+     "wert": "schaden",
+     "zahl": 0.14
+    },
+    {
+     "wert": "raub",
+     "zahl": 2
     }
    ],
    "waffe": "Lichtklinge",
@@ -17928,7 +18213,7 @@
      "id": "waldrufer_abendruf",
      "name": "Abendruf",
      "art": "ruf",
-     "anim": "Horn",
+     "anim": "Rufen",
      "text": "Einer fängt an, dann alle. Man hört, wie viele es sind, und verzählt sich immer nach oben.",
      "element": "sturm",
      "schaden": 1.6,
@@ -18389,7 +18674,7 @@
      "id": "waldrufer_november",
      "name": "Novemberwind",
      "art": "aura",
-     "anim": "Segen",
+     "anim": "Rufen",
      "text": "Er trägt das Laub vom letzten Jahr mit sich und weiß noch, wohin er wollte. Du gehst in der Mitte.",
      "element": "eis",
      "schaden": 0.34,
@@ -18605,7 +18890,7 @@
      "id": "waldrufer_mondwechsel",
      "name": "Mondwechsel",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Zauber",
      "text": "Du nimmst die Seite der Waage, die gerade fehlt. Der Mond macht es nicht anders.",
      "element": "dunkel",
      "schaden": 1.0,
@@ -21442,7 +21727,7 @@
      "id": "lichtschwur_feuer",
      "name": "Strandfeuer",
      "art": "aura",
-     "anim": "Segen",
+     "anim": "Lauern",
      "text": "Klein, aus Treibholz. Wer daran sitzt, dem geschieht heute nichts.",
      "element": "feuer",
      "schaden": 0.3,
@@ -21520,7 +21805,7 @@
      "id": "lichtschwur_verband",
      "name": "Neuer Verband",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Zauber",
      "text": "Almaron verband auch die, die nicht danke sagten.",
      "element": "gewebe",
      "schaden": 1.0,
@@ -22124,7 +22409,7 @@
      "id": "lichtschwur_morgen",
      "name": "Zeltwache",
      "art": "aura",
-     "anim": "Segen",
+     "anim": "Rufen",
      "text": "Einer bleibt wach, damit die anderen schlafen. Heute bist du es.",
      "element": "licht",
      "schaden": 0.36,
@@ -22359,7 +22644,7 @@
      "id": "lichtschwur_zaehlung",
      "name": "Die Lebenden zählen",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Rufen",
      "text": "Jemand muss sie zählen. Mit jedem, der noch steht, wird es leichter.",
      "element": "licht",
      "schaden": 1.0,
@@ -23932,7 +24217,7 @@
      "id": "nachtklinge_vorkosten",
      "name": "Vorkosten",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Zauber",
      "text": "Du trinkst zuerst. Es wird warm in der Kehle, und dann weißt du, was es war.",
      "element": "erde",
      "schaden": 1.0,
@@ -25770,7 +26055,7 @@
      "id": "grimmhaut_wut",
      "name": "Kalte Wut",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Rufen",
      "text": "Es wird sehr still in dir. Die anderen halten es für Ruhe.",
      "element": "eis",
      "schaden": 1.0,
@@ -27549,7 +27834,7 @@
      "id": "harfner_schlaf",
      "name": "Einschlaflied",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Rufen",
      "text": "Es handelt vom Meer. Kaum einer hier hat es gesehen, und alle werden ruhiger.",
      "element": "licht",
      "schaden": 1.0,
@@ -27871,7 +28156,7 @@
      "id": "harfner_ruder",
      "name": "Ruderlied",
      "art": "aura",
-     "anim": "Segen",
+     "anim": "Rufen",
      "text": "Alle ziehen zugleich. Mehr steckt nicht dahinter, und mehr braucht es nicht.",
      "element": "licht",
      "schaden": 0.4,
@@ -28775,7 +29060,7 @@
      "id": "harfner_gross",
      "name": "Strophe über dich selbst",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Rufen",
      "text": "Sie ist etwas übertrieben. Es hilft, wenn man nicht hinhört und sich einfach danach richtet.",
      "element": "gewebe",
      "schaden": 1,
@@ -29414,7 +29699,7 @@
      "id": "runenschmied_kelle",
      "name": "Volle Kelle",
      "art": "geschoss",
-     "anim": "Schuss",
+     "anim": "Zauber",
      "text": "Man wirft so etwas nicht. Außer heute.",
      "element": "feuer",
      "schaden": 0.82,
@@ -30043,7 +30328,7 @@
      "id": "runenschmied_meister",
      "name": "Meisterzeichen",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Zauber",
      "text": "Du schlägst dein Zeichen in das, was du trägst. Dafür, dass es hält, stehst du ein.",
      "element": "licht",
      "schaden": 1.0,
@@ -30817,7 +31102,7 @@
      "id": "runenschmied_schneide",
      "name": "Frische Schneide",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Zauber",
      "text": "Zehn Hiebe lang ist sie so, wie sie sein soll.",
      "element": "eis",
      "schaden": 1.0,
@@ -33560,7 +33845,7 @@
      "id": "windfaust_holen",
      "name": "Luft holen",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Rufen",
      "text": "Einmal ein, einmal aus. Dazwischen ist sehr viel Platz.",
      "element": "sturm",
      "schaden": 1.0,
@@ -33634,7 +33919,7 @@
      "id": "windfaust_becher",
      "name": "Süßwasser",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Zauber",
      "text": "Nach dem Meer ist das der beste Geschmack der Welt.",
      "element": "licht",
      "schaden": 1.0,
@@ -34497,7 +34782,7 @@
      "id": "windfaust_still",
      "name": "Glatte See",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Lauern",
      "text": "Für fünf Atemzüge wirft dich nichts um. Danach kommt alles auf einmal.",
      "element": "dunkel",
      "schaden": 1,
@@ -35631,7 +35916,7 @@
      "id": "ahnenrufer_ohr",
      "name": "Ohr am Boden",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Lauern",
      "text": "Du legst dich hin und hörst, wer kommt. Es sind weniger, als du dachtest, und sie sind näher.",
      "element": "gewebe",
      "schaden": 1.0,
@@ -35863,7 +36148,7 @@
      "id": "ahnenrufer_sickern",
      "name": "Sickerwasser",
      "art": "segen",
-     "anim": "Segen",
+     "anim": "Lauern",
      "text": "Das Land gibt dir einen Schluck. Es merkt sich, wem.",
      "element": "eis",
      "schaden": 1.0,
@@ -36743,7 +37028,7 @@
      "id": "ahnenrufer_kreis",
      "name": "Kreis der Pfähle",
      "art": "aura",
-     "anim": "Segen",
+     "anim": "Rufen",
      "text": "Vier Pfähle, ein Feuer, keine Waffen. So setzt sich das Grubenvolk hin, wenn es reden will.",
      "element": "erde",
      "schaden": 0.55,
@@ -39378,6 +39663,538 @@
    "schuss": "dunkel",
    "laut": "Hieb",
    "tod": "ElbAufgabe"
+  },
+  {
+   "id": "dochtspinne",
+   "name": "Dochtspinne",
+   "figur": "Spinne",
+   "verhalten": "docht",
+   "leben": 58,
+   "schaden": 16,
+   "tempo": 5.2,
+   "reichweite": 1.4,
+   "takt": 1.0,
+   "ep": 16,
+   "groesse": 0.27,
+   "text": "Klein, schnell, läuft immer zuerst zum Feuer. Dich beißt sie nur, wenn du im Weg stehst.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 20,
+   "rudel": 4,
+   "gebiet": "nandemar",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Stehen",
+   "farbe": "#8C84C8",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Biss",
+   "tod": "SpinneTod"
+  },
+  {
+   "id": "nachtschuetze",
+   "name": "Nachtschütze",
+   "figur": "Nachtschuetze",
+   "verhalten": "fern",
+   "leben": 104,
+   "schaden": 26,
+   "tempo": 3.7,
+   "reichweite": 11,
+   "takt": 2.3,
+   "ep": 30,
+   "groesse": 1,
+   "text": "Schießt auf das, was leuchtet. Auch auf deine Klinge.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 14,
+   "rudel": 2,
+   "gebiet": "nandemar",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#A89CF0",
+   "schirm": false,
+   "schuss": "",
+   "laut": "Hieb",
+   "tod": "OrkTod"
+  },
+  {
+   "id": "netzreiter",
+   "name": "Netzreiter",
+   "figur": "Reitspinne",
+   "verhalten": "sprung",
+   "leben": 230,
+   "schaden": 34,
+   "tempo": 4.8,
+   "reichweite": 2.6,
+   "takt": 1.8,
+   "ep": 54,
+   "groesse": 0.8,
+   "text": "Sitzt auf einer Spinne, groß wie ein Pferd. Fällt der Reiter, kämpft sie weiter.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 9,
+   "rudel": 1,
+   "gebiet": "nandemar",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Stehen",
+   "farbe": "#B07CFF",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Biss",
+   "tod": "SpinneTod"
+  },
+  {
+   "id": "tuerklopfer",
+   "name": "Türklopfer",
+   "figur": "Tuerklopfer",
+   "verhalten": "schatten",
+   "leben": 140,
+   "schaden": 33,
+   "tempo": 4.4,
+   "reichweite": 2.2,
+   "takt": 2.2,
+   "ep": 46,
+   "groesse": 1,
+   "text": "Hat das Gesicht eines Verwandten und dessen Stimme. Klopft höflich.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 12,
+   "rudel": 1,
+   "gebiet": "nandemar",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#C8C0E8",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "OrkTod"
+  },
+  {
+   "id": "schattenweberin_n",
+   "name": "Dunkelweberin",
+   "figur": "Dunkelweberin",
+   "verhalten": "weberin",
+   "leben": 172,
+   "schaden": 26,
+   "tempo": 3.2,
+   "reichweite": 11,
+   "takt": 2.5,
+   "ep": 52,
+   "groesse": 1,
+   "text": "Webt eine Zone ohne Licht. Zuerst zum Schweigen bringen.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 7,
+   "rudel": 1,
+   "gebiet": "nandemar",
+   "herrin": "",
+   "gang": "Gehen",
+   "gangTempo": 1.7,
+   "ruhe": "Bereit",
+   "farbe": "#7C5CE0",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "OrkTod"
+  },
+  {
+   "id": "reitspinne",
+   "name": "Reitspinne",
+   "figur": "Reitspinne",
+   "verhalten": "nah",
+   "leben": 120,
+   "schaden": 26,
+   "tempo": 4.6,
+   "reichweite": 2.4,
+   "takt": 1.5,
+   "ep": 22,
+   "groesse": 0.8,
+   "text": "Hat den Sattel noch auf und niemanden mehr, der sie lenkt.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 0,
+   "rudel": 1,
+   "gebiet": "nandemar",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Stehen",
+   "farbe": "#B07CFF",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Biss",
+   "tod": "SpinneTod"
+  },
+  {
+   "id": "spiegelspinne",
+   "name": "Spiegelspinne",
+   "figur": "Spiegelspinne",
+   "verhalten": "ruecken",
+   "leben": 62,
+   "schaden": 17,
+   "tempo": 5.0,
+   "reichweite": 1.6,
+   "takt": 1.1,
+   "ep": 18,
+   "groesse": 0.42,
+   "text": "Ihr Leib ist blank. Man sieht sie erst, wenn man sich selbst doppelt sieht.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 18,
+   "rudel": 4,
+   "gebiet": "spiegel",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Stehen",
+   "farbe": "#9FC4F0",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Biss",
+   "tod": "SpinneTod"
+  },
+  {
+   "id": "scherbenwerfer",
+   "name": "Scherbenwerfer",
+   "figur": "Scherbenwerfer",
+   "verhalten": "fern",
+   "leben": 108,
+   "schaden": 27,
+   "tempo": 3.6,
+   "reichweite": 10,
+   "takt": 2.4,
+   "ep": 32,
+   "groesse": 1,
+   "text": "Bricht sich seine Klingen aus der Wand.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 13,
+   "rudel": 2,
+   "gebiet": "spiegel",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#BFE0FF",
+   "schirm": false,
+   "schuss": "",
+   "laut": "Hieb",
+   "tod": "OrkTod"
+  },
+  {
+   "id": "versunkener",
+   "name": "Versunkener",
+   "figur": "Versunkener",
+   "verhalten": "schild",
+   "leben": 236,
+   "schaden": 26,
+   "tempo": 3.0,
+   "reichweite": 2.4,
+   "takt": 1.9,
+   "ep": 50,
+   "groesse": 1,
+   "text": "Trägt Farben aus Nárendur oder Sornion. Etwas anderes trägt ihn.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 6,
+   "rudel": 1,
+   "gebiet": "spiegel",
+   "herrin": "",
+   "gang": "Gehen",
+   "gangTempo": 1.8,
+   "ruhe": "Bereit",
+   "farbe": "#7FA8D8",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "OrkTod"
+  },
+  {
+   "id": "versunkener_s",
+   "name": "Versunkener",
+   "figur": "VersunkenerSornion",
+   "verhalten": "schild",
+   "leben": 236,
+   "schaden": 26,
+   "tempo": 3.0,
+   "reichweite": 2.4,
+   "takt": 1.9,
+   "ep": 50,
+   "groesse": 1,
+   "text": "Trägt Farben aus Nárendur oder Sornion. Etwas anderes trägt ihn.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 6,
+   "rudel": 1,
+   "gebiet": "spiegel",
+   "herrin": "",
+   "gang": "Gehen",
+   "gangTempo": 1.8,
+   "ruhe": "Bereit",
+   "farbe": "#7FA8D8",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "OrkTod"
+  },
+  {
+   "id": "fadenruferin",
+   "name": "Fadenruferin",
+   "figur": "Fadenruferin",
+   "verhalten": "zauber",
+   "leben": 176,
+   "schaden": 27,
+   "tempo": 3.2,
+   "reichweite": 11,
+   "takt": 2.5,
+   "ep": 54,
+   "groesse": 1,
+   "text": "Ruft in der Stimme von jemandem, den du suchst.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 7,
+   "rudel": 1,
+   "gebiet": "spiegel",
+   "herrin": "",
+   "gang": "Gehen",
+   "gangTempo": 1.7,
+   "ruhe": "Bereit",
+   "farbe": "#8FB4FF",
+   "schirm": false,
+   "schuss": "gewebe",
+   "laut": "Hieb",
+   "tod": "OrkTod"
+  },
+  {
+   "id": "spiegelbild",
+   "name": "Spiegelbild",
+   "figur": "Klinge",
+   "verhalten": "spiegel",
+   "leben": 180,
+   "schaden": 30,
+   "tempo": 4.6,
+   "reichweite": 2.6,
+   "takt": 1.6,
+   "ep": 24,
+   "groesse": 1,
+   "text": "Tut, was du eben getan hast. Ist sein Kristall zerbrochen, hört es auf.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 0,
+   "rudel": 1,
+   "gebiet": "spiegel",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#9FD0FF",
+   "schirm": false,
+   "schuss": "",
+   "laut": "Hieb",
+   "tod": "OrkTod"
+  },
+  {
+   "id": "spiegelkristall",
+   "name": "Spiegelkristall",
+   "figur": "Kristall",
+   "verhalten": "kristall",
+   "leben": 250,
+   "schaden": 0,
+   "tempo": 0,
+   "reichweite": 0,
+   "takt": 9,
+   "ep": 6,
+   "groesse": 1,
+   "text": "Darin bewegt sich jemand, und du stehst still.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 0,
+   "rudel": 1,
+   "gebiet": "spiegel",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Stehen",
+   "farbe": "#9FD0FF",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "Tod"
+  },
+  {
+   "id": "gassenbrut",
+   "name": "Gassenbrut",
+   "figur": "Spinne",
+   "verhalten": "nah",
+   "leben": 64,
+   "schaden": 17,
+   "tempo": 5.2,
+   "reichweite": 1.5,
+   "takt": 1.0,
+   "ep": 18,
+   "groesse": 0.27,
+   "text": "Hier hält man sie wie Katzen.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 18,
+   "rudel": 4,
+   "gebiet": "ungwemar",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Stehen",
+   "farbe": "#8CE0B0",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Biss",
+   "tod": "SpinneTod"
+  },
+  {
+   "id": "brueckenwache",
+   "name": "Brückenwache",
+   "figur": "Nachtelbwache",
+   "verhalten": "lausch",
+   "leben": 214,
+   "schaden": 30,
+   "tempo": 4.2,
+   "reichweite": 2.2,
+   "takt": 1.6,
+   "ep": 50,
+   "groesse": 1,
+   "text": "Dreht sich um, wenn sie Schritte hört. Geht weiter, wenn es still bleibt.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 20,
+   "rudel": 2,
+   "gebiet": "ungwemar",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#B8A8F0",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "OrkTod"
+  },
+  {
+   "id": "hausdolch",
+   "name": "Dolch eines Spinnenhauses",
+   "figur": "Nachtelbklinge",
+   "verhalten": "tanz",
+   "leben": 206,
+   "schaden": 35,
+   "tempo": 4.7,
+   "reichweite": 2.2,
+   "takt": 1.7,
+   "ep": 52,
+   "groesse": 1,
+   "text": "Kämpft lieber gegen das Nachbarhaus. Mit dir übt sie nur.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 13,
+   "rudel": 1,
+   "gebiet": "ungwemar",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#D08CFF",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "OrkTod"
+  },
+  {
+   "id": "seidenschuetzin",
+   "name": "Seidenschützin",
+   "figur": "Nachtelbschuetze",
+   "verhalten": "kette",
+   "leben": 168,
+   "schaden": 26,
+   "tempo": 3.7,
+   "reichweite": 10,
+   "takt": 2.4,
+   "ep": 44,
+   "groesse": 1,
+   "text": "Ihr Pfeil hängt an einem Faden, und den Faden behält sie.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 12,
+   "rudel": 1,
+   "gebiet": "ungwemar",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#C8C0F0",
+   "schirm": false,
+   "schuss": "",
+   "laut": "Hieb",
+   "tod": "OrkTod"
+  },
+  {
+   "id": "betfrau",
+   "name": "Betfrau",
+   "figur": "Nachtelbweberin",
+   "verhalten": "zauber",
+   "leben": 182,
+   "schaden": 28,
+   "tempo": 3.2,
+   "reichweite": 11,
+   "takt": 2.4,
+   "ep": 54,
+   "groesse": 1,
+   "text": "Betet laut, damit die Nachbarin es hört.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 8,
+   "rudel": 1,
+   "gebiet": "ungwemar",
+   "herrin": "",
+   "gang": "Gehen",
+   "gangTempo": 1.7,
+   "ruhe": "Bereit",
+   "farbe": "#9C6CFF",
+   "schirm": true,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "OrkTod"
+  },
+  {
+   "id": "glockenmagd",
+   "name": "Glockenmagd",
+   "figur": "Nachtelbweberin",
+   "verhalten": "glocke",
+   "leben": 150,
+   "schaden": 20,
+   "tempo": 4.6,
+   "reichweite": 1.9,
+   "takt": 1.9,
+   "ep": 40,
+   "groesse": 1,
+   "text": "Kämpft kaum. Läuft zur Glocke. Lass sie nicht hinkommen.",
+   "element": "dunkel",
+   "abHalle": 1,
+   "gewicht": 0,
+   "rudel": 1,
+   "gebiet": "ungwemar",
+   "herrin": "",
+   "gang": "Laufen",
+   "gangTempo": 4.6,
+   "ruhe": "Bereit",
+   "farbe": "#FFD890",
+   "schirm": false,
+   "schuss": "dunkel",
+   "laut": "Hieb",
+   "tod": "OrkTod"
   },
   {
    "id": "brut",
@@ -46691,6 +47508,213 @@
    "macht": "nach_oben",
    "text": "Wer sie anzieht, hinterlässt überall denselben Abdruck.",
    "gebiet": "fron"
+  },
+  {
+   "name": "Tausendundeins",
+   "id": "tausendundeins",
+   "platz": "Amulett",
+   "aussehen": "glut",
+   "werte": [
+    {
+     "wert": "feuer",
+     "zahl": 0.24
+    },
+    {
+     "wert": "krit",
+     "zahl": 0.04
+    },
+    {
+     "wert": "regen",
+     "zahl": 4
+    }
+   ],
+   "macht": "tausendundeins",
+   "text": "Einer hat sich verzählt. Zum Glück.",
+   "gebiet": "nandemar"
+  },
+  {
+   "name": "Nagel aus der letzten Tür",
+   "id": "nagel_aus_der_letzten_tuer",
+   "platz": "Ring",
+   "aussehen": "silber",
+   "werte": [
+    {
+     "wert": "schaden",
+     "zahl": 0.12
+    },
+    {
+     "wert": "leben",
+     "zahl": 50
+    },
+    {
+     "wert": "ruestung",
+     "zahl": 18
+    }
+   ],
+   "macht": "letzte_tuer",
+   "text": "Er wurde nie wieder gebraucht.",
+   "gebiet": "nandemar"
+  },
+  {
+   "name": "Schleier der Löscherin",
+   "id": "schleier_der_loescherin",
+   "platz": "Umhang",
+   "aussehen": "segel",
+   "werte": [
+    {
+     "wert": "dunkel",
+     "zahl": 0.18
+    },
+    {
+     "wert": "lauf",
+     "zahl": 0.08
+    },
+    {
+     "wert": "leben",
+     "zahl": 44
+    }
+   ],
+   "macht": "verhangen",
+   "text": "Er riecht nach ausgeblasener Kerze.",
+   "gebiet": "nandemar"
+  },
+  {
+   "name": "Lichtklinge aus Haus Tinwen",
+   "id": "lichtklinge_aus_haus_tinwen",
+   "platz": "Waffe",
+   "aussehen": "",
+   "werte": [
+    {
+     "wert": "schaden",
+     "zahl": 0.32
+    },
+    {
+     "wert": "krit",
+     "zahl": 0.05
+    },
+    {
+     "wert": "licht",
+     "zahl": 0.22
+    }
+   ],
+   "macht": "lichtklinge",
+   "text": "Man sieht damit, wen man trifft. Das war nicht für jeden ein Vorteil.",
+   "gebiet": "spiegel"
+  },
+  {
+   "name": "Blindes Glas",
+   "id": "blindes_glas",
+   "platz": "Helm",
+   "aussehen": "leder",
+   "werte": [
+    {
+     "wert": "ruestung",
+     "zahl": 52
+    },
+    {
+     "wert": "leben",
+     "zahl": 50
+    },
+    {
+     "wert": "krit",
+     "zahl": 0.04
+    }
+   ],
+   "macht": "blindes_glas",
+   "text": "Seit jenem Tag zeigt es niemanden mehr.",
+   "gebiet": "spiegel"
+  },
+  {
+   "name": "Wasserstiefel",
+   "id": "wasserstiefel",
+   "platz": "Stiefel",
+   "aussehen": "leder",
+   "werte": [
+    {
+     "wert": "lauf",
+     "zahl": 0.08
+    },
+    {
+     "wert": "eis",
+     "zahl": 0.16
+    },
+    {
+     "wert": "ruestung",
+     "zahl": 30
+    }
+   ],
+   "macht": "stilles_wasser",
+   "text": "Geh erst, wenn du musst.",
+   "gebiet": "spiegel"
+  },
+  {
+   "name": "Pilzlaterne",
+   "id": "pilzlaterne",
+   "platz": "Gürtel",
+   "aussehen": "leder",
+   "werte": [
+    {
+     "wert": "dunkel",
+     "zahl": 0.16
+    },
+    {
+     "wert": "licht",
+     "zahl": 0.16
+    },
+    {
+     "wert": "leben",
+     "zahl": 44
+    }
+   ],
+   "macht": "mitte",
+   "text": "Grün steht dir nicht. Hier fällt es keinem auf.",
+   "gebiet": "ungwemar"
+  },
+  {
+   "name": "Faden, den sie behielt",
+   "id": "faden__den_sie_behielt",
+   "platz": "Handschuhe",
+   "aussehen": "leder",
+   "werte": [
+    {
+     "wert": "schaden",
+     "zahl": 0.14
+    },
+    {
+     "wert": "krit",
+     "zahl": 0.04
+    },
+    {
+     "wert": "gewebe",
+     "zahl": 0.18
+    }
+   ],
+   "macht": "faden_behalten",
+   "text": "Am anderen Ende hat jemand losgelassen.",
+   "gebiet": "ungwemar"
+  },
+  {
+   "name": "Die Achte",
+   "id": "die_achte",
+   "platz": "Ring",
+   "aussehen": "faden",
+   "werte": [
+    {
+     "wert": "heilung",
+     "zahl": 0.08
+    },
+    {
+     "wert": "leben",
+     "zahl": 50
+    },
+    {
+     "wert": "regen",
+     "zahl": 5
+    }
+   ],
+   "macht": "stillstand",
+   "text": "Sie hat sich später selbst einen Namen ausgesucht.",
+   "gebiet": "ungwemar"
   }
  ],
  "stufen": [
@@ -47894,6 +48918,90 @@
    "regel": "letzter_name",
    "von": 0.1,
    "bis": 0.16,
+   "frei": false
+  },
+  {
+   "id": "tausendundeins",
+   "name": "Eins zu viel",
+   "text": "Deine Feuerfähigkeiten entzünden den Boden für 2 Sekunden: {p} Feuerschaden in jeder halben Sekunde.",
+   "platz": "Ring,Amulett",
+   "klasse": "",
+   "braucht": "feuer",
+   "regel": "tausendundeins",
+   "von": 0.16,
+   "bis": 0.26,
+   "frei": false
+  },
+  {
+   "id": "letzte_tuer",
+   "name": "Zugenagelt",
+   "text": "Fällt dein Leben unter 35 %, erleidest du {p} weniger Schaden.",
+   "platz": "Rüstung,Helm,Schultern,Gürtel,Ring",
+   "klasse": "",
+   "braucht": "",
+   "regel": "letzte_tuer",
+   "von": 0.17,
+   "bis": 0.24,
+   "frei": false
+  },
+  {
+   "id": "verhangen",
+   "name": "Ausgeblasen",
+   "text": "Nach dem Ausweichen bist du {z} Sekunden lang verborgen.",
+   "platz": "Stiefel,Umhang,Gürtel",
+   "klasse": "",
+   "braucht": "",
+   "regel": "verhangen",
+   "von": 0.8,
+   "bis": 1.2,
+   "frei": false
+  },
+  {
+   "id": "lichtklinge",
+   "name": "Widerschein",
+   "text": "Deine Grundangriffe richten {p} Lichtschaden zusätzlich an und reißen Löcher in jede Dunkelheit.",
+   "platz": "Waffe,Handschuhe",
+   "klasse": "",
+   "braucht": "",
+   "regel": "lichtklinge",
+   "von": 0.16,
+   "bis": 0.26,
+   "frei": false
+  },
+  {
+   "id": "blindes_glas",
+   "name": "Das zweite Gesicht",
+   "text": "Jede achte Fähigkeit wirkt ein zweites Mal, mit {p} ihrer Stärke.",
+   "platz": "Helm,Amulett",
+   "klasse": "",
+   "braucht": "",
+   "regel": "blindes_glas",
+   "von": 0.8,
+   "bis": 1.0,
+   "frei": false
+  },
+  {
+   "id": "stilles_wasser",
+   "name": "Stilles Wasser",
+   "text": "Stehst du eine Sekunde still, richtest du {p} mehr Schaden an.",
+   "platz": "Stiefel,Umhang,Gürtel,Waffe",
+   "klasse": "",
+   "braucht": "",
+   "regel": "stilles_wasser",
+   "von": 0.2,
+   "bis": 0.3,
+   "frei": false
+  },
+  {
+   "id": "faden_behalten",
+   "name": "Den Faden behalten",
+   "text": "Treffer mit Geschossen ziehen den Feind {z} Schritt zu dir heran. Große bleiben stehen.",
+   "platz": "Handschuhe,Waffe",
+   "klasse": "",
+   "braucht": "geschoss",
+   "regel": "faden_behalten",
+   "von": 0.8,
+   "bis": 1.4,
    "frei": false
   },
   {
@@ -49712,7 +50820,7 @@
      "rang": "Tausendunderstes Feuer",
      "stufe": 30,
      "ort": "Der Feuerring um Nandemar",
-     "gebiet": "",
+     "gebiet": "nandemar",
      "strecke": 0,
      "akt": "IX",
      "jahr": 3012,
@@ -49721,8 +50829,8 @@
      "text": "König Hrívaron lässt tausend Feuer um Nandemar legen. Die Köhlerin hat gezählt und kommt auf tausend, genau. „Eins fehlt trotzdem immer“, sagt sie und drückt dir einen Korb Glut in die Hand.",
      "ziel": "Trag die Glut zum letzten Feuer. Die Netzbrut wird sie sehen.",
      "schluss": "Tausendundeins. Am Morgen heißt es die Schlacht der Fackeln.",
-     "ersatz": "Unter Hísilondë ist ein Feuer ausgegangen, von dem oben keiner weiß. Eine Köhlerin hat dir einen Korb mitgegeben.",
-     "ersatzort": "hallen",
+     "ersatz": "",
+     "ersatzort": "",
      "leihe": "",
      "lehre": 0,
      "ersetzt": "",
@@ -51147,7 +52255,7 @@
      "rang": "Letzte Flamme",
      "stufe": 30,
      "ort": "Nandemar, der Morgen danach",
-     "gebiet": "",
+     "gebiet": "nandemar",
      "strecke": 0,
      "akt": "IX",
      "jahr": 3000,
@@ -51156,8 +52264,8 @@
      "text": "In Nandemar sind alle Schreine aus, und über jedem hängt ein Spinnennetz. Jemand hat sich Zeit gelassen. Du hast dreitausend Jahre lang gedacht, eine Flamme könne ausgehen. Dass jemand sie ausmacht, ist etwas anderes.",
      "ziel": "Brenne die Netze von vier Schreinen.",
      "schluss": "Vier von vielen. Du fängst von vorn an. Das kannst du.",
-     "ersatz": "Auch in den Tiefen Hallen hängen Netze über den Feuerschalen.",
-     "ersatzort": "hallen",
+     "ersatz": "",
+     "ersatzort": "",
      "leihe": "",
      "lehre": 0,
      "ersetzt": "",
@@ -52021,7 +53129,7 @@
      "rang": "Geduldet",
      "stufe": 20,
      "ort": "Ungwemar, die Stadt aus Seide",
-     "gebiet": "",
+     "gebiet": "ungwemar",
      "strecke": 0,
      "akt": "IX",
      "jahr": 3055,
@@ -52030,8 +53138,8 @@
      "text": "Ihr habt als Kinder dasselbe Gebet falsch gesprochen und dafür dieselbe Strafe bekommen. Sie hat danach richtig gebetet. Jetzt steht sie vor dir, und hinter ihr hängt die Glocke, die alle ruft.",
      "ziel": "Besiege sie, ohne dass die Glocke läutet.",
      "schluss": "Sie kniet. Sie betet nicht.",
-     "ersatz": "Sie wartet in den Tiefen Hallen auf dich, unter einer Glocke aus Knochen und Seide.",
-     "ersatzort": "hallen",
+     "ersatz": "",
+     "ersatzort": "",
      "leihe": "",
      "lehre": 1,
      "ersetzt": "",
@@ -52649,7 +53757,7 @@
      "rang": "Vom Wald gerufen",
      "stufe": 40,
      "ort": "Nandemar in der Nacht",
-     "gebiet": "",
+     "gebiet": "nandemar",
      "strecke": 0,
      "akt": "IX",
      "jahr": 3012,
@@ -52658,8 +53766,8 @@
      "text": "Du hast dreitausend Jahre lang gerufen und gefragt. In dieser Nacht ist es andersherum. Am Rand des Feuerscheins stehen sie, alle, Bär neben Hirsch neben Wolf, und keiner jagt den anderen. „Sie sagen Guten Abend“, sagt das Kind.",
      "ziel": "Halte den Waldrand mit allem, was gekommen ist.",
      "schluss": "Als es hell wird, sind sie fort. Auf dem Zaun liegt ein Fisch aus Schilf. Ihr seid quitt.",
-     "ersatz": "Vor der tiefsten Tür riecht es plötzlich nach Farn. Ein Kind steht da mit einem Fuchs, und dahinter leuchten Augen.",
-     "ersatzort": "hallen",
+     "ersatz": "",
+     "ersatzort": "",
      "leihe": "",
      "lehre": 1,
      "ersetzt": "",
@@ -55004,7 +56112,7 @@
      "rang": "Frühjahr",
      "stufe": 40,
      "ort": "Nandemar, nach der letzten Nacht",
-     "gebiet": "",
+     "gebiet": "nandemar",
      "strecke": 0,
      "akt": "IX",
      "jahr": 3013,
@@ -55013,8 +56121,8 @@
      "text": "Nandemar ist schon dreimal geräumt und dreimal wieder gebaut worden. Diesmal hängen Netze an den Balken. Alle stehen auf der Straße und warten, dass jemand hineingeht. Du kennst den Weg. Es ist weiter, als sie denken.",
      "ziel": "Räum vierzig aus dem Schwarm aus den Häusern.",
      "schluss": "Im Frühjahr hängt über deiner alten Hütte ein neuer Balken. Jemand hat eine Kerbe hineingeschlagen.",
-     "ersatz": "Die Leute von Nandemar sind bis in die Hallen heruntergekommen, um ihre Kinder zu holen. Keiner geht zuerst.",
-     "ersatzort": "hallen",
+     "ersatz": "",
+     "ersatzort": "",
      "leihe": "",
      "lehre": 1,
      "ersetzt": "",
@@ -57527,6 +58635,16 @@
    "gegner": "erstbrut"
   },
   {
+   "rolle": "schwarm",
+   "gebiet": "nandemar",
+   "gegner": "dochtspinne"
+  },
+  {
+   "rolle": "schwarm",
+   "gebiet": "ungwemar",
+   "gegner": "gassenbrut"
+  },
+  {
    "rolle": "fern",
    "gebiet": "kueste",
    "gegner": "salz"
@@ -57585,6 +58703,16 @@
    "rolle": "fern",
    "gebiet": "fron",
    "gegner": "lotwerfer"
+  },
+  {
+   "rolle": "fern",
+   "gebiet": "nandemar",
+   "gegner": "nachtschuetze"
+  },
+  {
+   "rolle": "fern",
+   "gebiet": "ungwemar",
+   "gegner": "seidenschuetzin"
   },
   {
    "rolle": "schar",
@@ -57647,6 +58775,16 @@
    "gegner": "hausklinge"
   },
   {
+   "rolle": "schar",
+   "gebiet": "nandemar",
+   "gegner": "tuerklopfer"
+  },
+  {
+   "rolle": "schar",
+   "gebiet": "ungwemar",
+   "gegner": "brueckenwache"
+  },
+  {
    "rolle": "springer",
    "gebiet": "kueste",
    "gegner": "ertrunkener"
@@ -57705,6 +58843,16 @@
    "rolle": "springer",
    "gebiet": "fron",
    "gegner": "hausklinge"
+  },
+  {
+   "rolle": "springer",
+   "gebiet": "nandemar",
+   "gegner": "netzreiter"
+  },
+  {
+   "rolle": "springer",
+   "gebiet": "ungwemar",
+   "gegner": "hausdolch"
   },
   {
    "rolle": "herrin",
@@ -57767,6 +58915,16 @@
    "gegner": "schuldschreiberin"
   },
   {
+   "rolle": "herrin",
+   "gebiet": "nandemar",
+   "gegner": "schattenweberin_n"
+  },
+  {
+   "rolle": "herrin",
+   "gebiet": "ungwemar",
+   "gegner": "betfrau"
+  },
+  {
    "rolle": "gross",
    "gebiet": "kueste",
    "gegner": "sturmkrebs"
@@ -57815,6 +58973,16 @@
    "rolle": "gross",
    "gebiet": "fron",
    "gegner": "antreiber"
+  },
+  {
+   "rolle": "gross",
+   "gebiet": "nandemar",
+   "gegner": "netzreiter"
+  },
+  {
+   "rolle": "gross",
+   "gebiet": "ungwemar",
+   "gegner": "brueckenwache"
   }
  ],
  "buergen": {

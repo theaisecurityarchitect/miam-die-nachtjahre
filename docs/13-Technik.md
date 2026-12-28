@@ -14,6 +14,10 @@
 | `Wirkung`, `Ton` | Sichtbares und Hörbares, alles aus Vorräten |
 | `Figur` | Bewegungen nach Namen, Hausfarbe, Bogenhaltung |
 | `Klassenquest`, `KlassenquestAufgaben` | Klassenreihen: Daten, Fälligkeit, Gespräch, zehn Aufgabenarten, Rangtitel (docs/19) |
+| `Nachtwerk`, `NachtNandemar`, `NachtSpiegel` | Akt IX: was ein Gebiet Eigenes kann, samt Ansagen übers Netz, Stand für Spätkommende und Zonen ohne Licht. Neues Gebiet: ableiten, in `Nachtwerk.Beginne` und `Ort` eintragen |
+| `Zwischenspiel` | Szene ohne eigene Hallennummer: `Held.SucheSzene` legt beim Betreten ein Gebiet vor die Halle, gespeichert wird weiter der Ort der Halle. Dazu die Freischaltung der Schattenweberin (PlayerPrefs `vonunten`, für Editor und Messlauf getrennt) |
+| `Spiegelvolk`, `Umriss` | Umrissgestalten nach dem Bild eines Helden, die vier Grundformen aller Fähigkeiten (`Umriss.Form`, neue Fähigkeitsarten hier eintragen) |
+| `Nachtherr`, `Loescherin`, `Spiegelkoenigin` | Grundlage der Endgegner in Akt IX: Reihenfolge der Schläge, Pausen, Hilfe, Rettung statt Tod |
 | `Held`, `Daten` | Spielstand, Beute, Spieldaten |
 | `Oberflaeche`, `OberflaecheTafeln`, `Zeichnung` | UI Toolkit, alle Zeichen als Strichzeichnung |
 | `OberflaecheBedienung` | Fokus, Zurück, Bildschirmtastatur, Schriftgröße |

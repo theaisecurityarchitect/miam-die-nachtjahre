@@ -44,3 +44,8 @@ Mit einem zweiten Editor („Player 2“, Szenario `Assets/Settings/PlayMode/Zwe
 - Treffer von Feinden mit `Jeder(…)` prüfen, das nächste Ziel ist `Sp`.
 - Leben immer mit `Puffer.G` senden. `F` reicht nur bis etwa 65 000.
 - Was länger steht und keine Figur ist, bekommt ein `Leib`.
+- **Verzögerung prüfen:** `SetDebugSimulatorParameters` hat seit Netcode 2 keine Wirkung mehr. Stattdessen `Werkzeuge/lahm.py <eigene Adresse> 60 20 3` starten und den Gast mit dieser Adresse beitreten lassen. Die Laufzeit muss deutlich über 100 ms steigen, ohne sind es 7 ms. Vor jedem neuen Eröffnen das Skript beenden, es hält sonst den Anschluss.
+- Halle 17 und die Pforte zu zweit: `Spiegelnetz.cs`. Geprüft am 28.12.2026 in beide Richtungen, auch mit spätem Beitritt am Banner und im Endkampf.
+- `Puffer.V` reicht nur bis 511 je Achse. Nummern nie als Ort senden, oder in zwei Teilen (wie `Was.Auge` in `NachtUngwemar.cs`).
+- Klicks auf der Oberfläche haben keinen Sendekreis. `Oberflaeche.Frage` merkt sich deshalb den Kreis, in dem gefragt wurde. Vorher erfuhr der Gast nach Lómacil, Morcáno und Sercandur nichts vom Sieg.
+- Ungwemar zu zweit: `Ungwemarnetz.cs`. Geprüft am 28.12.2026 in beide Richtungen mit 60±20 ms je Richtung und 3 % Verlust, dazu die Hallen 9, 10, 12, 14 und 16.

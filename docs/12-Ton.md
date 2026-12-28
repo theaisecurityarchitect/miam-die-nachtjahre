@@ -40,14 +40,24 @@
 | Stimmen Zeit7, Tempel, Tempel2, Glutwahrer, Schürer1 und 2, Rat1 und 2, Flamme1 und 2 | Der Tempel |
 | Stimmen Zeit8, Fron, Fron2, Zählmeister, Hand1 und 2, Stelle1 und 2, Seite1 und 2 | Der untere Grund |
 | Stimmen Zeit9, Nachhall6 bis 8 | Der Weg ins Jahr 3000. Zeit9 hat Zeit3 abgelöst |
+| Musik Nandemar, Musik Löscherin | Akt IX: die Nacht der tausend Feuer und ihr Endkampf |
+| Musik Spiegel, Musik Spiegelkönigin | Akt IX: die Spiegelhöhle und ihr Endkampf |
+| Musik Ungwemar, Musik Amme | Akt IX: die Stadt im Netz und ihr Endkampf, ein Wiegenlied |
+| Stimmen Zeit10, Nandemar, Loescherin, Nandemar2 | Akt IX, Nandemar |
+| Stimmen Wissen1 und 2, Klopfen1 und 2, Morgen1 und 2 | Akt IX, Begegnungen in Nandemar |
+| Stimmen Zeit11, Spiegel, Spiegelkoenigin, Spiegel2 | Akt IX, Spiegelhöhle |
+| Stimmen Banner1 bis 5 | Akt IX, Begegnungen in der Spiegelhöhle |
+| Stimmen Haft, Pforte, Morniel1 bis 3 | Akt IX, Vorspann der Schattenweberin und Zwischenspiel an der Pforte |
+| Stimmen Ungwemar, Amme, Ungwemar2 | Akt IX, Ungwemar |
+| Stimmen Achte1 bis 5, Wappentür, Wappentür2, Schwester, Rat3058 | Akt IX, Begegnungen in Ungwemar |
 
-Prompts, Einstellungen und Kosten stehen in `Assets/Nachtjahre/Ton/QUELLEN.txt`. Die Musik ist auf Schleifen von 100 bis 116 Sekunden geschnitten, das Ende läuft in den Anfang über.
+Prompts, Einstellungen und Kosten stehen in `Assets/Nachtjahre/Ton/QUELLEN.txt`. Die Musik ist auf Schleifen von 96 bis 116 Sekunden geschnitten, das Ende läuft in den Anfang über.
 
-**Noch offen:** Kein Mensch hat die Aufnahmen bisher angehört. Bitte besonders auf die Aussprache von Tinwëril, Tirissë, Nólwen, Miam, Morcáno, Tirmindon, Lókendil, Lómacil, Hísilondë, Ambarwen, Ruinel, Úvanwë und Laurissë achten.
+**Noch offen:** Kein Mensch hat die Aufnahmen bisher angehört. Bitte besonders auf die Aussprache von Tinwëril, Tirissë, Nólwen, Miam, Morcáno, Tirmindon, Lókendil, Lómacil, Hísilondë, Ambarwen, Ruinel, Úvanwë, Laurissë, Hrívaron und Morniel achten.
 
 ## Geräusche: ElevenLabs
 
-256 Dateien in 125 Gruppen, erzeugt mit ElevenLabs. Das öffentliche Teilen im Konto ist ausgeschaltet. Je Klang gibt es bis zu vier Fassungen, das Spiel wechselt sie ab.
+280 Dateien in 138 Gruppen, erzeugt mit ElevenLabs. Das öffentliche Teilen im Konto ist ausgeschaltet. Je Klang gibt es bis zu vier Fassungen, das Spiel wechselt sie ab.
 
 Die Originale liegen in `~/Projekte/Audio-Nachtjahre`. Dieses Skript holt sie ins Spiel, kürzt Stille am Anfang, blendet Knackser weg und schneidet die Musikschleifen:
 
@@ -162,3 +172,88 @@ Erzeugt am 27.12.2026, noch von niemandem angehört. Texte wörtlich aus `daten_
 | `Stimme Seite2` | Dreizehn Häuser stehen im Buch, und in der Mitte ist ein Rand aus Papierfetzen. Tinwëril fährt mit dem Finger darüber. Sie fragt nicht, welche Seite fehlt. Sie kann bis vierzehn zählen. |
 | `Stimme Flamme1` | Du legst die Glut in die Schale am Tor. Sie reicht für zwei Hände. Er hält seine darüber, und eine Schürerin ihre daneben. Am Morgen legt jeder ein Scheit nach, der vorbeikommt. |
 | `Stimme Flamme2` | Ihr sitzt im Dunkeln, bis es hell wird. Kein Drache kommt. Gegen Morgen schläft er ein, zum ersten Mal ohne Wache. Am nächsten Abend zünden sie die Flamme wieder an. Sie ist kleiner. |
+
+## Akt IX: Texte und Klänge
+
+Erzeugt am 27.12.2026, noch von niemandem angehört. Die Gebietstexte stehen wörtlich in `daten_akt9.py`, Zeit10 und Zeit11 stammen aus dem Entwurf. Die kurzen Sätze der Begegnungen kamen am 28.12.2026 dazu und stehen weiter unten.
+
+Fünf Aufnahmen hatte der Spracherkenner falsch verstanden. Am 28.12.2026 gab es dafür neue Versuche mit anderer Schreibweise für den Sprecher. Der Text im Spiel ist gleich geblieben.
+
+| Kennung | Stelle | Jetzt |
+|---|---|---|
+| `Stimme Ungwemar2` | Niemand jubelt | Neu, richtig verstanden |
+| `Stimme Spiegel` | die Höhle singt zurück | Neu, richtig verstanden |
+| `Stimme Ungwemar` | Morniel hat dir; sieh hin | Neu, aus zwei Aufnahmen am Satzende geschnitten. Der Erkenner hört weiter „Moniel hat ihr“ und einmal „sie“ statt „sieh“ |
+| `Stimme Loescherin` | von Schrein zu Schrein | Alte Aufnahme behalten. Der Erkenner hört in allen Versuchen „schreien“ |
+| `Stimme Nandemar` | Hrívaron | Alte Aufnahme behalten, gehört wird „Rivaron“. Mit deutlichem H wurde daraus „Harevaron“ oder „Herrievaron“ |
+
+Gegenprobe: Auch bei der Stimme Anna von macOS hört der Erkenner „schreien zu schreien“ und „sie hin“. An diesen beiden Stellen sagt er also nichts über die Aufnahme. Hier hilft nur Anhören, ebenso an der Schnittstelle in `Stimme Ungwemar` nach dem ersten Satz.
+
+| Kennung | Text |
+|---|---|
+| `Stimme Zeit10` | Die Königin ist tot, und ihr Sohn trägt die Krone, ohne dass ihn jemand gefragt hat. Am Tag bestellen wir die Felder. Am Abend nageln wir die Türen zu. Viele beten noch zu den Drachen. Immer mehr fragen sie etwas. |
+| `Stimme Nandemar` | Zwölf Jahre lang gehört uns der Tag und ihnen die Nacht. König Hrívaron lässt tausend Holzstöße um das Dorf schichten und die Tore unbewacht. Es soll aussehen, als hätten wir aufgegeben. Halte drei Feuer am Leben, bis der Ring brennt. |
+| `Stimme Loescherin` | In der ersten Nacht ging sie von Schrein zu Schrein und nahm sich für jeden Zeit. Sie hat nichts zerstört. Sie hat zugedeckt, wie man ein Kind zudeckt. |
+| `Stimme Nandemar2` | Die Drachen fliegen über das Feuer, und die Nacht wird zum Tag. Tausende kommen nicht mehr nach Hause. Wir haben gesungen. Erst am Morgen haben wir gesehen, wie jung sie waren. |
+| `Stimme Zeit11` | Woher wussten sie, wo die Drachen schlafen? Eine Gefangene sagt es, bevor sie stirbt: Der Sturm spricht mit dem Netz. Einer der Drachen hat die eigenen verraten. Sie halten ihn fest. Töten dürfen sie ihn nicht. |
+| `Stimme Spiegel` | Die Häuser Nárendur und Sornion gehen voran. Sie haben seit Jahren keine Schlacht verloren. Sie singen im Gehen, und die Höhle singt zurück, einen halben Ton tiefer. |
+| `Stimme Spiegelkoenigin` | Sie hat kein eigenes Gesicht. Wer zu ihr kam, brachte immer eines mit. |
+| `Stimme Spiegel2` | Der König hört die Zahl und fragt kein zweites Mal. An diesem Abend begreift er, dass wir dort unten nicht siegen werden. Er sagt es niemandem. Er lässt nur keine Lieder mehr schreiben. |
+| `Stimme Ungwemar` | Morniel hat dir den Weg aufgezeichnet und an drei Stellen den Stift abgesetzt. Dort wohnt jemand, den sie kennt. Lösche drei Laternen. Und sieh hin, hat sie gesagt. Bitte sieh richtig hin. |
+| `Stimme Amme` | Jedes Kind in dieser Stadt kennt ihr Lied. Wer dabei einschläft, gehört dem Netz. Wer wach bleibt, wird am Morgen gefragt, warum. |
+| `Stimme Ungwemar2` | Zehn Jahre reden sie noch. Dann bricht ein weiteres Siegel, und der älteste der Drachen sagt, dass er sich geirrt hat. Der Rat stimmt ab. Elf dafür, drei dagegen. Niemand jubelt. |
+
+| Klang | Dateien | Wofür |
+|---|---|---|
+| `Nandemarnacht`, `Spiegelhoehle`, `Netzstadt` | je 1 | Umgebung der drei Orte, Schleife von 20 s |
+| `FeuerSchwach` | 2 | Ein Feuer ist fast aus |
+| `FeuerEntfacht` | 3 | Ein Feuer wird wieder entfacht |
+| `RingBrennt` | 2 | Der Ring aus Holzstößen springt an. Der Höhepunkt kommt nach 2,2 und 1,1 s |
+| `KristallWach` | 2 | Ein Kristall wird wach, schwillt an |
+| `KristallBruch` | 3 | Ein Kristall zerbricht |
+| `LaterneAus` | 2 | Laterne gelöscht |
+| `WacheHorcht` | 2 | Eine Wache wird aufmerksam |
+| `Netzglocke` | 2 | Alarmglocke |
+| `Spieluhr` | 1 | Spieluhr der Amme, Schleife von 10 s |
+| `SpieluhrAus` | 2 | Die Spieluhr wird angehalten |
+
+Für Schritte im Wasser gibt es schon `SchrittWasser`.
+
+### Die Begegnungen
+
+Erzeugt am 28.12.2026, noch von niemandem angehört. Texte wörtlich aus `Akt9.cs`, `NachtSpiegel.cs` und `Zwischenspiel.cs`, die von Ungwemar aus `Akt9Ungwemar.cs` und `NachtUngwemar.cs` im Zweig `ungwemar`. Der Spracherkenner versteht alles richtig bis auf Namen: „Moniel“ in `Stimme Haft`, „Narrendur“ in `Stimme Banner1`.
+
+| Kennung | Text |
+|---|---|
+| `Stimme Wissen1` | Sie nimmt die Nägel aus dem Mund, einen nach dem anderen. „Dann hole ich die anderen“, sagt sie. Kurz darauf tragen vier Leute Holz durch die Höfe. Keiner von ihnen sieht dich an. |
+| `Stimme Wissen2` | Sie bedankt sich, dass du da bist. Dann geht sie hinein. Du hörst, wie sie von innen weiternagelt. |
+| `Stimme Klopfen1` | Er setzt sich ans Feuer, obwohl es ihm wehtut. Er hat die Wahrheit gesagt. „Sie klopfen anders als ich“, sagt er. „Zu langsam. Hör darauf.“ |
+| `Stimme Klopfen2` | Du sagst nichts. Er wartet eine Weile. Dann sagt er, dass er es verstehen kann, und geht. Er hat die Wahrheit gesagt. Das erfährst du erst am Morgen. |
+| `Stimme Morgen1` | Die Frau von gestern Abend zieht die Nägel aus der Tür. Sie sieht den Ring an, dann die offenen Tore, dann dich. Sie sagt nichts. Sie weiß es. |
+| `Stimme Morgen2` | Vor der Tür liegt ein kleines Paket mit Brot. Es war für drinnen. |
+| `Stimme Banner1` | „Nárendur“, sagt einer und zeigt auf dein Zeichen, als müsste er es den anderen beweisen. „Wir dachten, oben ist keiner mehr von uns. Wir waren ein ganzes Heer. Wir haben so laut gesungen, dass wir nicht gehört haben, wer mitsingt.“ |
+| `Stimme Banner2` | „Sornion“, sagt eine, bevor du den Mund aufmachst. Sie kennt das Zeichen. „Dann bist du echt“, sagt sie. „Die anderen, die so aussahen wie wir, haben unser Haus nie richtig ausgesprochen.“ |
+| `Stimme Banner3` | Du nimmst ihm die Stange ab, und er lässt sie los, weil er mit den Augen am Tuch hängt. Es ist schwerer, als es aussieht. Er geht hinter ihm her, und damit auch hinter dir. |
+| `Stimme Banner4` | Du stellst dich neben ihn und sagst nichts. Eine Weile hört man nur Wasser. Dann hört man etwas anderes. |
+| `Stimme Banner5` | Er hat dir die ganze Zeit zugesehen. „Ihr hättet gehen können“, sagt er. Dann nimmt er die Hände von der Stange, erst die eine, dann die andere. Das Banner fällt nicht um. |
+| `Stimme Haft` | Man hat dir oben ein Zimmer gegeben, ein Bett und eine Chronik. Lies, hat Morniel gesagt. Du sollst wissen, wen man dich hassen gelehrt hat. |
+| `Stimme Pforte` | Seit die Mauer steht, hat die Wache an der Pforte nur den Wind gehört. In dieser Nacht hört sie Schritte, und die kommen von unten. Es ist eine Einzelne. Sie geht so, dass man sie hören muss. |
+| `Stimme Morniel1` | „Meine Mutter hat durch deinen Spalt den Himmel gesehen. Eine Handbreit. Sie hat mir nie gesagt, welche Farbe er hatte.“ |
+| `Stimme Morniel2` | „Der ist warm“, sagt sie, als wäre es eine Anklage. |
+| `Stimme Morniel3` | „Gut“, sagt sie. „Eine von uns sollte aufpassen.“ |
+| `Stimme Achte1` | Das hat sie noch niemand gefragt. Sie denkt nach. Sie denkt so lange nach, dass auf der Brücke Schritte zu hören sind. |
+| `Stimme Achte2` | Dann nickt sie. „Ja“, sagt sie, sehr deutlich, damit es zählt. |
+| `Stimme Achte3` | Du gehst voraus und siehst dich nicht um. Erst hörst du ein Paar Füße hinter dir, dann sind es drei. Sie hat zwei andere geweckt. |
+| `Stimme Achte4` | „Da drin ist keins mehr“, sagt sie. „Ich habe alle hinausgebracht, während sie gesungen hat. Sie hat nicht aufgehört.“ |
+| `Stimme Achte5` | Vor dem Tor steht ein Mädchen. „Da drin ist keins mehr“, sagt sie. „Ich habe alle hinausgebracht, während sie gesungen hat. Sie hat nicht aufgehört.“ |
+| `Stimme Wappentür` | An der Tür hängt das Zeichen deines Hauses. Jemand hat es sauber nachgestickt und eine Spinne darübergesetzt. Drinnen lacht jemand, und du kennst das Lachen aus deiner Familie. |
+| `Stimme Wappentür2` | An der Tür hängt das Wappen von Tárion, sauber nachgestickt, mit einer Spinne darüber. Oben sagt man, von denen sei keiner mehr übrig. |
+| `Stimme Schwester` | Auf der Brücke steht eine Frau mit weißem Haar. Sie sieht dich kommen, und dann sieht sie lange ins Nichts, bis du vorbei bist. Ihr Bruder hat einmal an deinem Feuer gesessen. |
+| `Stimme Rat3058` | Drei Jahre danach gibt jemand Morniel Gift. Sie trinkt aus und bittet um einen zweiten Becher, damit der Rat es versteht. |
+
+Zwei Stellen zeigen je nach Held einen anderen Text und haben dafür getrennte Aufnahmen:
+
+- `Stimme Achte4`, wenn der Held das Mädchen schon kennt, sonst `Stimme Achte5` (mit „Vor dem Tor steht ein Mädchen.“).
+- `Stimme Wappentür` für das eigene Haus, sonst `Stimme Wappentür2` (nennt Tárion, das einzige Haus, das dort sonst hängt).
+
+`python3 Werkzeuge/stimmen.py` prüft, ob jeder Name eine Aufnahme hat, ob der Text im Spiel derselbe ist und ob die Länge passt.

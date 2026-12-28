@@ -44,7 +44,7 @@ namespace Nachtjahre
         void Update()
         {
             float dt = Time.deltaTime; if (dt <= 0 || !figur) return; if (!gleiter.Takt(dt, out var p, out float w)) return; var f = figur.transform; var vor = transform.position; transform.position = p; f.rotation = Quaternion.Euler(0, w, 0); f.localPosition = new Vector3(0, Mathf.Lerp(f.localPosition.y, hoch, dt * 14), 0);
-            licht.intensity = Mathf.Lerp(licht.intensity, (verborgen ? 4 : 14) * Spiel.LichtFaktor, dt * 3); Vorwaerts = (p - vor).magnitude / dt;
+            licht.color = Color.Lerp(licht.color, Spiel.Klingenlicht, dt * 3); licht.intensity = Mathf.Lerp(licht.intensity, (verborgen ? 4 : 14) * Spiel.LichtFaktor, dt * 3); Vorwaerts = (p - vor).magnitude / dt;
         }
         public float Vorwaerts { get; private set; }
 

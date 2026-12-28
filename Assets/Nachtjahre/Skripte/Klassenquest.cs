@@ -169,7 +169,7 @@ namespace Nachtjahre
         /// Hier: der Held ist am Ort, bis zu zwei Stufen dürfen fehlen. erinnerung: der Ort liegt hinter ihm.
         public static bool Faellig(Held h, QuestschrittD s, out bool erinnerung)
         {
-            erinnerung = false; var g = Array.Find(Daten.I.gebiete, x => x.id == s.Platz); if (g == null) return false; int von = g.von, bis = Letzte(g); if (s.gebiet != "" && g.zahl > 0) von = bis = Mathf.Min(g.von + s.strecke, bis);
+            erinnerung = false; var g = Array.Find(Daten.I.gebiete, x => x.id == s.Platz); if (g == null) return false; int von = g.von, bis = Letzte(g); if (g.id == "hallen" && h.Gebiet.feinde == "hallen") return h.stufe >= s.stufe - 2; if (s.gebiet != "" && g.zahl > 0) von = bis = Mathf.Min(g.von + s.strecke, bis);
             if (h.halle >= von && h.halle <= bis) return h.stufe >= s.stufe - 2; erinnerung = h.halle > bis; return erinnerung && h.stufe >= s.stufe;
         }
         void Pruefe()
@@ -263,7 +263,7 @@ namespace Nachtjahre
 
         // ------------------------------------------------------------ Orte und Feinde
         public static float Flach(Vector3 a, Vector3 b) { float x = a.x - b.x, z = a.z - b.z; return Mathf.Sqrt(x * x + z * z); }
-        public static bool Bedraengt(Vector3 p, float r) { foreach (var g in Gegner.Alle) if (g && g.wach && !g.tot && !g.friedlich && Flach(g.transform.position, p) < r) return true; return false; }
+        public static bool Bedraengt(Vector3 p, float r) { foreach (var g in Gegner.Alle) if (g && g.wach && !g.tot && !g.friedlich && !g.Ahnungslos && Flach(g.transform.position, p) < r) return true; return false; }
         static bool Steht(Vector3 p) => Ha.gitter.Frei(p) && Flach(Ha.gitter.Schiebe(p, .5f), p) < .05f;
         /// Ein freier Platz im Abstand r um einen Punkt, nicht auf etwas anderem
         public static Vector3 Stehplatz(Vector3 um, float r)

@@ -9,11 +9,17 @@ namespace Nachtjahre
     public static class Schatten
     {
         static readonly Dictionary<(Material, Color, bool), Material> stoffe = new(); static Shader shader; static readonly int Schein = Shader.PropertyToID("_Schein"), Kraft = Shader.PropertyToID("_Kraft"), Hoehe = Shader.PropertyToID("_Hoehe"), Bild = Shader.PropertyToID("_BaseMap");
-        static Shader Nebel { get { if (!shader) foreach (var r in Bestand.I.Figur("Schemen").GetComponentsInChildren<Renderer>()) if (r.sharedMaterial && r.sharedMaterial.HasProperty(Schein)) { shader = r.sharedMaterial.shader; break; } return shader; } }
+        public static Shader Nebel { get { if (!shader) foreach (var r in Bestand.I.Figur("Schemen").GetComponentsInChildren<Renderer>()) if (r.sharedMaterial && r.sharedMaterial.HasProperty(Schein)) { shader = r.sharedMaterial.shader; break; } return shader; } }
         /// schwarz: innen ist nichts zu sehen, auch kein Gesicht. waffe: behält, was sie in der Hand hat.
         public static Figur Zieh(string vorlage, Transform eltern, Color schein, bool schwarz, bool waffe = false, float kraft = 1.5f)
         {
             var f = Object.Instantiate(Bestand.I.Figur(vorlage), eltern).GetComponent<Figur>(); if (!waffe && f.waffe) f.waffe.SetActive(false); foreach (var r in f.GetComponentsInChildren<Renderer>()) { r.sharedMaterial = Stoff(r.sharedMaterial, schein, schwarz, kraft); r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; } f.Sammle(); f.Kammer = vorlage; f.Schattenhaft = true; f.Schwarz = schwarz; f.Schein = schein; f.Kraft = kraft; return f;
+        }
+        /// Dasselbe für eine Figur, die schon angezogen ist: jedes Stück Rüstung wird zum Umriss.
+        public static void Umhuelle(Figur f, Color schein, bool schwarz, float kraft)
+        {
+            if (f.TryGetComponent<Garderobe>(out var g)) g.enabled = false; // sie färbt jedes Stück einzeln, und ihr Schein heißt genauso wie der des Umrisses
+            foreach (var r in f.GetComponentsInChildren<Renderer>(true)) { r.SetPropertyBlock(null); if (r is ParticleSystemRenderer) { r.enabled = false; continue; } var l = r.sharedMaterials; for (int i = 0; i < l.Length; i++) l[i] = Stoff(l[i], schein, schwarz, kraft); r.sharedMaterials = l; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; } f.Sammle(); f.Schattenhaft = true; f.Schwarz = schwarz; f.Schein = schein; f.Kraft = kraft;
         }
         /// Für Körper, die keine Figur sind: eigenes Bild, leuchtender Rand. hoehe: bis wohin sie unten im Nebel stehen
         public static Material Geist(Texture bild, Color schein, float kraft, float hoehe) { var m = new Material(Nebel ? Nebel : Bestand.I.geist.shader) { name = "Geistbild" }; if (!Nebel) return m; m.SetTexture(Bild, bild); m.SetColor(Schein, schein); m.SetFloat(Kraft, kraft); m.SetFloat(Hoehe, hoehe); return m; }

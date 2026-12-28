@@ -38,9 +38,9 @@ namespace Nachtjahre
     {
         /// Gewählte Nachtstufe und die höchste, die offen steht. Alte Spielstände stehen in der Nachtwache.
         public int nacht = Nacht.Normal, nachtFrei = Nacht.Offen;
-        void NachladenNacht() { nachtFrei = Mathf.Clamp(nachtFrei, Nacht.Offen, Nacht.Hoechste); if (Daten.I.GebietVon(tiefste).id == "hallen") nachtFrei = Mathf.Max(nachtFrei, Nacht.Lang); nacht = Mathf.Clamp(nacht, 0, nachtFrei); }
+        void NachladenNacht() { nachtFrei = Mathf.Clamp(nachtFrei, Nacht.Offen, Nacht.Hoechste); if (tiefste >= Daten.I.Ort("hallen").von) nachtFrei = Mathf.Max(nachtFrei, Nacht.Lang); nacht = Mathf.Clamp(nacht, 0, nachtFrei); }
         /// Nach einem Sieg über den Endgegner. Gibt die neu geöffnete Stufe zurück, sonst -1.
-        public int OeffneNacht() { int neu = Gebiet.id is "hof" or "schlund" or "fron" ? Nacht.Lang : Gebiet.id == "hallen" ? Mathf.Max(Nacht.Lang, nacht >= Nacht.Lang ? nacht + 1 : 0) : 0; neu = Mathf.Min(neu, Nacht.Hoechste); if (neu <= nachtFrei) return -1; return nachtFrei = neu; }
+        public int OeffneNacht() { int neu = Gebiet.id is "hof" or "schlund" or "fron" or "nandemar" or "spiegel" or "ungwemar" ? Nacht.Lang : Gebiet.feinde == "hallen" ? Mathf.Max(Nacht.Lang, nacht >= Nacht.Lang ? nacht + 1 : 0) : 0; neu = Mathf.Min(neu, Nacht.Hoechste); if (neu <= nachtFrei) return -1; return nachtFrei = neu; }
     }
 
     public partial class Spiel

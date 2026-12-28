@@ -36,9 +36,9 @@ namespace Nachtjahre
         [NonSerialized] public ushort kennung; public const ushort Eigen = 65535; float gesagt; bool Zusehen => kennung != 0 && Netz.Zuhoerer; int Kenn => kennung == Eigen ? Netz.Nr + 1 : kennung;
         void Sage(Post a, string n, float zahl, float ueber) { int k = Array.IndexOf(namen, n); if (k >= 0) Netz.Neu(a).U(Kenn).B(k).F(zahl).F(ueber).Fest(); }
         public void Hoere(Post a, Puffer p) { int k = p.B(); float z = p.F(), u = p.F(); if (k >= namen.Length) return; if (a == Post.Lauf) Lauf(namen[k], z, u); else Tat(namen[k], z, u); }
-        public void Lauf(string n, float tempo = 1, float ueber = .16f) { animator.speed = tempo; if (Zusehen && (jetzt != n || Netz.Takt && Mathf.Abs(tempo - gesagt) > .25f)) { gesagt = tempo; Sage(Post.Lauf, n, tempo, ueber); } if (jetzt == n) return; jetzt = n; animator.CrossFadeInFixedTime(n, ueber, 0); }
+        public void Lauf(string n, float tempo = 1, float ueber = .16f) { animator.speed = tempo; if (Zusehen && (jetzt != n || Netz.Takt && Mathf.Abs(tempo - gesagt) > .25f)) { gesagt = tempo; Sage(Post.Lauf, n, tempo, ueber); } if (!animator.isActiveAndEnabled) { jetzt = null; return; } if (jetzt == n) return; jetzt = n; animator.CrossFadeInFixedTime(n, ueber, 0); }
         /// Einmalige Handlung, auf eine gewünschte Dauer gestreckt
-        public void Tat(string n, float dauer, float ueber = .06f) { if (Zusehen) Sage(Post.Tat, n, dauer, ueber); jetzt = n; animator.speed = Laenge(n) / Mathf.Max(.05f, dauer); animator.CrossFadeInFixedTime(n, ueber * animator.speed, 0, 0); }
+        public void Tat(string n, float dauer, float ueber = .06f) { if (Zusehen) Sage(Post.Tat, n, dauer, ueber); if (!animator.isActiveAndEnabled) { jetzt = null; return; } jetzt = n; animator.speed = Laenge(n) / Mathf.Max(.05f, dauer); animator.CrossFadeInFixedTime(n, ueber * animator.speed, 0, 0); }
         /// frei: der Körper braucht beide Arme. arm: der linke hält auch dann fest, was in ihm lehnt (Harfe)
         public void Arme(bool frei) { if (Zusehen) Netz.Neu(Post.Arme).U(Kenn).J(frei).Fest(); if (stab) animator.SetLayerWeight(1, frei ? 0 : 1); if (schild) animator.SetLayerWeight(2, frei && !arm ? 0 : .85f); }
         public void Blitz(float s = 1) => blitz = Mathf.Max(blitz, s);
@@ -66,6 +66,8 @@ namespace Nachtjahre
             {
                 case "Krieger": return new(.020f, .055f, .20f); case "Klinge": return new(.13f, .012f, .030f); case "Bogenschuetze": return new(.050f, .100f, .045f); case "Magier": return new(.020f, .020f, .085f);
                 case "Priesterin": weite = .30f; return new(.60f, .52f, .36f); case "Heilerin": return new(.10f, .23f, .17f); case "Nachtelbkrieger": return new(.055f, .012f, .085f); case "Nachtelbpriesterin": return new(.10f, .010f, .035f);
+                case "Nachtelbklinge": return new(.050f, .020f, .055f); case "Nachtelbschuetze": return new(.052f, .062f, .105f); case "Nachtelbweberin": return new(.085f, .018f, .150f); case "Nachtelbwache": return new(.028f, .032f, .046f); case "Versunkener": return new(.215f, .016f, .012f);
+                case "Tuerklopfer": return new(.125f, .098f, .072f); case "Weisshaar": return new(.092f, .088f, .092f); case "Naglerin": return new(.070f, .105f, .135f); case "Dorffrau": return new(.205f, .078f, .045f); case "Dorfmann": return new(.150f, .140f, .058f);
             }
             return Color.clear;
         }
@@ -88,6 +90,6 @@ namespace Nachtjahre
         Texture quelle;
         /// Stoffe leuchten nicht: Wappenfarbe auf Tuchhelligkeit bringen
         static Vector4 Gedeckt(Color c) { var l = c.linear; float m = l.maxColorComponent; float ziel = Mathf.Lerp(.10f, .36f, m); return new Vector4(l.r, l.g, l.b, 1) * (ziel / Mathf.Max(m, .01f)); }
-        void OnDestroy() { if (haus) haus.Release(); }
+        void OnDestroy() => OhneKleidung();
     }
 }

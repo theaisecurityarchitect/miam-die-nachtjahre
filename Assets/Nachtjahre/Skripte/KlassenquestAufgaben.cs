@@ -202,7 +202,7 @@ namespace Nachtjahre
         public override void Takt(float dt)
         {
             if (!Traegt) return; var rueck = Sp.figur.transform; getragen.position = Hier + rueck.forward * .42f + Vector3.up * .55f; getragen.rotation = rueck.rotation;
-            if (a.last == "langsam") Bremse(true); else if (a.last == "ohne_ausweichen") Sp.ausweichT = Mathf.Max(Sp.ausweichT, .2f); else if (a.last == "lockt" && (weck -= dt) <= 0) { weck = 1; for (int i = 0; i < Gegner.Alle.Count; i++) { var g = Gegner.Alle[i]; if (!g.wach && !g.tot && Weit(g.transform.position, Hier) < 20) g.Wecke(); } }
+            if (a.last == "langsam") Bremse(true); else if (a.last == "ohne_ausweichen") Sp.ausweichT = Mathf.Max(Sp.ausweichT, .2f); else if (a.last == "lockt" && (weck -= dt) <= 0) { weck = 1; for (int i = 0; i < Gegner.Alle.Count; i++) { var g = Gegner.Alle[i]; if ((!g.wach || g.Ahnungslos) && !g.tot && Weit(g.transform.position, Hier) < 20) g.Wecke(); } }
             if (Weit(Hier, ziel) > 3.6f) return; getragen = null; Bremse(false); Ton.Spiele("Segen", ziel, .6f); Mehr(Hier); if (!Fertig) Lege();
         }
         public override void Getroffen() { if (!Traegt || a.last != "zerbrechlich") return; if (++treffer < Haelt) { Zeigen(); return; } Ton.Spiele("Urne", Hier); Wirkung.Splitter(Hier + Vector3.up, Klassenquest.Farbe, 14, 5); S.ui.Hinweis("Zerbrochen. Dort, wo du es gefunden hast, ist noch eines."); Lege(); }

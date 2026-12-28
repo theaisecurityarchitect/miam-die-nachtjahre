@@ -9,7 +9,7 @@ namespace Nachtjahre
     /// Alles kommt aus derselben Zahl wie die Halle und steht deshalb bei jedem Mitspieler gleich. Was davon offen ist oder brennt, weiß das Glutwerk.
     public partial class Hallen
     {
-        bool Tempel => vor == "G_"; bool Fron => vor == "D_"; [NonSerialized] public Glutwerk werk;
+        bool Tempel => vor == "G_" && !Nandemar; bool Fron => vor == "D_"; [NonSerialized] public Glutwerk werk;
         /// Eine gerade Rinne im Boden: Mitte, Richtung, halbe Breite, halbe Länge. nr: Die höchsten werden zuerst kalt.
         public class Rinne { public Vector3 m, r; public float halb = .72f, lang; public Raum raum; public int nr; public GameObject glut; public Vector3 Nah(Vector3 p) => m + r * Mathf.Clamp(Vector3.Dot(p - m, r), -lang + .6f, lang - .6f); }
         /// Eine Linie, an der eine Kettenreihe arbeitet.

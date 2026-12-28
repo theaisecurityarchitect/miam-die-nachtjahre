@@ -13,7 +13,7 @@ namespace Nachtjahre
 
         public static Endgegner Rufe(Raum r)
         {
-            if (Spiel.I.Ge.id is "messer" or "hof") return Klingenherr.Stelle(r); if (Spiel.I.Ge.id is "mornosto" or "schlund") return Stillenherr.Stelle(r); if (Spiel.I.Ge.id is "tempel" or "fron") return Glutherr.Stelle(r); int h = Spiel.I.held.Strecke; var a = Spiel.I.held.Gebiet.id switch { "kueste" => h == 0 ? Art.Gesicht : Art.Alte, "fluss" => h == 0 ? Art.Beisser : Art.Skarg, "feste" => Art.Torbrecher, "heer" => Art.Urgash, "berg" => Art.Hueter, "taurosto" => Art.Drache, _ => Art.Mutter };
+            if (Spiel.I.Ge.id is "messer" or "hof") return Klingenherr.Stelle(r); if (Spiel.I.Ge.id is "mornosto" or "schlund") return Stillenherr.Stelle(r); if (Spiel.I.Ge.id is "tempel" or "fron") return Glutherr.Stelle(r); if (Nachtwerk.Ort(Spiel.I.Ge.id)) return Nachtherr.Stelle(r); int h = Spiel.I.held.Strecke; var a = Spiel.I.held.Gebiet.id switch { "kueste" => h == 0 ? Art.Gesicht : Art.Alte, "fluss" => h == 0 ? Art.Beisser : Art.Skarg, "feste" => Art.Torbrecher, "heer" => Art.Urgash, "berg" => Art.Hueter, "taurosto" => Art.Drache, _ => Art.Mutter };
             var d = a switch
             {
                 Art.Gesicht => new GegnerD { name = "Das Gesicht vom Kai", figur = "Ertrunkener", leben = 3100, schaden = 21, tempo = 3.1f, takt = 1.35f, ep = 170, groesse = 1.55f, element = "eis", farbe = "#7FC4FF", tod = "SchemenTod", schuss = "eis" },

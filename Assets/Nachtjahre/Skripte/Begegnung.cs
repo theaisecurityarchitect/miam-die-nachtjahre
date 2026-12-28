@@ -18,11 +18,13 @@ namespace Nachtjahre
         void Blicke(Vector3 o) { var r = o - transform.position; r.y = 0; if (r.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(r); }
         public override void Nutze(Spieler s)
         {
-            if (fertig) return; foreach (var g in Gegner.Alle) if (g.wach && !g.tot && !g.friedlich && (g.transform.position - transform.position).sqrMagnitude < 100) { Spiel.I.ui.Hinweis("Erst die Klingen, dann die Worte"); return; }
+            if (fertig) return; foreach (var g in Gegner.Alle) if (g.wach && !g.tot && !g.friedlich && !g.Nebensache && !g.Ahnungslos && (g.transform.position - transform.position).sqrMagnitude < 100) { Spiel.I.ui.Hinweis("Erst die Klingen, dann die Worte"); return; }
             Blicke(s.transform.position); Spiel.I.ui.Frage(titel, text, antworten, n => { fertig = true; Wirkung.Ende(kreis); Wirkung.Ende(strahl); Ton.Spiele("Segen", transform.position, .5f); wahl(n); Spiel.I.Sichern(); });
         }
         /// Geht davon, bis niemand mehr hinsieht.
         public void Geh(Vector3 richtung, bool rennt = false) { richtung.y = 0; weg = richtung.normalized * (rennt ? 5.4f : 1.7f); gehT = rennt ? 3 : 6; figur.Lauf(rennt ? "Rennen" : "Gehen", 1.05f); }
+        /// Bleibt und setzt sich, mit dem Gesicht zum Feuer.
+        public void Bleibe(Vector3 feuer) { Blicke(feuer); figur.Lauf("Lauern", .6f); }
         public void Verschwinde() { Wirkung.Rauch(transform.position + Vector3.up, new Color(.05f, .05f, .08f, .8f), 10, .5f, 1.5f); Destroy(gameObject); }
         void Update()
         {

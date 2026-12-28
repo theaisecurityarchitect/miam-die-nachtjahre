@@ -142,7 +142,7 @@ namespace Nachtjahre
         /// Im Jahr 3000 ist die Wand noch da: eine einzige große Hand zwischen den kleinen.
         void Handwand()
         {
-            if (Ge.id != "hallen" || !held.Tat("hand_dazu") || !Array.Exists(Bestand.I.teile, t => t.name == "D_WandNische")) return; var r = hallen.raeume[0].r; for (int x = r.xMax - 2; x > r.xMin; x--) { bool frei = true; for (int k = -1; k <= 1; k++) if (hallen.Boden[x + k, r.yMax]) frei = false; if (!frei) continue; Bestand.Stelle("D_WandNische", new Vector3(x * 2 + 1, 0, r.yMax * 2 - .32f), 0, hallen.transform); hallen.Licht(new Vector3(x * 2 + 1, 1.6f, r.yMax * 2 - 1.6f), new Color(1f, .80f, .54f), 14, 5); return; }
+            if (Ge.feinde != "hallen" || !held.Tat("hand_dazu") || !Array.Exists(Bestand.I.teile, t => t.name == "D_WandNische")) return; var r = hallen.raeume[0].r; for (int x = r.xMax - 2; x > r.xMin; x--) { bool frei = true; for (int k = -1; k <= 1; k++) if (hallen.Boden[x + k, r.yMax]) frei = false; if (!frei) continue; Bestand.Stelle("D_WandNische", new Vector3(x * 2 + 1, 0, r.yMax * 2 - .32f), 0, hallen.transform); hallen.Licht(new Vector3(x * 2 + 1, 1.6f, r.yMax * 2 - 1.6f), new Color(1f, .80f, .54f), 14, 5); return; }
         }
     }
 }

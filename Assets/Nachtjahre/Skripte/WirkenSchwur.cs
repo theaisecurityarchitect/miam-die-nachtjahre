@@ -33,7 +33,7 @@ namespace Nachtjahre
         }
         float Verbunden(float m) { if (lastTat > 1.5f) m *= 1 + R("ruhigeheilung"); float z = R("reinigt"); if (z > 0 && m >= maxLeben * .03f && (fesselT > 0 || frostT > 0 || brandT > 0 || langsamT > 0) && Random.value < z) { fesselT = frostT = brandT = langsamT = 0; Pracht.Teile(5, Brust, new Color(.75f, .92f, 1f), 10, .4f, .14f, .7f, Vector3.up * 1.5f, 1.4f); } return m; }
         /// Schweigen: Wer gebannt wird und andere ruft oder zaubert, bricht ab.
-        void Verstummt(Gegner g) { float z = R("schweigen"); if (z > 0 && g.d != null && (g.d.schirm || g.d.verhalten is "fern" or "zauber" or "gift" or "dach")) g.wankT = Mathf.Max(g.wankT, z / Mathf.Max(1, Mathf.Sqrt(g.schwere))); }
+        void Verstummt(Gegner g) { float z = R("schweigen"); if (z > 0 && g.d != null && (g.d.schirm || g.d.verhalten is "fern" or "zauber" or "weberin" or "gift" or "dach")) g.wankT = Mathf.Max(g.wankT, z / Mathf.Max(1, Mathf.Sqrt(g.schwere))); }
 
         // ------------------------------------------------------------ Bilder
         void Glocke(Vector3 p, float R, Color c)

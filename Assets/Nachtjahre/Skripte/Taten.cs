@@ -6,6 +6,7 @@ namespace Nachtjahre
     /// trauernde_: verschont, ausgeliefert · brief_: gezeigt, verschwiegen · sercandur_: gnade, tot · sohn_: frieden, kampf · fackel_: valunas, uvanwe, laurisse · lomacil_: geredet oder gekaempft, dazu urteil_: gericht, gehen
     /// Akt VI: name_: gelassen, gebracht · knechte_: befreit, gelassen · liste_: verlesen, verbrannt · neunzehn_: oben, fuehrt, kampf · angebot_: namen, leben · mauer_: stein, spalt
     /// Akt VII: schuerer_: portal, gang · rat_: rede, still · flamme_: klein, aus · hand_: dazu, gelassen · stelle_: gezeigt, heim · seite_: gelesen, zerrissen (jeder für sein eigenes Haus)
+    /// Akt IX: wissen_: gesagt, still · klopfen_: auf, zu · banner_: getragen, gewartet · gerettet_: 0 bis 12 · mantel_: gegeben, waffe
     public partial class Held
     {
         public List<string> taten = new(); public int elbenblut;

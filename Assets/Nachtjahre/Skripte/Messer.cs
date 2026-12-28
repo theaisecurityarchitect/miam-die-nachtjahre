@@ -61,7 +61,7 @@ namespace Nachtjahre
         {
             if (!getarnt) { if (offenT > 0 || pause > 0 || ab < 1.6f) return false; Tarne(true); Ton.Spiele("Schleier", transform.position, .4f); pause = d.takt * Random.Range(.5f, .8f); return true; }
             var p = transform.position; if (Random.value < dt * 5) Wirkung.Rauch(p + Vector3.up * .15f, new Color(.06f, .05f, .10f, .55f), 1, .2f, .8f, .8f); if (ab > 4.5f) transform.position = G.Bewege(p, Weg(p, r, sicht, ab) * d.tempo * 1.25f * dt, radius * .8f);
-            if (pause > 0 || !sicht || ab > 9) return true; pause = d.takt; tatT = 1.75f; const float Vor = .65f; var hin = Sp.transform.position - Sp.blick * 1.6f; if (!G.Frei(hin)) hin = Sp.transform.position - r * 1.6f; hin = G.Schiebe(hin, .45f); Wirkung.Zeichne(Zeichen.Warnkreis, hin, 1.9f, Rotwarn, Vor); Wirkung.Rauch(hin + Vector3.up * .5f, new Color(.05f, .04f, .08f, .7f), 6, .5f, 1.2f); Ton.Spiele("Schleier", hin, .5f);
+            if (pause > 0 || !sicht || ab > 9) return true; pause = d.takt; tatT = 1.1f + Schattenwarnung; float Vor = Schattenwarnung; if (d.id == "tuerklopfer") Ton.Spiele("Klopfen", Sp.transform.position, .8f); var hin = Sp.transform.position - Sp.blick * 1.6f; if (!G.Frei(hin)) hin = Sp.transform.position - r * 1.6f; hin = G.Schiebe(hin, .45f); Wirkung.Zeichne(Zeichen.Warnkreis, hin, 1.9f, Rotwarn, Vor); Wirkung.Rauch(hin + Vector3.up * .5f, new Color(.05f, .04f, .08f, .7f), 6, .5f, 1.2f); Ton.Spiele("Schleier", hin, .5f);
             Spiel.I.Spaeter(Vor, () => { if (!Handelt || Sp.tot || !getarnt) return; transform.position = hin; Umsehen(Sp.transform.position - hin); transform.rotation = Quaternion.LookRotation(blick); Tarne(false); figur.Tat("Stoss", .5f); Ton.Spiele("Sprung", hin, .6f); Wirkung.Zeichne(Zeichen.Hieb, hin, 2.2f, Farbe * 1.5f, .25f, transform.eulerAngles.y, 120); Jeder(() => { var z = Sp.transform.position - hin; z.y = 0; if (z.magnitude < 2.3f && !Sp.Unverwundbar) Verletze(1.5f, blick * 4); }); }); return true;
         }
 
@@ -80,7 +80,7 @@ namespace Nachtjahre
         /// Von vorn kommt wenig durch, solange der Schild steht.
         protected override float VorTreffer(float m, Schlag s)
         {
-            if (d == null || d.verhalten != "schild" || offenT > 0 || !wach || Handlungsunfaehig || !s.von) return m; var zu = s.von.transform.position - transform.position; zu.y = 0; if (Vector3.Angle(transform.forward, zu) > 65) return m;
+            m = Hinterruecks(m, s); if (d == null || d.verhalten != "schild" || offenT > 0 || !wach || Handlungsunfaehig || !s.von) return m; var zu = s.von.transform.position - transform.position; zu.y = 0; if (Vector3.Angle(transform.forward, zu) > 65) return m;
             Wirkung.Funken(Brust + transform.forward * .6f, new Color(1f, .92f, .7f) * 1.6f, 5, 5); Ton.Spiele("Hammer", transform.position, .35f); if (Random.value < .3f) Spiel.I.ui.Zahl(Brust + Vector3.up * .7f, "Schild", new Color(.8f, .85f, .95f), false); return m * .18f;
         }
 

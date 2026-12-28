@@ -11,6 +11,8 @@ namespace Nachtjahre
         public static int Stufe { get; private set; } public static int Takt { get; private set; } public static int Schrift { get; private set; } public static bool Halten { get; private set; } public static float Mal => SchriftMal[Schrift]; public static float Feinheit => rp ? rp.renderScale : 1;
         static UniversalRenderPipelineAsset rp; static int anfang = -1; static float grund, summe, ruhe, sperre, versuch; static int bilder; static readonly FrameTiming[] zeit = new FrameTiming[1];
 
+        /// Macht die Orte ohne Licht heller, ohne dass etwas leichter wird.
+        public static bool Aufhellen { get => PlayerPrefs.GetInt("aufhellen", 0) == 1; set { PlayerPrefs.SetInt("aufhellen", value ? 1 : 0); PlayerPrefs.Save(); } }
         public static void Beginne()
         {
             anfang = QualitySettings.GetQualityLevel(); bool klein = Geraet.Deck || SystemInfo.deviceType == DeviceType.Handheld; int hz = Hz(); Setze(PlayerPrefs.GetInt("stufe", klein || Schwach() ? 1 : 2), PlayerPrefs.GetInt("takt", klein ? hz % 60 == 0 ? 1 : hz % 45 == 0 ? 0 : 1 : 0), PlayerPrefs.GetInt("schrift", klein || Screen.height <= 800 ? 1 : 0), PlayerPrefs.GetInt("halten", 1) == 1, false);

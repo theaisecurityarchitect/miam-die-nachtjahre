@@ -18,7 +18,7 @@ namespace Nachtjahre
         class Stand
         {
             public Spieler s; public Werte w; public readonly List<Zuschlag> zu = new();
-            public int treffer, faust, hieb, zauber, blitz, hammer, erlitten, schnitt, esse, knoten, sehne, letzteGlut, letzteFlaschen; public string letzte = "";
+            public int treffer, faust, hieb, zauber, blitz, hammer, erlitten, schnitt, esse, knoten, sehne, glas, letzteGlut, letzteFlaschen; public string letzte = "";
             public float bereit, ladung, ladungT, laufweg, gestaut, still, takt, tuchT, tuch, tuchPause, schuppe, kette, entfesselt, woge, spur, flut, nebelpause, letzteWaage; public Vector3 ort;
             public readonly float[] elemente = new float[8]; public readonly Dictionary<Gegner, int> dornen = new(), jagd = new(); public Gegner geschnitten;
         }
@@ -75,6 +75,7 @@ namespace Nachtjahre
             if (Hat(s, "nach_oben", out m)) b += m * (1 - Mathf.Clamp01(s.leben / s.maxLeben));
             if (Hat(s, "milchzahn", out m) && Gross(g)) { z.jagd.TryGetValue(g, out int n); b += m * Mathf.Min(n, 12) / 12f; }
             if (Hat(s, "erzader", out m)) b += m * Mathf.Min(Mathf.Floor(s.ruestung / 25), 12);
+            if (Hat(s, "stilles_wasser", out m) && z.still >= 1) b += m;
             if (Hat(s, "satz_tarion", out m) && Gross(g)) b += .15f * m;
             if (Hat(s, "satz_valunas", out m) && s.leben < s.maxLeben * .4f) b += .15f * m;
             return 1 + b;
@@ -103,6 +104,8 @@ namespace Nachtjahre
             if (Hat(s, "frostbruch", out m) && voll && g.frostT > 0) { Umkreis(s, p, 3, m, "eis", .8f); Wirkung.Splitter(p + Vector3.up, new Color(.7f, .92f, 1), 18, 8); }
             if (Hat(s, "satz_sornion", out m) && voll) Zuschlagen(z, "sornion", "kritSchaden", .05f * m, 5, 8);
             if (Hat(s, "satz_tinwen", out m) && ++z.hammer % 7 == 0) { Umkreis(s, p, 3.6f, .9f * m, "licht", 1); Wirkung.Funken(p + Vector3.up, new Color(1, .85f, .5f) * 2, 24, 9); }
+            if (Hat(s, "lichtklinge", out m) && grund) { Nachtwerk.Reisse(p, "licht"); Schlage(s, g, m, "licht", 0); }
+            if (Hat(s, "faden_behalten", out m) && f.art == "geschoss" && !g.tot) Einholen(s, g, m);
             if (Hat(s, "letzter_name", out m) && !g.tot && !Gross(g) && g.leben < g.maxLeben * m) { Wirkung.Glut(g.Brust, new Color(.85f, .9f, 1), 12, .4f, .6f, .8f, 2.4f); g.Treffe(new Schlag { schaden = g.maxLeben * 40, element = "dunkel", von = s }); }
         }
         static void Binde(Gegner g) { g.fesselT = Mathf.Max(g.fesselT, Gross(g) ? .6f : 1.8f); Wirkung.Zeichne(Zeichen.Netz, g.transform.position, .9f + g.radius, Farbe("gewebe") * 1.2f, 1); }
@@ -129,6 +132,8 @@ namespace Nachtjahre
             if (Hat(s, "nachhall", out m) && f.taste < s.abkling.Length && f.abkling > 0 && Random.value < m) { s.abkling[f.taste] = 0; Siegel(s, Farbe("licht")); Spiel.I.ui.Zahl(s.Brust + Vector3.up, "Nachhall", Farbe("licht"), false); }
             if (Hat(s, "trommelschlag", out m) && ++z.zauber % 4 == 0) NachherTrommel(s, m);
             if (Hat(s, "drei_schatten", out m)) for (int i = -1; i < 2; i++) Geschoss.Wirf(s, s.transform.position + Vector3.up * 1.3f, Quaternion.Euler(0, 50 * i, 0) * blick, Pfeil("schatten", "dunkel", m, 0, true), Farbe("dunkel"));
+            if (Hat(s, "tausendundeins", out m) && f.element == "feuer") Bodenbrand(s, s.transform.position + blick * Mathf.Min(Mathf.Max(2, f.reichweite), (ort - s.transform.position).magnitude), m);
+            if (Hat(s, "blindes_glas", out m) && Spieler.Wiederholbar(f) && ++z.glas % 8 == 0) { Siegel(s, new Color(.75f, .85f, 1), 1.4f); Ton.Spiele("Schleier", s.transform.position, .5f); s.Wiederhole(f, ort, m, .35f); }
             if (Hat(s, "wechselspiel", out m)) { if (z.letzte == f.id) Loesche(z, "wechsel"); else Zuschlagen(z, "wechsel", "schaden", m, 6, 4); z.letzte = f.id; }
         }
 
@@ -154,7 +159,7 @@ namespace Nachtjahre
             if (Hat(s, "satz_hisiel", out m) && s.ImGleichgewicht && Random.value < .12f * m) { Wirkung.Rauch(s.Brust, new Color(.6f, .7f, .8f, .4f), 5); Spiel.I.ui.Zahl(s.Brust, "Nebel", new Color(.75f, .85f, .95f), false); return 0; }
             float d = 1 - Mathf.Clamp((el == "" ? 0 : w[Widerstand(el)]) + w["widAlle"], -.5f, HoechstWiderstand);
             if (Random.value < Mathf.Min(HoechstBlock, w["block"])) { d *= .5f; Wirkung.Funken(s.Brust, new Color(1, .95f, .8f) * 1.6f, 8, 5); Spiel.I.ui.Zahl(s.Brust + Vector3.up * .3f, "Block", new Color(.9f, .92f, 1), false); }
-            if (Hat(s, "stillstand", out m) && z.still >= 1) d *= 1 - m; if (Hat(s, "mitte", out m) && s.ImGleichgewicht) d *= 1 - m; if (z.flut > 0) d *= 1 - .2f; if (Hat(s, "satz_valunas", out m) && s.leben < s.maxLeben * .4f) d *= 1 - .25f * m; return d;
+            if (Hat(s, "stillstand", out m) && z.still >= 1) d *= 1 - m; if (Hat(s, "mitte", out m) && s.ImGleichgewicht) d *= 1 - m; if (z.flut > 0) d *= 1 - .2f; if (Hat(s, "satz_valunas", out m) && s.leben < s.maxLeben * .4f) d *= 1 - .25f * m; if (Hat(s, "letzte_tuer", out m) && s.leben < s.maxLeben * .35f) d *= 1 - m; return d;
         }
         public static void Getroffen(Spieler s, float schaden, Wesen von)
         {
@@ -173,6 +178,7 @@ namespace Nachtjahre
         {
             if (Spiel.I.quest) Spiel.I.quest.Rolle();
             var z = Von(s); s.ausweichT /= 1 + s.w["ausweich"]; if (!s.held.HatMacht) return; float m;
+            if (Hat(s, "verhangen", out m)) s.Verbirg(m);
             if (Hat(s, "wachwechsel", out m)) z.bereit = Mathf.Max(z.bereit, m);
             if (Hat(s, "gischt", out m)) Umkreis(s, ort, 3.2f, m, "eis", 1.5f);
             if (Hat(s, "satz_falmandil", out m)) { Umkreis(s, ort, 3.6f, 1.2f * m, "eis", .8f, 7); z.flut = 3; }
@@ -210,6 +216,16 @@ namespace Nachtjahre
             if (z.takt > 0) return; z.takt = .5f;
             if (Hat(s, "freier_blick", out m)) { bool frei = true; foreach (var g in Gegner.Alle) if (!g.tot && g.wach && !g.friedlich && Abstand(g, s) < 5) { frei = false; break; } if (frei) Zuschlagen(z, "freier_blick", "krit", m, .7f); else Loesche(z, "freier_blick"); }
             if (Hat(s, "grubenlicht", out m)) foreach (var g in Gegner.In(p, 4.5f)) Schlage(s, g, m * .5f, "feuer", .34f);
+        }
+        /// Zwei Sekunden Feuer am Boden, viermal Schaden.
+        static void Bodenbrand(Spieler s, Vector3 p, float mal)
+        {
+            const float Rad = 2.4f; p.y = 0; Wirkung.Zeichne(Zeichen.Siegel, p, Rad, Farbe("feuer") * 1.3f, 2); for (int i = 1; i <= 4; i++) Spiel.I.Spaeter(i * .5f - .1f, () => { if (!s || s.tot) return; Wirkung.Glut(p + Vector3.up * .2f, Farbe("feuer"), 7, Rad * .7f, .6f, .8f, 1.4f); foreach (var g in Gegner.In(p, Rad)) Schlage(s, g, mal, "feuer", .3f); });
+        }
+        /// Zieht einen Getroffenen ein Stück heran, nie näher als drei Schritt.
+        static void Einholen(Spieler s, Gegner g, float weit)
+        {
+            if (Gross(g) || g.schwere > 3 || Abstand(g, s) < 3.2f) return; Spiel.I.Jeden(.2f, dt => { if (!g || g.tot || !s) return; var d = s.transform.position - g.transform.position; d.y = 0; float v = Mathf.Min(weit / .2f * dt, d.magnitude - 3); if (v > 0) g.Schiebe(d.normalized * v); }); Wirkung.Band(s.Brust, g.Brust, .03f, Farbe("gewebe") * 1.4f, .18f);
         }
         /// Zieht den fernsten sichtbaren Feind heran. Große bleiben stehen.
         static bool Heran(Spieler s, float mal)

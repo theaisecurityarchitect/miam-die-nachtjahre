@@ -43,3 +43,15 @@
 15/0 frei 3213 Boden 2ef79286 Lichter 954a4c09
 15/1 frei 3389 Boden 54e8093e Lichter 482e55c5
 15/2 frei 3387 Boden 1152ce1a Lichter f15ccdfd
+16/0 frei 3173 Boden a4ebb6ce Lichter 954a4c09
+16/1 frei 3317 Boden db749ffc Lichter 482e55c5
+16/2 frei 3335 Boden 27af589c Lichter f15ccdfd
+17/0 frei 3113 Boden 479bd576 Lichter 954a4c09
+17/1 frei 3288 Boden 7cb54eed Lichter 482e55c5
+17/2 frei 3288 Boden 39348e33 Lichter f15ccdfd
+18/0 frei 3156 Boden e14ee511 Lichter 954a4c09
+18/1 frei 3324 Boden aaeb1f6d Lichter 482e55c5
+18/2 frei 3321 Boden da4f55aa Lichter f15ccdfd
+19/0 frei 3293 Boden f1c67a2c Lichter d75f9731
+19/1 frei 3676 Boden 79da8ee9 Lichter 87e22ea5
+19/2 frei 3627 Boden f9bd0728 Lichter f15ccdfd

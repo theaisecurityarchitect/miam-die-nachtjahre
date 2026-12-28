@@ -59,11 +59,18 @@ Shader "Hidden/Nachtjahre/Dunst"
             #pragma vertex vert
             #pragma fragment frag
             TEXTURE2D(_DunstBildchen); float4 _DunstBildchen_TexelSize;
+            // Zonen ohne Licht (Akt IX): xy Ort, z Radius, w Stärke. Löcher reißen Feuer und Licht hinein.
+            float4 _DunkelOrt[6], _DunkelLoch[12]; int _DunkelZahl, _DunkelLochzahl; float _DunkelTief;
+            float dunkel(float3 w) { float k = 0; for (int i = 0; i < _DunkelZahl; i++) { float2 d = w.xz - _DunkelOrt[i].xy; float s = sin(atan2(d.y, d.x) * 5 + _Time.y * 1.3) * .22; k = max(k, (1 - smoothstep(_DunkelOrt[i].z - .9 + s, _DunkelOrt[i].z + .2 + s, length(d))) * _DunkelOrt[i].w); } for (int j = 0; j < _DunkelLochzahl; j++) k *= 1 - (1 - smoothstep(_DunkelLoch[j].z * .6, _DunkelLoch[j].z, length(w.xz - _DunkelLoch[j].xy))) * _DunkelLoch[j].w; return k * saturate((5 - w.y) * .5); }
             float4 frag(V i) : SV_Target
             {
                 float z = LinearEyeDepth(SampleSceneDepth(i.uv), _ZBufferParams); float2 g = _DunstBildchen_TexelSize.xy; float4 s = 0; float n = 0;
                 for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { float2 u = i.uv + float2(x, y) * g * .9; float a = LinearEyeDepth(SampleSceneDepth(u), _ZBufferParams), k = exp(-abs(a - z) * 1.6) * (x == 0 && y == 0 ? 2 : 1) + 1e-4; s += SAMPLE_TEXTURE2D_LOD(_DunstBildchen, sampler_LinearClamp, u, 0) * k; n += k; }
-                return s / n;
+                float4 aus = s / n; if (_DunkelZahl == 0) return aus;
+                float roh = SampleSceneDepth(i.uv); float k = dunkel(ComputeWorldSpacePosition(i.uv, roh, UNITY_MATRIX_I_VP)); if (k < .002) return aus;
+                // Nur Umrisse: dort, wo die Tiefe springt
+                float2 e = 1.5 / _ScreenParams.xy; float a = LinearEyeDepth(SampleSceneDepth(i.uv + float2(e.x, 0)), _ZBufferParams) + LinearEyeDepth(SampleSceneDepth(i.uv - float2(e.x, 0)), _ZBufferParams) + LinearEyeDepth(SampleSceneDepth(i.uv + float2(0, e.y)), _ZBufferParams) + LinearEyeDepth(SampleSceneDepth(i.uv - float2(0, e.y)), _ZBufferParams) - 4 * z;
+                float kante = smoothstep(.22, .7, abs(a)); return float4(aus.rgb * (1 - k * _DunkelTief) + float3(.05, .055, .12) * kante * k, aus.a * (1 - k * _DunkelTief));
             }
             ENDHLSL
         }

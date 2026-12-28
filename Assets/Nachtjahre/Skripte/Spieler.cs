@@ -36,7 +36,7 @@ namespace Nachtjahre
         /// Wer still steht und nichts tut, ist im Dunkeln nicht zu hören.
         public override bool Lautlos => stehT > .35f && lastTat > .6f && tatT <= 0;
         public float Grundschaden => 11 + 2.7f * (held.stufe - 1);
-        float Tempo => (1 + S("tempo") + rausch + TaktTempo + (leben < maxLeben * .5f ? R("erfroren") : 0)) * (frostT > 0 ? .8f : 1); float LaufTempo => 6.1f * (1 + S("lauf") + rausch * .6f + jagd + GestaltTempo + (Verborgen ? R("barfuss") : 0) + (segen.Count > 0 ? R("sohlen") : 0) + (eileT > 0 ? .35f : 0) + Sohlen) * TempoFaktor;
+        float Tempo => (1 + S("tempo") + rausch + TaktTempo + (leben < maxLeben * .5f ? R("erfroren") : 0)) * (frostT > 0 ? .8f : 1); float LaufTempo => 6.1f * (1 + S("lauf") + rausch * .6f + jagd + GestaltTempo + (Verborgen ? R("barfuss") : 0) + (segen.Count > 0 ? R("sohlen") : 0) + (eileT > 0 ? .35f : 0) + Sohlen) * TempoFaktor * (Nachtwerk.I is { } last ? last.Last : 1);
 
         // ------------------------------------------------------------ Schritt
         void Update()
@@ -51,7 +51,7 @@ namespace Nachtjahre
             for (int i = segen.Count - 1; i >= 0; i--) { var s = segen[i]; s.t -= laeuft && s.f != null ? dt * (1 - R("m_hafenfest")) : dt; if (s.f != null) Haelt(s, dt); if (s.t <= 0) { segen.RemoveAt(i); if (s.f != null) Endet(s.f); } }
             lastTat += dt; if (lastTat > 1.2f) waage = Mathf.MoveTowards(waage, 0, dt * 7); stehT = laeuft || rolleT > 0 ? 0 : stehT + dt; laufT = laeuft ? laufT + dt : Mathf.Max(0, laufT - dt * 3); Nebenher(dt);
             var lp = transform.position + LichtOrt; lp = Spiel.I.hallen.gitter.Schiebe(lp, 1.9f); lp.y = transform.position.y + LichtOrt.y; licht.transform.position = Vector3.Lerp(licht.transform.position, lp, 1 - Mathf.Exp(-9 * dt)); // weicht Wänden aus, sonst brennen sie weiß aus
-            figur.zielen = figur.bogen && tatT > 0 ? 1 : 0; licht.intensity = Mathf.Lerp(licht.intensity, (78 + waage * .35f) * Spiel.LichtFaktor * Spiel.I.Schwaechung * (Verborgen ? .45f : 1), dt * 3);
+            figur.zielen = figur.bogen && tatT > 0 ? 1 : 0; licht.color = Color.Lerp(licht.color, Spiel.Klingenlicht, dt * 3); licht.intensity = Mathf.Lerp(licht.intensity, (78 + waage * .35f) * Spiel.LichtFaktor * Spiel.I.Schwaechung * (Verborgen ? .45f : 1), dt * 3);
         }
         void Maus()
         {
@@ -89,7 +89,7 @@ namespace Nachtjahre
         Ding Nahes() { Ding n = null; float b = 3.2f; foreach (var d in Ding.Alle) { float q = Abst(d.transform.position, transform.position) - d.griff; if (d.Nutzbar && q < b) { b = q; n = d; } } return n; }
         Vector3 ZielOrt()
         {
-            if (!Geraet.Pad) return mausOrt; var st = Kamerarichtung(zielen.ReadValue<Vector2>()); bool frei = st.sqrMagnitude > .12f; var hin = frei ? st.normalized : blick; Gegner n = null; float b = 14; foreach (var g in Gegner.Alle) { if (g.tot || g.friedlich || !g.wach) continue; float d = Abst(g.transform.position, transform.position) + Vector3.Angle(hin, Zu(g.transform.position)) * (frei ? .22f : .06f); if (d < b) { b = d; n = g; } }
+            if (!Geraet.Pad) return mausOrt; var st = Kamerarichtung(zielen.ReadValue<Vector2>()); bool frei = st.sqrMagnitude > .12f; var hin = frei ? st.normalized : blick; Gegner n = null; float b = 14; foreach (var g in Gegner.Alle) { if (g.tot || g.friedlich || !g.wach) continue; float d = Abst(g.transform.position, transform.position) + Vector3.Angle(hin, Zu(g.transform.position)) * (frei ? .22f : .06f) + (g.Nebensache ? 6 : 0); if (d < b) { b = d; n = g; } }
             return n ? n.transform.position : transform.position + hin * 5;
         }
         void Verfolge(Gegner g)

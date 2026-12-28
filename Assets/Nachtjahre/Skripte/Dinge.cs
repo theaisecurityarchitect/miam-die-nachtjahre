@@ -11,20 +11,23 @@ namespace Nachtjahre
     }
 
     /// Glutschrein: entzünden, rasten, härten. Drei Flammen öffnen das Siegel.
-    public class Schrein : Ding
+    public partial class Schrein : Ding
     {
-        public bool brennt; Light licht; float laedt; Hallen h;
-        Gebiet Ge => Spiel.I.held.Gebiet; bool Lampe => Ge.id == "kueste"; Color Schein => Lampe ? new Color(.62f, .84f, 1f) : new Color(1f, .72f, .44f); bool Feuer => Ge.id is "fluss" or "feste" or "heer" or "berg" or "taurosto"; bool Maschine => Ge.id is "heer" or "taurosto"; float Hoch => Lampe ? 2.0f : 1.6f;
+        public bool brennt; Light licht; readonly List<GameObject> flammen = new(); float hell; float laedt; Hallen h;
+        Gebiet Ge => Spiel.I.held.Gebiet; bool Lampe => Ge.id == "kueste"; Color Schein => Lampe ? new Color(.62f, .84f, 1f) : laterne ? Hallen.Nachtlicht : new Color(1f, .72f, .44f); bool Feuer => Ge.id is "fluss" or "feste" or "heer" or "berg" or "taurosto"; bool Maschine => Ge.id is "heer" or "taurosto"; float Hoch => Lampe ? 2.0f : 1.6f;
         public override string Text => brennt ? Ge.rasten : Ge.entzuenden; public override bool Nutzbar => laedt <= 0;
-        public void Richte(Hallen ha, bool an) { h = ha; griff = Maschine ? 2.2f : 1.4f; Kristall(.05f); if (an) Brenne(true); }
+        public void Richte(Hallen ha, bool an) { h = ha; if (Laterne(an)) return; griff = Maschine ? 2.2f : 1.4f; Kristall(.05f); if (an) Brenne(true); }
         /// Der Kristall der Lampe ist dunkel, bis man ihn entzündet.
-        void Kristall(float k) { var r = GetComponentInChildren<MeshRenderer>(); var l = r.sharedMaterials; for (int i = 0; i < l.Length; i++) if (l[i].name == "Kristall" || (Feuer || Ge.id is "fron" or "tempel") && l[i].name == "Glut") { var m = new MaterialPropertyBlock(); m.SetColor("_EmissionColor", l[i].GetColor("_EmissionColor") * k); r.SetPropertyBlock(m, i); } }
+        void Kristall(float k) { var r = GetComponentInChildren<MeshRenderer>(); var l = r.sharedMaterials; for (int i = 0; i < l.Length; i++) if (l[i].name == "Kristall" || (Feuer || Ge.id is "fron" or "tempel" or "nandemar" or "spiegel") && l[i].name == "Glut") { var m = new MaterialPropertyBlock(); m.SetColor("_EmissionColor", l[i].GetColor("_EmissionColor") * k); r.SetPropertyBlock(m, i); } }
         void Leuchte() { Wirkung.Flamme(transform, Vector3.up * 2.14f, .24f, new Color(.40f, .72f, 1f)); Wirkung.Zeichne(Zeichen.Schein, transform.position, 3.6f, Schein * .22f, 1, 0, 0, 0, null, true); }
         static readonly (Vector3, float)[] Brandstellen = { (new Vector3(0, .75f, 0), 1.5f), (new Vector3(.75f, 1.3f, .4f), .9f), (new Vector3(-.75f, 1.3f, -.3f), .9f), (new Vector3(0, 2.1f, -.5f), .8f) };
         static readonly (Vector3, float)[] Laempchen = { (new Vector3(0, .64f, -.42f), .30f), (new Vector3(-.40f, .64f, -.38f), .24f), (new Vector3(.40f, .64f, -.38f), .24f), (new Vector3(-.69f, .28f, -.87f), .24f), (new Vector3(.74f, .28f, -.80f), .24f) };
+        /// Kerzen, die jemand vor das Banner gestellt hat
+        static readonly (Vector3, float)[] Kerzen = { (new Vector3(0, .62f, -.52f), .30f), (new Vector3(-.36f, .58f, -.40f), .24f), (new Vector3(.36f, .58f, -.40f), .24f), (new Vector3(-.70f, .46f, -.34f), .20f), (new Vector3(.70f, .46f, -.34f), .20f) };
         void Brenne(bool sofort)
         {
-            brennt = true; Kristall(1); if (Lampe) Leuchte(); else if (Maschine) { foreach (var (o, g) in Brandstellen) Wirkung.Flamme(transform, o, g); } else if (Ge.id == "fron") foreach (var (o, g) in Laempchen) Wirkung.Flamme(transform, o, g); else Wirkung.Flamme(transform, Vector3.up * (Feuer ? 1.62f : Ge.id == "tempel" ? .50f : 1.92f), Feuer ? 1.35f : Ge.id == "tempel" ? .9f : 1.0f); licht = h.Licht(transform.localPosition + Vector3.up * 3.2f, Schein, Lampe ? 95 : 80, Lampe ? 20 : 18); Grafik.Nebenschatten(licht); licht.shadowStrength = .8f;
+            if (laterne) { Loesche(sofort); return; } brennt = true; Kristall(1); int vorher = transform.childCount; if (Lampe) Leuchte(); else if (Maschine) { foreach (var (o, g) in Brandstellen) Wirkung.Flamme(transform, o, g); } else if (Ge.id == "spiegel") { foreach (var (o, g) in Kerzen) Wirkung.Flamme(transform, o, g); }
+            else if (Ge.id == "fron") foreach (var (o, g) in Laempchen) Wirkung.Flamme(transform, o, g); else Wirkung.Flamme(transform, Vector3.up * (Feuer ? 1.62f : Ge.id == "tempel" ? .50f : Ge.id == "nandemar" ? .95f : 1.92f), Feuer ? 1.35f : Ge.id == "tempel" ? .9f : Ge.id == "nandemar" ? 1.15f : 1.0f); licht = h.Licht(transform.localPosition + Vector3.up * 3.2f, Schein, hell = Lampe ? 95 : 80, Lampe ? 20 : 18); for (int i = vorher; i < transform.childCount; i++) flammen.Add(transform.GetChild(i).gameObject); Grafik.Nebenschatten(licht); licht.shadowStrength = .8f;
             if (sofort) return; Spieler.Welle(transform.position, 9, Lampe ? Schein : new Color(1, .7f, .35f), Lampe ? "licht" : "feuer"); Spiel.I.Wackle(.4f); Ton.Spiele(Lampe ? "Lampe" : "Glimmen", transform.position); if (!Netz.Gast) foreach (var g in Gegner.In(transform.position, 9)) g.Treffe(new Schlag { schaden = Spiel.I.spieler.Grundschaden * 2.5f, element = "licht", von = Spiel.I.spieler, stoss = (g.transform.position - transform.position).normalized * 10, zustand = 1 });
             Spiel.I.Entzuendet(this);
         }
@@ -34,13 +37,16 @@ namespace Nachtjahre
             if (Netz.Gast) Netz.Neu(Post.Bitte).B((int)Wunsch.Schrein).B(h.schreine.IndexOf(this)).Fest(); else Beginne();
         }
         public bool Laedt => laedt > 0; public void Entfache() { if (!brennt) Brenne(true); }
+        /// Die Nachtjahre: Ein Feuer kann kleiner werden und ausgehen.
+        public void Staerke(float k) { k = Mathf.Lerp(.35f, 1, Mathf.Clamp01(k)); foreach (var f in flammen) if (f) f.transform.localScale = Vector3.one * k; var l = h.lichter.Find(q => q.licht == licht); if (l != null) l.grund = hell * k * k; }
+        public void Erlischt() { if (!brennt) return; brennt = false; laedt = 0; Kristall(.05f); foreach (var f in flammen) if (f) Destroy(f); flammen.Clear(); h.lichter.RemoveAll(q => q.licht == licht); if (licht) Destroy(licht.gameObject); Wirkung.Rauch(transform.position + Vector3.up * 1.4f, new Color(.14f, .14f, .18f, .8f), 18, .6f, 2.4f, 1.8f); }
         /// Ab hier füllt sich der Schrein, bei allen zugleich. Die Feinde kommen von selbst.
         public void Beginne()
         {
-            if (brennt || laedt > 0) return; int nr = h.schreine.IndexOf(this); Spiel.I.Melde(Anlass.Schrein, q => q.B(nr)); laedt = 3.2f; Spiel.I.ui.Hinweis(Ge.halten); Wirkung.Zeichne(Zeichen.Siegel, transform.position, 3, Schein * 1.6f, 3.4f); Ton.Spiele("Segen", transform.position); if (!Netz.Gast) Spiel.I.Hinterhalt(transform.position);
+            if (brennt || laedt > 0) return; int nr = h.schreine.IndexOf(this); Spiel.I.Melde(Anlass.Schrein, q => q.B(nr)); laedt = 3.2f; Spiel.I.ui.Hinweis(Ge.halten); Wirkung.Zeichne(Zeichen.Siegel, transform.position, 3, Schein * 1.6f, 3.4f); Ton.Spiele("Segen", transform.position); if (!Netz.Gast && !laterne) Spiel.I.Hinterhalt(transform.position);
         }
-        void Update() { if (laedt <= 0) return; laedt -= Time.deltaTime; if (Random.value < Time.deltaTime * 26) Wirkung.Glut(transform.position + Vector3.up * Hoch, Lampe ? Schein : new Color(1, .6f, .25f), 1, .3f, .6f, .6f, 1.5f); if (laedt <= 0) Brenne(false); }
-        public bool Schuetzt(Vector3 p) { p -= transform.position; p.y = 0; return brennt && p.sqrMagnitude < 81; }
+        void Update() { if (laedt <= 0) return; laedt -= Time.deltaTime; if (Random.value < Time.deltaTime * 26) Wirkung.Glut(transform.position + Vector3.up * Hoch, Lampe || laterne ? Schein : new Color(1, .6f, .25f), 1, .3f, .6f, .6f, 1.5f); if (laedt <= 0) Brenne(false); }
+        public bool Schuetzt(Vector3 p) { p -= transform.position; p.y = 0; return brennt && !geloescht && p.sqrMagnitude < 81; }
     }
 
     /// Siegeltür zur Mutterhalle.
@@ -135,5 +141,13 @@ namespace Nachtjahre
         public static void Setze(Vector3 p) { var g = new GameObject("Abgang"); g.transform.SetParent(Spiel.I.hallen.transform, false); g.transform.position = p; g.AddComponent<Abgang>(); }
         public override string Text => Gebiet.W(Spiel.I.held.Gebiet.weiter, Spiel.I.held.Strecke); void Start() { griff = 1.8f; Wirkung.Zeichne(Zeichen.Siegel, transform.position, 2.4f, new Color(.6f, 1.2f, 1.6f), 1, 0, 0, 0, null, true); Wirkung.Zeichne(Zeichen.Strahl, transform.position, 1.6f, new Color(.35f, .7f, 1f), 1, 0, 0, 7, null, true); var l = gameObject.AddComponent<Light>(); l.type = LightType.Point; l.color = new Color(.5f, .8f, 1); l.range = 12; l.intensity = 35; }
         public override void Nutze(Spieler s) => Spiel.I.Tiefer();
+    }
+
+    /// In der Zuflucht des Abstiegs: führt Helden, die schon vor Akt IX hier unten standen, einmal zurück ins Jahr 3012. Danach kommen sie wieder hier an.
+    public class Rueckweg : Ding
+    {
+        public static void Setze(Hallen h) { var g = new GameObject("Rueckweg"); g.transform.SetParent(h.transform, false); g.transform.position = h.gitter.Schiebe(h.start + new Vector3(3.6f, 0, 2.2f), .6f); g.AddComponent<Rueckweg>(); }
+        public override string Text => "Zurück in das Jahr 3012 (Akt IX)"; void Start() { griff = 1.8f; Wirkung.Zeichne(Zeichen.Siegel, transform.position, 2f, new Color(1.6f, .9f, .4f), 1, 0, 0, 0, null, true); var l = gameObject.AddComponent<Light>(); l.type = LightType.Point; l.color = new Color(1, .7f, .4f); l.range = 9; l.intensity = 25; }
+        public override void Nutze(Spieler s) => Spiel.I.Zurueck();
     }
 }

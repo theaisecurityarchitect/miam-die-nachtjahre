@@ -68,6 +68,25 @@
 | Der untere Grund der Tiefen Hallen (Jahr 2850) | **Hausklinge** | sprung | 206 | 33 | 1 | Trägt Farben, die du kennst. Sie bewacht hier eine Lieferung, mehr hat man ihr nicht gesagt. |
 | Der untere Grund der Tiefen Hallen (Jahr 2850) | **Antreiber** | antreiber | 216 | 27 | 1 | Schlägt den Takt. Er trifft niemanden damit, sagt er. Fehlt der Takt, hören sie auf zu graben. |
 | Der untere Grund der Tiefen Hallen (Jahr 2850) | **Schuldschreiberin** | zaehl | 166 | 25 | 1 | Wen sie lange genug ansieht, der steht im Buch. Zuerst zum Aufhören bringen. |
+| Nandemar bei Nacht (Jahr 3012) | **Dochtspinne** | docht | 58 | 16 | 1 | Klein, schnell, läuft immer zuerst zum Feuer. Dich beißt sie nur, wenn du im Weg stehst. |
+| Nandemar bei Nacht (Jahr 3012) | **Nachtschütze** | fern | 104 | 26 | 1 | Schießt auf das, was leuchtet. Auch auf deine Klinge. |
+| Nandemar bei Nacht (Jahr 3012) | **Netzreiter** | sprung | 230 | 34 | 1 | Sitzt auf einer Spinne, groß wie ein Pferd. Fällt der Reiter, kämpft sie weiter. |
+| Nandemar bei Nacht (Jahr 3012) | **Türklopfer** | schatten | 140 | 33 | 1 | Hat das Gesicht eines Verwandten und dessen Stimme. Klopft höflich. |
+| Nandemar bei Nacht (Jahr 3012) | **Dunkelweberin** | weberin | 172 | 26 | 1 | Webt eine Zone ohne Licht. Zuerst zum Schweigen bringen. |
+| Nandemar bei Nacht (Jahr 3012) | **Reitspinne** | nah | 120 | 26 | 1 | Hat den Sattel noch auf und niemanden mehr, der sie lenkt. |
+| Die Halle der Spiegel (Jahr 3038) | **Spiegelspinne** | ruecken | 62 | 17 | 1 | Ihr Leib ist blank. Man sieht sie erst, wenn man sich selbst doppelt sieht. |
+| Die Halle der Spiegel (Jahr 3038) | **Scherbenwerfer** | fern | 108 | 27 | 1 | Bricht sich seine Klingen aus der Wand. |
+| Die Halle der Spiegel (Jahr 3038) | **Versunkener** | schild | 236 | 26 | 1 | Trägt Farben aus Nárendur oder Sornion. Etwas anderes trägt ihn. |
+| Die Halle der Spiegel (Jahr 3038) | **Versunkener** | schild | 236 | 26 | 1 | Trägt Farben aus Nárendur oder Sornion. Etwas anderes trägt ihn. |
+| Die Halle der Spiegel (Jahr 3038) | **Fadenruferin** | zauber | 176 | 27 | 1 | Ruft in der Stimme von jemandem, den du suchst. |
+| Die Halle der Spiegel (Jahr 3038) | **Spiegelbild** | spiegel | 180 | 30 | 1 | Tut, was du eben getan hast. Ist sein Kristall zerbrochen, hört es auf. |
+| Die Halle der Spiegel (Jahr 3038) | **Spiegelkristall** | kristall | 250 | 0 | 1 | Darin bewegt sich jemand, und du stehst still. |
+| Ungwemar (Jahr 3055) | **Gassenbrut** | nah | 64 | 17 | 1 | Hier hält man sie wie Katzen. |
+| Ungwemar (Jahr 3055) | **Brückenwache** | lausch | 214 | 30 | 1 | Dreht sich um, wenn sie Schritte hört. Geht weiter, wenn es still bleibt. |
+| Ungwemar (Jahr 3055) | **Dolch eines Spinnenhauses** | tanz | 206 | 35 | 1 | Kämpft lieber gegen das Nachbarhaus. Mit dir übt sie nur. |
+| Ungwemar (Jahr 3055) | **Seidenschützin** | kette | 168 | 26 | 1 | Ihr Pfeil hängt an einem Faden, und den Faden behält sie. |
+| Ungwemar (Jahr 3055) | **Betfrau** | zauber | 182 | 28 | 1 | Betet laut, damit die Nachbarin es hört. |
+| Ungwemar (Jahr 3055) | **Glockenmagd** | glocke | 150 | 20 | 1 | Kämpft kaum. Läuft zur Glocke. Lass sie nicht hinkommen. |
 | Tiefe Hallen (3000) | **Netzbrut** | nah | 26 | 6 | 1 | Schwarmtier. Einzeln harmlos, nie einzeln. |
 | Tiefe Hallen (3000) | **Giftspeier** | fern | 44 | 11 | 1 | Bleibt auf Abstand und spuckt Gift. |
 | Tiefe Hallen (3000) | **Verschleppter Gräber** | nah | 52 | 9 | 1 | Goblins in den Ketten der Nachtelben. Tötest du ihre Herrin, legen sie die Waffen nieder. |

@@ -13,7 +13,7 @@ namespace Nachtjahre
     [Serializable] public class Haus { public string id, name, art, bedeutung, spruch, steht, lage, farbe, farbe2, erbe, erbeText, ausloeser, wirkung, element, wappen, anfang; public float zahl; public bool verwandteUnten; public Wert[] werte; }
     [Serializable] public class GegnerD { public string id, name, figur, verhalten, text, element; public float leben, schaden, tempo, reichweite, takt, ep, groesse; public int abHalle, gewicht, rudel; public string gebiet, herrin, gang, ruhe, farbe, schuss, laut, tod; public float gangTempo; public bool schirm; }
     /// Ein spielbarer Ort: Texte, Bausatz, Klang. Listen gelten je Strecke, das letzte Wort bleibt.
-    [Serializable] public class Gebiet { public string id, akt, jahr, vorsilbe, ziel, zielkopf, entzuenden, rasten, erwachen, halten, torOffen, musik, musikBoss, klang, schritt, feinde; public int von, zahl, vorlauf; public string[] orte, torText, zweig, rest, sieg, siegText, weiter, stimmeAnfang, textAnfang, stimmeBoss, textBoss, stimmeSieg, textSieg; public static string W(string[] l, int strecke) => l[Mathf.Min(strecke, l.Length - 1)]; public string Ort(int strecke) => strecke < orte.Length ? orte[strecke] : $"{orte[^1]} · {strecke + 1}. Halle"; }
+    [Serializable] public class Gebiet { public string id, akt, jahr, vorsilbe, ziel, zielkopf, entzuenden, rasten, erwachen, halten, torOffen, musik, musikBoss, klang, schritt, feinde; public int von, zahl, vorlauf, ab, abzug; public string[] orte, torText, zweig, rest, sieg, siegText, weiter, stimmeAnfang, textAnfang, stimmeBoss, textBoss, stimmeSieg, textSieg; public static string W(string[] l, int strecke) => l[Mathf.Min(strecke, l.Length - 1)]; public string Ort(int strecke) => strecke < orte.Length ? orte[strecke] : $"{orte[^1]} · {strecke + 1}. Halle"; }
     [Serializable] public class EliteD { public string id, name, text, farbe; }
 
     /// Alle Spieldaten. Quelle ist Werkzeuge/daten.py, hier wird nur gelesen.
@@ -32,7 +32,7 @@ namespace Nachtjahre
         public string Buergschaft(Haus h) => h.id == "valunas" ? buergen.valunas : h.verwandteUnten ? buergen.verwandt : buergen.fremd;
         public Haus HausVon(string id) => Array.Find(haeuser, h => h.id == id) ?? haeuser[^1];
         public KlasseD KlasseVon(string id) => Array.Find(klassen, k => k.id == id) ?? klassen[0];
-        public Gebiet GebietVon(int halle) => gebiete.Last(g => g.von <= halle); public GegnerD Gegner(string id) => Array.Find(gegner, g => g.id == id);
+        public Gebiet Ort(string id) => Array.Find(gebiete, g => g.id == id); public Gebiet GebietVon(int halle) => gebiete.Last(g => g.von <= halle); public GegnerD Gegner(string id) => Array.Find(gegner, g => g.id == id);
         public Element ElementVon(string id) => Array.Find(elemente, e => e.id == id) ?? elemente[0];
         public static Color Farbe(string hex) => ColorUtility.TryParseHtmlString(hex, out var c) ? c : Color.white;
         public Color ElementFarbe(string id) => Farbe(ElementVon(id).farbe);
